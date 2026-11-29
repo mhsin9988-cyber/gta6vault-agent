@@ -43,13 +43,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg, Studio Fonts, Pillow & NumPy (100% Free — Zero Cookies Needed)
+      - name: Install FFmpeg, Studio Fonts, Pillow, NumPy & SciPy (100% Free — Studio Binaural DSP)
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fontconfig
           sudo fc-cache -fv
           python -m pip install --upgrade pip
-          pip install --upgrade pillow numpy
+          pip install --upgrade pillow numpy scipy
 
       - name: Install Node dependencies
         run: npm install
@@ -63,7 +63,7 @@ jobs:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_FORMAT: ${{ github.event.inputs.format }}
           LONG_VIDEO_CRON: '5 2 * * *'
-          ASMR_STYLES: 'magnetic-board,kinetic-sand,rain-lamp,crystal-pendulum'
+          ASMR_STYLES: 'crystal-pendulum,magnetic-board,kinetic-sand,rain-lamp'
           ASMR_AMBIENT_LAYER: 'soft-rain'
           ASMR_PALETTE_MODE: 'rotate-luxury'
           SHORT_DURATION_SEC: '75'
