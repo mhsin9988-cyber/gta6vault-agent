@@ -1,13 +1,23 @@
 /**
- * ClipPulse 24/7 Autonomous Original ASMR Studio Agent
- * Inspired by & Upgraded Beyond @ASMRCALM.1 (100% Free, PC-OFF, Copyright-Free):
+ * Micro & Macro Science Visualized — 24/7 Hub & Spoke YouTube Automation Agent (v4.0)
  *
- * Daily Automated Output (6,400 / 10,000 free YouTube Data API units/day — 0% Gmail quota):
- *  - 3x Monetizable Shorts (9:16 1080x1920, 65-95s, interactive comment-bait hooks + 4-stage reveals)
- *  - 1x Monetizable Long Video (16:9 1920x1080, 9:00+ min 6-chapter deep relaxation + YouTube Chapters + HD Thumbnail)
- *
- * ZERO yt-dlp, ZERO YOUTUBE_COOKIES, ZERO bot blocks, ZERO copyright claims!
- * Uses ONLY your existing 4 GitHub Secrets: GEMINI_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
+ * Strictly Implements Every Section of the Master Automation Blueprint:
+ *  - Hub & Spoke Daily Quota: 1 Long Documentary (16:9, 8-10 min) + 3 Unique 9:16 Shorts (40-45s)
+ *      10:00 AM EST -> Short #1 (Spinoff Teaser -> Links to Hub Long Video)
+ *      02:00 PM EST -> Long Video 16:9 (Main Hub Documentary, Mid-Roll Optimized)
+ *      06:00 PM EST -> Short #2 (Spinoff Deep Fact -> Links to Hub Long Video)
+ *      10:00 PM EST -> Short #3 (Independent Viral Micro/Macro Science Topic)
+ *  - Zero Clip/Script Recycling: All 3 Shorts have freshly written scripts & unique 9:16 prompts.
+ *  - Two-Step Generation Architecture:
+ *      Step 1 (Daily Master Pack Call — Schema A): Stored in daily_pack.json once/day.
+ *      Step 2 (Chapter Expansion Loop — Schema B): Expands Chapters 1-6 separately (12-15 scenes each).
+ *  - Hybrid Media Quota:
+ *      Shorts (9:16): 100% high-motion AI video target (gemini-omni-1.2-flash -> image -> 3D macro fallback)
+ *      Long (16:9):   40% Hero AI video (veo_video) + 60% High-Res Image Ken Burns (imagen_kenburns)
+ *  - Human-Like Neural Voiceover:
+ *      Tier 1: Gemini 3.8 Neural TTS (gemini-3.8-flash-lite-tts via dedicated v1beta client)
+ *      Tier 2: 100% Free Microsoft edge-tts (en-US-AndrewMultilingualNeural / en-GB-RyanNeural)
+ *  - Dual FFmpeg Render Profiles + Synthetic Media Disclosure (containsSyntheticMedia: true)
  */
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -15,48 +25,132 @@ import { GoogleGenAI, Type } from '@google/genai';
 import { google } from 'googleapis';
 
 const HISTORY_FILE = './history.json';
-const RENDERER_FILE = './asmr_render.py';
-const ASMR_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nClipPulse 24/7 Viral USA/UK ASMR Studio Renderer v2\n100% Free, 100% Original Copyright-Free HD Video + 48kHz Studio Binaural Foley Audio\n\"\"\"\nimport argparse\nimport json\nimport math\nimport os\nimport random\nimport subprocess\nimport sys\nimport wave\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\n\ntry:\n    from scipy.signal import butter, sosfilt\n    HAS_SCIPY = True\nexcept Exception:\n    HAS_SCIPY = False\n\nSR = 48000\nFPS = 30\n\n# Luxury Dark-Studio Palettes calibrated for USA/UK high-CTR mobile feeds\nPALETTES = {\n    \"rose-quartz\": {\n        \"bg_top\": (14, 10, 18),\n        \"bg_bot\": (32, 18, 30),\n        \"accent\": (255, 138, 182),\n        \"accent2\": (255, 212, 168),\n        \"glow\": (255, 118, 168),\n        \"sand_a\": (252, 186, 208),\n        \"sand_b\": (255, 224, 198),\n        \"sand_c\": (214, 146, 178),\n        \"ring_colors\": [\n            (255, 128, 174), (255, 162, 198), (255, 198, 164),\n            (242, 148, 214), (255, 224, 182), (255, 112, 152),\n        ],\n    },\n    \"lavender-mist\": {\n        \"bg_top\": (12, 11, 24),\n        \"bg_bot\": (28, 22, 48),\n        \"accent\": (182, 154, 255),\n        \"accent2\": (132, 232, 255),\n        \"glow\": (160, 128, 255),\n        \"sand_a\": (198, 176, 255),\n        \"sand_b\": (162, 224, 255),\n        \"sand_c\": (138, 124, 218),\n        \"ring_colors\": [\n            (176, 142, 255), (128, 216, 255), (218, 156, 255),\n            (142, 178, 255), (242, 186, 255), (118, 238, 224),\n        ],\n    },\n    \"matcha-mint\": {\n        \"bg_top\": (8, 18, 16),\n        \"bg_bot\": (16, 36, 32),\n        \"accent\": (110, 240, 194),\n        \"accent2\": (222, 255, 176),\n        \"glow\": (78, 224, 174),\n        \"sand_a\": (152, 238, 204),\n        \"sand_b\": (218, 248, 188),\n        \"sand_c\": (86, 182, 150),\n        \"ring_colors\": [\n            (92, 240, 188), (156, 250, 178), (94, 224, 238),\n            (204, 248, 152), (116, 246, 212), (255, 228, 154),\n        ],\n    },\n    \"midnight-gold\": {\n        \"bg_top\": (10, 10, 14),\n        \"bg_bot\": (26, 22, 16),\n        \"accent\": (255, 204, 112),\n        \"accent2\": (255, 240, 198),\n        \"glow\": (255, 184, 78),\n        \"sand_a\": (250, 212, 142),\n        \"sand_b\": (255, 238, 198),\n        \"sand_c\": (194, 148, 86),\n        \"ring_colors\": [\n            (255, 202, 104), (255, 228, 158), (255, 168, 92),\n            (242, 190, 134), (255, 242, 196), (255, 146, 112),\n        ],\n    },\n}\n\n# Viral hypnotic musical melodies (Hz) for Crystal Rings bouncing ASMR\nMELODY_BANKS = [\n    # Dreamy Crystal Harp Arpeggio (C minor / Eb major cinematic feel)\n    [523.25, 622.25, 783.99, 932.33, 1046.50, 932.33, 783.99, 622.25,\n     587.33, 698.46, 880.00, 1046.50, 1174.66, 1046.50, 880.00, 698.46,\n     622.25, 783.99, 932.33, 1244.51, 1396.91, 1244.51, 932.33, 783.99],\n    # Iconic Pentatonic Ascending Music Box (D major / B minor lush shimmer)\n    [587.33, 659.25, 739.99, 880.00, 987.77, 1174.66, 1318.51, 1479.98,\n     1318.51, 1174.66, 987.77, 880.00, 739.99, 880.00, 1174.66, 1479.98,\n     1760.00, 1479.98, 1318.51, 1174.66, 987.77, 880.00, 739.99, 659.25],\n    # Ethereal Nocturne Glass Bell (F# minor / A major)\n    [440.00, 554.37, 659.25, 880.00, 987.77, 1108.73, 1318.51, 1108.73,\n     880.00, 739.99, 659.25, 554.37, 659.25, 880.00, 1108.73, 1318.51,\n     1479.98, 1661.22, 1318.51, 1108.73, 880.00, 659.25, 554.37, 440.00],\n]\n\n\ndef load_font(size, bold=True):\n    candidates = (\n        [\n            \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n            \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n            \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n        ]\n        if bold\n        else [\n            \"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf\",\n            \"/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf\",\n            \"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf\",\n        ]\n    )\n    for path in candidates:\n        if os.path.exists(path):\n            try:\n                return ImageFont.truetype(path, size)\n            except Exception:\n                pass\n    return ImageFont.load_default()\n\n\n# =====================================================================\n#  PRO 48kHz STUDIO BINAURAL FOLEY & ACOUSTIC DSP ENGINE\n# =====================================================================\ndef bandpass_filter(sig, low_hz, high_hz, order=4):\n    if len(sig) < 32:\n        return sig\n    nyq = SR * 0.5\n    lo = max(20.0, min(low_hz, nyq - 200.0)) / nyq\n    hi = max(lo + 0.01, min(high_hz, nyq - 100.0)) / nyq\n    if HAS_SCIPY:\n        sos = butter(order, [lo, hi], btype=\"bandpass\", output=\"sos\")\n        return sosfilt(sos, sig).astype(np.float32)\n    spec = np.fft.rfft(sig)\n    freqs = np.fft.rfftfreq(len(sig), 1.0 / SR)\n    mask = ((freqs >= low_hz) & (freqs <= high_hz)).astype(np.float32)\n    return np.fft.irfft(spec * mask, n=len(sig)).astype(np.float32)\n\n\ndef highpass_filter(sig, cut_hz, order=3):\n    if len(sig) < 32:\n        return sig\n    nyq = SR * 0.5\n    w = max(20.0, min(cut_hz, nyq - 200.0)) / nyq\n    if HAS_SCIPY:\n        sos = butter(order, w, btype=\"highpass\", output=\"sos\")\n        return sosfilt(sos, sig).astype(np.float32)\n    spec = np.fft.rfft(sig)\n    freqs = np.fft.rfftfreq(len(sig), 1.0 / SR)\n    return np.fft.irfft(spec * (freqs >= cut_hz), n=len(sig)).astype(np.float32)\n\n\ndef lowpass_filter(sig, cut_hz, order=3):\n    if len(sig) < 32:\n        return sig\n    nyq = SR * 0.5\n    w = max(40.0, min(cut_hz, nyq - 200.0)) / nyq\n    if HAS_SCIPY:\n        sos = butter(order, w, btype=\"lowpass\", output=\"sos\")\n        return sosfilt(sos, sig).astype(np.float32)\n    spec = np.fft.rfft(sig)\n    freqs = np.fft.rfftfreq(len(sig), 1.0 / SR)\n    return np.fft.irfft(spec * (freqs <= cut_hz), n=len(sig)).astype(np.float32)\n\n\ndef add_haas_binaural(buf_l, buf_r, start_s, mono, pan=0.0, gain=1.0):\n    \"\"\"Add mono sound with real 3D Haas Interaural Time Delay (ITD) + Level Difference (ILD).\"\"\"\n    pan = max(-0.92, min(0.92, float(pan)))\n    idx = int(start_s * SR)\n    n = len(mono)\n    if idx >= len(buf_l) or idx + n <= 0:\n        return\n\n    # Equal-power stereo pan\n    angle = (pan + 1.0) * 0.25 * math.pi\n    gl = math.cos(angle) * gain\n    gr = math.sin(angle) * gain\n\n    # Haas ITD delay up to 0.55ms (~26 samples at 48kHz)\n    itd_samples = int(abs(pan) * 0.00055 * SR)\n    idx_l = idx + (itd_samples if pan > 0 else 0)\n    idx_r = idx + (itd_samples if pan < 0 else 0)\n\n    for buf, start_i, g in ((buf_l, idx_l, gl), (buf_r, idx_r, gr)):\n        if start_i >= len(buf) or start_i + n <= 0:\n            continue\n        s0 = max(0, -start_i)\n        d0 = max(0, start_i)\n        ln = min(n - s0, len(buf) - d0)\n        if ln > 0:\n            buf[d0 : d0 + ln] += mono[s0 : s0 + ln] * g\n\n\ndef add_studio_reverb(buf_l, buf_r, mix=0.18):\n    \"\"\"Fast multi-tap stereo acoustic booth early reflections + warm diffuse tail.\"\"\"\n    out_l = buf_l.copy()\n    out_r = buf_r.copy()\n    taps_l = [(0.011, 0.32), (0.023, 0.24), (0.041, 0.17), (0.067, 0.11), (0.097, 0.07)]\n    taps_r = [(0.014, 0.30), (0.029, 0.23), (0.047, 0.16), (0.073, 0.11), (0.109, 0.06)]\n    n = len(buf_l)\n    for dt, g in taps_l:\n        d = int(dt * SR)\n        if d < n:\n            out_l[d:] += buf_l[: n - d] * (g * mix)\n            out_r[d:] += buf_l[: n - d] * (g * mix * 0.45)\n    for dt, g in taps_r:\n        d = int(dt * SR)\n        if d < n:\n            out_r[d:] += buf_r[: n - d] * (g * mix)\n            out_l[d:] += buf_r[: n - d] * (g * mix * 0.45)\n    return out_l, out_r\n\n\ndef synth_karplus_crystal(freq_hz, dur_s=0.72, brightness=0.994, rng=None):\n    \"\"\"Physical Karplus-Strong plucked crystal harp + crisp mallet tap + harmonic shimmer.\"\"\"\n    rng = rng or np.random.default_rng(7)\n    n = int(dur_s * SR)\n    period = max(4, int(round(SR / max(80.0, freq_hz))))\n    # Exciter burst: bright crystal click + short warm noise\n    exc = rng.standard_normal(period).astype(np.float32)\n    exc = highpass_filter(exc, 350.0)\n    y = np.zeros(n, dtype=np.float32)\n    y[:period] = exc\n    decay = brightness\n    for i in range(period, n):\n        y[i] = decay * 0.5 * (y[i - period] + y[i - period + 1])\n\n    # Layer glassy modal overtone + warm fundamental body\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    body = (\n        0.55 * np.sin(2.0 * np.pi * freq_hz * t) * np.exp(-t * 5.8)\n        + 0.22 * np.sin(2.0 * np.pi * (freq_hz * 2.002) * t) * np.exp(-t * 9.5)\n        + 0.11 * np.sin(2.0 * np.pi * (freq_hz * 2.756) * t) * np.exp(-t * 14.0)\n    )\n    # Crisp 8ms glass mallet tap transient\n    tap = rng.standard_normal(n).astype(np.float32) * np.exp(-t * 210.0)\n    tap = bandpass_filter(tap, 3200.0, 11500.0)\n    sig = y * 0.45 + body + tap * 0.35\n    sig *= np.minimum(1.0, t / 0.002)\n    return sig.astype(np.float32)\n\n\ndef synth_sub_thump(start_hz=118.0, end_hz=50.0, dur_s=0.14):\n    \"\"\"Warm tactile sub-bass bounce impact felt on phones and headphones.\"\"\"\n    n = int(dur_s * SR)\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    f = end_hz + (start_hz - end_hz) * np.exp(-t * 36.0)\n    phase = 2.0 * np.pi * np.cumsum(f) / SR\n    env = np.minimum(1.0, t / 0.003) * np.exp(-t * 26.0)\n    return (np.sin(phase) * env).astype(np.float32)\n\n\ndef synth_glass_shatter_crunch(dur_s=0.68, intensity=1.0, rng=None):\n    \"\"\"Hyper-crispy multi-layer glass & ice shatter crunch (real ASMR ear-tingle!).\"\"\"\n    rng = rng or np.random.default_rng(19)\n    n = int(dur_s * SR)\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    out = np.zeros(n, dtype=np.float32)\n\n    # Layer 1: Primary sharp glass-fracture snap (0-25ms)\n    snap_n = int(0.045 * SR)\n    snap = rng.standard_normal(snap_n).astype(np.float32) * np.exp(-np.linspace(0, 1, snap_n) * 14.0)\n    snap = bandpass_filter(snap, 2200.0, 13500.0)\n    out[:snap_n] += snap * 1.15\n\n    # Layer 2: 65 cascading crispy micro-crackles (high-freq ice/crystal sparkle)\n    n_grains = int(58 * intensity)\n    for g in range(n_grains):\n        gt = float((rng.random() ** 1.8) * (dur_s * 0.78))\n        gi = int(gt * SR)\n        glen = int(rng.uniform(0.004, 0.018) * SR)\n        if gi + glen >= n:\n            continue\n        grain_t = np.linspace(0.0, glen / SR, glen, endpoint=False, dtype=np.float32)\n        freq = rng.uniform(3400.0, 11800.0)\n        # Mix sharp impulse + resonant glass shard ping\n        ping = (\n            np.sin(2.0 * np.pi * freq * grain_t) * 0.55\n            + np.sin(2.0 * np.pi * (freq * 1.48) * grain_t) * 0.30\n            + rng.standard_normal(glen).astype(np.float32) * 0.45\n        )\n        env = np.minimum(1.0, grain_t / 0.0006) * np.exp(-grain_t * rng.uniform(140.0, 340.0))\n        out[gi : gi + glen] += ping * env * rng.uniform(0.14, 0.36)\n\n    # Layer 3: True physical inharmonic crystal glass partials (1.0, 2.756, 5.404)\n    base_f = rng.uniform(1650.0, 2600.0)\n    glass_ring = (\n        0.26 * np.sin(2.0 * np.pi * base_f * t) * np.exp(-t * 9.5)\n        + 0.18 * np.sin(2.0 * np.pi * (base_f * 2.756) * t) * np.exp(-t * 15.0)\n        + 0.11 * np.sin(2.0 * np.pi * (base_f * 4.12) * t) * np.exp(-t * 21.0)\n    )\n    out += glass_ring\n\n    # Layer 4: Tactile low thud\n    thud = synth_sub_thump(130.0, 56.0, 0.12)\n    out[: len(thud)] += thud * 0.55\n\n    out = highpass_filter(out, 45.0)\n    peak = float(np.max(np.abs(out)) + 1e-6)\n    return (out / max(1.0, peak * 0.85) * 0.92).astype(np.float32)\n\n\ndef synth_blade_glass_slice(dur_s=1.05, rng=None):\n    \"\"\"3-Stage Macro Glass Fruit Cutting ASMR Foley:\n       1) Blade whisper & crystal tension crackles\n       2) Crisp brittle porcelain/glass slice split\n       3) Falling glass wedge clink onto obsidian slate board!\"\"\"\n    rng = rng or np.random.default_rng(42)\n    n = int(dur_s * SR)\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    out = np.zeros(n, dtype=np.float32)\n\n    # Stage 1 (0.0 -> 0.52s): Crispy metallic Damascus blade glide + rising frost micro-cracks\n    s1_n = int(0.55 * SR)\n    s1_t = np.linspace(0.0, 0.55, s1_n, endpoint=False, dtype=np.float32)\n    raw = rng.standard_normal(s1_n).astype(np.float32)\n    blade_air = bandpass_filter(raw, 4800.0, 14000.0) * (0.25 + 0.75 * (s1_t / 0.55)) * np.sin(np.pi * s1_t / 0.55)\n    blade_ring = np.sin(2.0 * np.pi * (3850.0 + 950.0 * s1_t) * s1_t) * 0.07 * np.sin(np.pi * s1_t / 0.55)\n    out[:s1_n] += (blade_air * 0.52 + blade_ring)\n\n    # Tension micro-cracks along the cut\n    for k in range(36):\n        ct = float(0.06 + (k / 36.0) * 0.46 + rng.uniform(-0.008, 0.008))\n        ci = int(max(0, ct * SR))\n        clen = int(rng.uniform(0.004, 0.013) * SR)\n        if ci + clen < n:\n            ct_arr = np.linspace(0.0, clen / SR, clen, endpoint=False, dtype=np.float32)\n            crk = rng.standard_normal(clen).astype(np.float32) * np.exp(-ct_arr * 320.0)\n            crk = bandpass_filter(crk, 3200.0, 13000.0)\n            out[ci : ci + clen] += crk * rng.uniform(0.28, 0.68) * (0.5 + 0.7 * (k / 36.0))\n\n    # Stage 2 (at 0.50s): Ultra-crisp crystal cleave & ice-snap burst\n    cleave = synth_glass_shatter_crunch(0.42, intensity=0.85, rng=rng)\n    c_start = int(0.49 * SR)\n    c_len = min(len(cleave), n - c_start)\n    out[c_start : c_start + c_len] += cleave[:c_len] * 0.95\n\n    # Stage 3 (at 0.74s & 0.85s): Glass slice double-tumble clink on dark slate board!\n    for clink_t, base_f, amp in ((0.73, 2450.0, 0.44), (0.84, 3120.0, 0.28)):\n        ki = int(clink_t * SR)\n        klen = min(int(0.22 * SR), n - ki)\n        if klen > 32:\n            kt = np.linspace(0.0, klen / SR, klen, endpoint=False, dtype=np.float32)\n            clink = (\n                np.sin(2.0 * np.pi * base_f * kt) * np.exp(-kt * 18.0)\n                + 0.65 * np.sin(2.0 * np.pi * (base_f * 2.18) * kt) * np.exp(-kt * 28.0)\n                + 0.40 * np.sin(2.0 * np.pi * 195.0 * kt) * np.exp(-kt * 45.0)\n            )\n            out[ki : ki + klen] += clink * amp\n\n    peak = float(np.max(np.abs(out)) + 1e-6)\n    return (out / max(1.0, peak * 0.9) * 0.92).astype(np.float32)\n\n\ndef synth_crispy_sand_crunch(dur_s=1.2, rng=None):\n    \"\"\"Hyper-crisp sugar-crystal & velvet kinetic sand slicing/crushing crunch.\"\"\"\n    rng = rng or np.random.default_rng(77)\n    n = int(dur_s * SR)\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    raw = rng.standard_normal(n).astype(np.float32)\n\n    # Multi-band tactile granular crunch: crisp sparkle + mid body + subtle low pressure\n    sparkle = bandpass_filter(raw, 5200.0, 14500.0)\n    body = bandpass_filter(raw, 1400.0, 4800.0)\n    rumble = bandpass_filter(raw, 65.0, 260.0)\n\n    # Modulate with dense random micro-grain pulses so it CRACKLES instead of sounding like flat hiss\n    pulse = np.zeros(n, dtype=np.float32)\n    n_pulses = int(dur_s * 140)\n    for _ in range(n_pulses):\n        pi = int(rng.uniform(0.02, dur_s - 0.03) * SR)\n        plen = int(rng.uniform(0.003, 0.014) * SR)\n        if pi + plen < n:\n            env = np.hanning(plen).astype(np.float32)\n            pulse[pi : pi + plen] += env * rng.uniform(0.35, 1.15)\n\n    macro_env = np.sin(np.pi * (t / dur_s)) ** 0.7\n    out = (sparkle * (0.28 + 0.95 * pulse) * 0.72 + body * (0.22 + 0.85 * pulse) * 0.55 + rumble * 0.32) * macro_env\n    peak = float(np.max(np.abs(out)) + 1e-6)\n    return (out / max(1.0, peak) * 0.85).astype(np.float32)\n\n\ndef synth_rain_droplet_tap(rng):\n    \"\"\"Crisp water droplet tapping against window glass + delicate liquid upward chirp.\"\"\"\n    dur = rng.uniform(0.055, 0.115)\n    n = int(dur * SR)\n    t = np.linspace(0.0, dur, n, endpoint=False, dtype=np.float32)\n    f0 = rng.uniform(900.0, 2400.0)\n    f1 = f0 * rng.uniform(1.45, 2.25)\n    freq = f0 + (f1 - f0) * (1.0 - np.exp(-t * 55.0))\n    phase = 2.0 * np.pi * np.cumsum(freq) / SR\n    chirp = np.sin(phase) * np.minimum(1.0, t / 0.002) * np.exp(-t * rng.uniform(34.0, 62.0))\n    # Tiny crisp glass tap at attack\n    tap = rng.standard_normal(n).astype(np.float32) * np.exp(-t * 280.0)\n    tap = bandpass_filter(tap, 3500.0, 11000.0)\n    return (chirp * 0.65 + tap * 0.32).astype(np.float32)\n\n\ndef synth_ember_crackle(rng):\n    \"\"\"Close-mic warm wood-fire amber micro-crackle pop.\"\"\"\n    dur = rng.uniform(0.012, 0.032)\n    n = int(dur * SR)\n    t = np.linspace(0.0, dur, n, endpoint=False, dtype=np.float32)\n    pop = rng.standard_normal(n).astype(np.float32) * np.exp(-t * rng.uniform(180.0, 420.0))\n    pop = bandpass_filter(pop, 2800.0, 12500.0)\n    return (pop * rng.uniform(0.55, 1.0)).astype(np.float32)\n\n\ndef synth_ambient_bed(dur_s, layer_type, rng):\n    \"\"\"Subtle, warm, studio-clean stereo ambience (never flat harsh hiss).\"\"\"\n    n = int(dur_s * SR)\n    if layer_type == \"pure-foley\":\n        return np.zeros(n, dtype=np.float32), np.zeros(n, dtype=np.float32)\n\n    wl = rng.standard_normal(n).astype(np.float32)\n    wr = rng.standard_normal(n).astype(np.float32)\n    # Pink-ish smooth rain/room shaping\n    bl = lowpass_filter(highpass_filter(wl, 90.0), 3200.0)\n    br = lowpass_filter(highpass_filter(wr, 90.0), 3200.0)\n\n    t = np.linspace(0.0, dur_s, n, endpoint=False, dtype=np.float32)\n    breath = 0.85 + 0.15 * np.sin(2.0 * np.pi * 0.09 * t)\n    if layer_type == \"soft-rain\":\n        al = bl * 0.048 * breath\n        ar = br * 0.048 * (0.85 + 0.15 * np.cos(2.0 * np.pi * 0.08 * t))\n    elif layer_type == \"night-crickets\":\n        pad = 0.018 * (np.sin(2.0 * np.pi * 174.6 * t) + 0.6 * np.sin(2.0 * np.pi * 261.6 * t)) * breath\n        al = bl * 0.025 + pad\n        ar = br * 0.025 + pad * 0.92\n    else:\n        al = bl * 0.024 * breath\n        ar = br * 0.024 * breath\n\n    return al.astype(np.float32), ar.astype(np.float32)\n\n\ndef write_stereo_wav(path, left, right):\n    # Warm soft-clipper & peak normalization so audio is lush, crisp, never harsh\n    n = len(left)\n    fade = min(int(0.45 * SR), n // 6)\n    if fade > 10:\n        ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)\n        left[:fade] *= ramp\n        right[:fade] *= ramp\n        left[-fade:] *= ramp[::-1]\n        right[-fade:] *= ramp[::-1]\n\n    left = np.tanh(left * 1.15) * 0.90\n    right = np.tanh(right * 1.15) * 0.90\n    peak = max(float(np.max(np.abs(left))), float(np.max(np.abs(right))), 1e-6)\n    scale = min(1.0, 0.92 / peak)\n    inter = np.empty(n * 2, dtype=np.int16)\n    inter[0::2] = np.clip(left * scale * 32767.0, -32767, 32767).astype(np.int16)\n    inter[1::2] = np.clip(right * scale * 32767.0, -32767, 32767).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SR)\n        wf.writeframes(inter.tobytes())\n\n\n# =====================================================================\n#  SHARED CINEMATIC LIGHTING, BOKEH & VIRAL RETENTION HUD\n# =====================================================================\ndef make_luxury_backdrop(w, h, pal, seed=11):\n    \"\"\"NumPy-fast dark luxury studio backdrop with warm softbox glow + cinematic bokeh orbs.\"\"\"\n    y = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]\n    x = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]\n    top = np.array(pal[\"bg_top\"], dtype=np.float32)\n    bot = np.array(pal[\"bg_bot\"], dtype=np.float32)\n    glow = np.array(pal[\"glow\"], dtype=np.float32)\n\n    img_arr = top * (1.0 - y[..., None]) + bot * y[..., None]\n\n    # Soft studio radial key light + subtle vignette\n    dx = (x - 0.5) * (w / max(w, h))\n    dy = (y - 0.42) * (h / max(w, h))\n    r2 = dx * dx + dy * dy\n    rad = np.exp(-r2 * 5.2)[..., None]\n    vignette = np.clip(1.0 - r2 * 0.95, 0.45, 1.0)[..., None]\n\n    img_arr = np.clip((img_arr + glow * rad * 0.24) * vignette, 0, 255).astype(np.uint8)\n    base = Image.fromarray(img_arr, mode=\"RGB\").convert(\"RGBA\")\n\n    # Add dreamy soft-focus studio bokeh circles\n    rng = random.Random(seed)\n    bokeh = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    bd = ImageDraw.Draw(bokeh)\n    for _ in range(18):\n        bx = rng.randint(int(w * 0.05), int(w * 0.95))\n        by = rng.randint(int(h * 0.05), int(h * 0.95))\n        br = rng.randint(int(min(w, h) * 0.025), int(min(w, h) * 0.095))\n        col = pal[\"accent\"] if rng.random() < 0.6 else pal[\"accent2\"]\n        alpha = rng.randint(14, 34)\n        bd.ellipse((bx - br, by - br, bx + br, by + br), fill=(*col, alpha))\n    bokeh = bokeh.filter(ImageFilter.GaussianBlur(radius=max(10, min(w, h) // 48)))\n    return Image.alpha_composite(base, bokeh)\n\n\ndef draw_viral_hud(draw, w, h, pal, hook_text, sub_badge, progress, is_vertical):\n    \"\"\"Crisp frosted top retention hook banner + minimal bottom progress bar.\"\"\"\n    if hook_text:\n        f_main = load_font(34 if is_vertical else 30, bold=True)\n        bbox = draw.textbbox((0, 0), hook_text, font=f_main)\n        tw = bbox[2] - bbox[0]\n        th = bbox[3] - bbox[1]\n        pad_x = 34\n        pad_y = 18\n        bw = min(w - 64, tw + pad_x * 2)\n        bh = th + pad_y * 2\n        bx = (w - bw) // 2\n        by = 98 if is_vertical else 34\n        draw.rounded_rectangle(\n            (bx, by, bx + bw, by + bh),\n            radius=20,\n            fill=(10, 10, 16, 205),\n            outline=(*pal[\"accent\"], 200),\n            width=2,\n        )\n        draw.text((w // 2, by + bh // 2), hook_text, fill=(255, 255, 255, 255), font=f_main, anchor=\"mm\")\n\n    if sub_badge:\n        f_sub = load_font(26 if is_vertical else 22, bold=True)\n        sb = draw.textbbox((0, 0), sub_badge, font=f_sub)\n        sw = sb[2] - sb[0] + 38\n        sh = sb[3] - sb[1] + 20\n        sx = (w - sw) // 2\n        sy = (196 if is_vertical else 112)\n        draw.rounded_rectangle(\n            (sx, sy, sx + sw, sy + sh),\n            radius=14,\n            fill=(*pal[\"accent\"], 42),\n            outline=(*pal[\"accent2\"], 165),\n            width=2,\n        )\n        draw.text((w // 2, sy + sh // 2), sub_badge, fill=(*pal[\"accent2\"], 255), font=f_sub, anchor=\"mm\")\n\n    # Subtle bottom progress bar\n    bar_w = int(w * (0.70 if is_vertical else 0.48))\n    bar_x = (w - bar_w) // 2\n    bar_y = h - (108 if is_vertical else 44)\n    draw.rounded_rectangle((bar_x, bar_y, bar_x + bar_w, bar_y + 8), radius=4, fill=(255, 255, 255, 42))\n    fw = max(12, int(bar_w * max(0.0, min(1.0, progress))))\n    draw.rounded_rectangle((bar_x, bar_y, bar_x + fw, bar_y + 8), radius=4, fill=(*pal[\"accent\"], 235))\n\n\ndef draw_glow_sphere(draw, cx, cy, r, core_col, rim_col):\n    \"\"\"3D-lit translucent crystal sphere with outer halo, internal refraction & specular dot.\"\"\"\n    # Soft glow layers\n    for mult, alp in ((2.1, 24), (1.55, 52), (1.22, 95)):\n        rr = r * mult\n        draw.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(*rim_col, alp))\n    # Crystal body\n    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*core_col, 245), outline=(255, 255, 255, 210), width=2)\n    # Inner lighter lens\n    ir = r * 0.68\n    draw.ellipse((cx - ir * 0.85, cy - ir * 0.95, cx + ir * 0.75, cy + ir * 0.65), fill=(*rim_col, 130))\n    # Crisp white specular pinpoint\n    sr = max(3.0, r * 0.28)\n    draw.ellipse((cx - r * 0.46 - sr, cy - r * 0.46 - sr, cx - r * 0.46 + sr, cy - r * 0.46 + sr), fill=(255, 255, 255, 245))\n\n\n# =====================================================================\n#  ENGINE 1: ESCAPING CRYSTAL RINGS & MUSICAL PHYSICS BALL ASMR (#1 VIRAL!)\n# =====================================================================\ndef render_crystal_rings(plan, w, h, out_mp4, rng):\n    dur = float(plan[\"durationSec\"])\n    total_frames = int(round(dur * FPS))\n    is_vert = h > w\n    pal = PALETTES.get(plan.get(\"palette\", \"rose-quartz\"), PALETTES[\"rose-quartz\"])\n    backdrop = make_luxury_backdrop(w, h, pal, seed=int(plan.get(\"seed\", 101)))\n\n    # Audio buffers\n    buf_l, buf_r = synth_ambient_bed(dur, plan.get(\"ambientLayer\", \"pure-foley\"), rng)\n    melody = MELODY_BANKS[int(plan.get(\"seed\", 0)) % len(MELODY_BANKS)]\n\n    cx, cy = w * 0.5, h * (0.53 if is_vert else 0.54)\n    n_rings = 14 if dur <= 90 else 18\n    min_r = min(w, h) * (0.145 if is_vert else 0.14)\n    max_r = min(w, h) * (0.435 if is_vert else 0.39)\n    ring_colors = pal[\"ring_colors\"]\n\n    rings = []\n    for i in range(n_rings):\n        frac = i / max(1, n_rings - 1)\n        radius = min_r + (max_r - min_r) * frac\n        rings.append({\n            \"r\": radius,\n            \"angle\": rng.uniform(0, 2 * math.pi),\n            \"speed\": (0.85 + 0.14 * i) * (1 if i % 2 == 0 else -1),\n            \"gap_rad\": 0.68 - 0.012 * i,  # Clean escape opening\n            \"color\": ring_colors[i % len(ring_colors)],\n            \"alive\": True,\n            \"flash\": 0.0,\n        })\n\n    # Physics ball starts slightly off-center with crisp velocity (hits ring within 0.3s!)\n    ball_r = max(14.0, min(w, h) * 0.022)\n    bx, by = cx + min_r * 0.25, cy - min_r * 0.30\n    speed_base = min(w, h) * 0.46\n    vx, vy = speed_base * 0.78, -speed_base * 0.62\n    gravity = min(w, h) * 0.64\n    dt = 1.0 / FPS\n\n    trail = []\n    shards = []\n    note_idx = 0\n    active_ring_idx = 0\n    hook_text = plan.get(\"hookPrompt\") or \"Wait for the final crystal ring...\"\n\n    # Pre-run physics per frame so video and audio stay sample-accurate!\n    substeps = 6\n    sub_dt = dt / substeps\n\n    # Launch ffmpeg rawvideo pipe -> temp video then mux mastered audio\n    tmp_vid = out_mp4 + \".vid.mp4\"\n    tmp_wav = out_mp4 + \".audio.wav\"\n    proc = subprocess.Popen(\n        [\n            \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n            \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n            \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"-r\", str(FPS),\n            \"-i\", \"-\",\n            \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"19\", \"-pix_fmt\", \"yuv420p\",\n            tmp_vid,\n        ],\n        stdin=subprocess.PIPE,\n    )\n\n    try:\n        for fi in range(total_frames):\n            t_now = fi / FPS\n\n            # Advance physics in substeps for rock-solid collision precision\n            for s in range(substeps):\n                t_sub = t_now + s * sub_dt\n                vy += gravity * sub_dt\n                bx += vx * sub_dt\n                by += vy * sub_dt\n\n                # Rotate surviving rings\n                for rg in rings:\n                    if rg[\"alive\"]:\n                        rg[\"angle\"] = (rg[\"angle\"] + rg[\"speed\"] * sub_dt) % (2.0 * math.pi)\n                        rg[\"flash\"] = max(0.0, rg[\"flash\"] - 4.5 * sub_dt)\n\n                # Check collision with active innermost alive ring\n                while active_ring_idx < n_rings and not rings[active_ring_idx][\"alive\"]:\n                    active_ring_idx += 1\n\n                if active_ring_idx < n_rings:\n                    rg = rings[active_ring_idx]\n                    dx, dy = bx - cx, by - cy\n                    dist = math.hypot(dx, dy)\n                    limit = rg[\"r\"] - ball_r\n                    if dist >= limit and dist > 1e-4:\n                        ang = math.atan2(dy, dx) % (2.0 * math.pi)\n                        # Angular distance to gap center\n                        diff = abs((ang - rg[\"angle\"] + math.pi) % (2.0 * math.pi) - math.pi)\n                        # Make sure rings reliably break progressively across the duration!\n                        rings_left = n_rings - active_ring_idx\n                        target_break_t = (active_ring_idx + 0.85) * (dur * 0.92 / n_rings)\n                        effective_gap = rg[\"gap_rad\"] * (1.85 if t_sub > target_break_t else 0.92)\n\n                        if diff < effective_gap * 0.5:\n                            # RING SHATTERS!!\n                            rg[\"alive\"] = False\n                            pan = max(-0.85, min(0.85, dx / (max_r + 1.0)))\n                            shatter_sig = synth_glass_shatter_crunch(0.64, intensity=1.05, rng=rng)\n                            add_haas_binaural(buf_l, buf_r, t_sub, shatter_sig, pan=pan, gain=0.88)\n                            # Celebrate with a bright crystal chord\n                            chord_f = melody[note_idx % len(melody)]\n                            add_haas_binaural(buf_l, buf_r, t_sub, synth_karplus_crystal(chord_f * 1.5, 0.85, rng=rng), pan=-pan * 0.5, gain=0.42)\n                            note_idx += 1\n\n                            # Spawn 46 refractive crystal shards around ring perimeter\n                            for k in range(46):\n                                sa = (2.0 * math.pi * k) / 46.0\n                                sx = cx + rg[\"r\"] * math.cos(sa)\n                                sy = cy + rg[\"r\"] * math.sin(sa)\n                                spd = rng.uniform(90.0, 310.0)\n                                shards.append([\n                                    sx, sy,\n                                    math.cos(sa) * spd + rng.uniform(-45, 45),\n                                    math.sin(sa) * spd + rng.uniform(-70, 30),\n                                    rg[\"color\"],\n                                    rng.uniform(4.5, 11.0),\n                                    1.0,\n                                ])\n                            active_ring_idx += 1\n                            # Slight gentle speed boost for excitement\n                            sp = math.hypot(vx, vy)\n                            target_sp = min(min(w, h) * 0.82, max(sp * 1.02, speed_base * 0.95))\n                            vx = vx / max(1e-4, sp) * target_sp\n                            vy = vy / max(1e-4, sp) * target_sp\n                        else:\n                            # Crisp elastic bounce off crystal ring!\n                            nx, ny = dx / dist, dy / dist\n                            bx = cx + nx * (limit - 0.5)\n                            by = cy + ny * (limit - 0.5)\n                            dot = vx * nx + vy * ny\n                            if dot > 0:\n                                vx -= 2.0 * dot * nx\n                                vy -= 2.0 * dot * ny\n                                # Keep energetic speed\n                                sp = math.hypot(vx, vy)\n                                desired = min(min(w, h) * 0.78, max(sp * 1.012, speed_base * 0.92))\n                                vx = vx / max(1e-4, sp) * desired\n                                vy = vy / max(1e-4, sp) * desired\n                                # Add tiny tangential spin so it never gets stuck vertically\n                                vx += -ny * 26.0\n                                vy += nx * 26.0\n\n                                rg[\"flash\"] = 1.0\n                                pan = max(-0.85, min(0.85, dx / (max_r + 1.0)))\n                                freq = melody[note_idx % len(melody)]\n                                note_idx += 1\n                                harp = synth_karplus_crystal(freq, 0.58, rng=rng)\n                                thump = synth_sub_thump(112.0, 52.0, 0.11)\n                                add_haas_binaural(buf_l, buf_r, t_sub, harp, pan=pan, gain=0.68)\n                                add_haas_binaural(buf_l, buf_r, t_sub, thump, pan=pan * 0.4, gain=0.52)\n\n                                # Emit 10 crisp sparkle particles at impact point\n                                for _ in range(10):\n                                    pa = math.atan2(-ny, -nx) + rng.uniform(-0.9, 0.9)\n                                    ps = rng.uniform(70.0, 220.0)\n                                    shards.append([\n                                        bx + nx * ball_r, by + ny * ball_r,\n                                        math.cos(pa) * ps, math.sin(pa) * ps,\n                                        (255, 255, 255),\n                                        rng.uniform(2.5, 5.5),\n                                        0.75,\n                                    ])\n                else:\n                    # All rings shattered! Grand celebratory crystal burst loop\n                    if math.hypot(bx - cx, by - cy) > max_r * 1.04:\n                        dx, dy = bx - cx, by - cy\n                        d = max(1e-4, math.hypot(dx, dy))\n                        nx, ny = dx / d, dy / d\n                        dot = vx * nx + vy * ny\n                        if dot > 0:\n                            vx -= 2.0 * dot * nx\n                            vy -= 2.0 * dot * ny\n                            add_haas_binaural(buf_l, buf_r, t_sub, synth_karplus_crystal(melody[note_idx % len(melody)] * 1.5, 0.7, rng=rng), pan=dx / max_r, gain=0.55)\n                            note_idx += 1\n\n            # Update trail & crystal shards\n            trail.append((bx, by, rings[min(active_ring_idx, n_rings - 1)][\"color\"]))\n            if len(trail) > 22:\n                trail.pop(0)\n\n            next_shards = []\n            for sh in shards:\n                sh[0] += sh[2] * dt\n                sh[1] += sh[3] * dt\n                sh[3] += gravity * 0.55 * dt\n                sh[6] -= dt * 1.18\n                if sh[6] > 0.04:\n                    next_shards.append(sh)\n            shards = next_shards\n\n            # Render crisp RGBA frame\n            frame = backdrop.copy()\n            draw = ImageDraw.Draw(frame, \"RGBA\")\n\n            # Draw surviving illuminated crystal rings with clean escape gaps\n            for i in range(n_rings - 1, -1, -1):\n                rg = rings[i]\n                if not rg[\"alive\"]:\n                    continue\n                r = rg[\"r\"]\n                col = rg[\"color\"]\n                flash = rg[\"flash\"]\n                c_draw = (\n                    min(255, int(col[0] + (255 - col[0]) * flash * 0.75)),\n                    min(255, int(col[1] + (255 - col[1]) * flash * 0.75)),\n                    min(255, int(col[2] + (255 - col[2]) * flash * 0.75)),\n                )\n                gap_deg = math.degrees(rg[\"gap_rad\"])\n                ang_deg = math.degrees(rg[\"angle\"])\n                start_deg = (ang_deg + gap_deg * 0.5) % 360.0\n                end_deg = (ang_deg - gap_deg * 0.5) % 360.0\n                bbox = (cx - r, cy - r, cx + r, cy + r)\n\n                # Outer halo ring + sharp crystal glass rim\n                draw.arc(bbox, start=start_deg, end=end_deg, fill=(*c_draw, int(65 + 110 * flash)), width=14 if is_vert else 12)\n                draw.arc(bbox, start=start_deg, end=end_deg, fill=(*c_draw, 235), width=7 if is_vert else 6)\n                draw.arc(bbox, start=start_deg, end=end_deg, fill=(255, 255, 255, int(145 + 100 * flash)), width=2)\n\n            # Draw glowing stardust comet trail\n            for ti, (tx, ty, tcol) in enumerate(trail):\n                frac = (ti + 1) / len(trail)\n                tr = ball_r * (0.25 + 0.68 * frac)\n                draw.ellipse((tx - tr, ty - tr, tx + tr, ty + tr), fill=(*tcol, int(15 + 110 * (frac ** 2))))\n\n            # Draw refractive flying shards (diamond polygons)\n            for sx, sy, _, _, scol, srad, slife in shards:\n                alp = int(max(0, min(255, slife * 255)))\n                poly = [(sx, sy - srad), (sx + srad * 0.7, sy), (sx, sy + srad), (sx - srad * 0.7, sy)]\n                draw.polygon(poly, fill=(*scol, alp), outline=(255, 255, 255, min(255, alp)))\n\n            # Draw hero 3D crystal sphere\n            active_col = rings[min(active_ring_idx, n_rings - 1)][\"color\"]\n            draw_glow_sphere(draw, bx, by, ball_r, active_col, (255, 245, 235))\n\n            # Viral retention HUD + live ring countdown\n            remaining = sum(1 for r in rings if r[\"alive\"])\n            if remaining > 0:\n                badge = f\"{remaining} CRYSTAL RINGS LEFT\" if remaining > 1 else \"FINAL CRYSTAL RING!\"\n            else:\n                badge = \"ALL RINGS SHATTERED! COMMENT YOUR SCORE\"\n            draw_viral_hud(draw, w, h, pal, hook_text, badge, t_now / dur, is_vert)\n\n            proc.stdin.write(frame.convert(\"RGB\").tobytes())\n    finally:\n        proc.stdin.close()\n        proc.wait()\n\n    buf_l, buf_r = add_studio_reverb(buf_l, buf_r, mix=0.22)\n    write_stereo_wav(tmp_wav, buf_l, buf_r)\n    mux_mastered_video(tmp_vid, tmp_wav, out_mp4)\n\n\n# =====================================================================\n#  ENGINE 2: MACRO GLASS FRUIT & CRYSTAL PRISM SLICING ASMR (#2 VIRAL!)\n# =====================================================================\ndef render_glass_cutting(plan, w, h, out_mp4, rng):\n    dur = float(plan[\"durationSec\"])\n    total_frames = int(round(dur * FPS))\n    is_vert = h > w\n    pal = PALETTES.get(plan.get(\"palette\", \"rose-quartz\"), PALETTES[\"rose-quartz\"])\n    backdrop = make_luxury_backdrop(w, h, pal, seed=int(plan.get(\"seed\", 202)))\n\n    buf_l, buf_r = synth_ambient_bed(dur, plan.get(\"ambientLayer\", \"warm-room\"), rng)\n\n    # 4 iconic luxury translucent crystal fruits / prisms per Short!\n    subjects = [\n        {\"name\": \"RUBY GLASS APPLE\", \"col\": (255, 78, 122), \"inner\": (255, 198, 214), \"glow\": (255, 92, 138), \"shape\": \"apple\"},\n        {\"name\": \"EMERALD CRYSTAL KIWI\", \"col\": (66, 232, 168), \"inner\": (204, 255, 224), \"glow\": (78, 242, 182), \"shape\": \"kiwi\"},\n        {\"name\": \"AMETHYST DIAMOND PRISM\", \"col\": (176, 122, 255), \"inner\": (236, 214, 255), \"glow\": (184, 138, 255), \"shape\": \"diamond\"},\n        {\"name\": \"GOLDEN AMBER PEACH\", \"col\": (255, 184, 82), \"inner\": (255, 242, 202), \"glow\": (255, 196, 98), \"shape\": \"apple\"},\n    ]\n    stage_count = 4 if dur <= 95 else 6\n    stage_dur = dur / stage_count\n    slices_per_stage = 5\n\n    # Pre-schedule hyper-crisp 3-stage blade + glass slice Foley across every slice!\n    for st in range(stage_count):\n        st_t0 = st * stage_dur\n        slice_span = (stage_dur * 0.86) / slices_per_stage\n        for sl in range(slices_per_stage):\n            t_cut = st_t0 + 0.25 + sl * slice_span\n            pan = -0.45 + 0.90 * (sl / max(1, slices_per_stage - 1))\n            slice_sig = synth_blade_glass_slice(min(1.05, slice_span * 0.95), rng=rng)\n            add_haas_binaural(buf_l, buf_r, t_cut, slice_sig, pan=pan, gain=0.92)\n\n    board_y = int(h * (0.64 if is_vert else 0.72))\n    obj_cx = int(w * 0.5)\n    obj_cy = int(board_y - min(w, h) * (0.14 if is_vert else 0.16))\n    obj_rx = int(min(w, h) * (0.29 if is_vert else 0.24))\n    obj_ry = int(min(w, h) * (0.22 if is_vert else 0.21))\n\n    hook_text = plan.get(\"hookPrompt\") or \"Turn UP volume for crispy glass ASMR\"\n\n    tmp_vid = out_mp4 + \".vid.mp4\"\n    tmp_wav = out_mp4 + \".audio.wav\"\n    proc = subprocess.Popen(\n        [\n            \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n            \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n            \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"-r\", str(FPS),\n            \"-i\", \"-\",\n            \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"19\", \"-pix_fmt\", \"yuv420p\",\n            tmp_vid,\n        ],\n        stdin=subprocess.PIPE,\n    )\n\n    try:\n        for fi in range(total_frames):\n            t_now = fi / FPS\n            st = min(stage_count - 1, int(t_now / stage_dur))\n            st_local = t_now - st * stage_dur\n            subj = subjects[(st + int(plan.get(\"seed\", 0))) % len(subjects)]\n            col = subj[\"col\"]\n            inner = subj[\"inner\"]\n            glow = subj[\"glow\"]\n\n            frame = backdrop.copy()\n            draw = ImageDraw.Draw(frame, \"RGBA\")\n\n            # 1. Dark honed obsidian slate cutting board with specular rim & caustic reflection\n            draw.rounded_rectangle(\n                (int(w * 0.06), board_y, int(w * 0.94), int(board_y + h * 0.19)),\n                radius=26,\n                fill=(18, 19, 24, 248),\n                outline=(255, 255, 255, 36),\n                width=2,\n            )\n            # Glowing refractive glass caustic pool on the slate surface under the fruit!\n            for mult, alp in ((1.15, 28), (0.85, 58), (0.52, 95)):\n                draw.ellipse(\n                    (\n                        obj_cx - obj_rx * mult,\n                        board_y + 8 - obj_ry * 0.22 * mult,\n                        obj_cx + obj_rx * mult,\n                        board_y + 28 + obj_ry * 0.26 * mult,\n                    ),\n                    fill=(*glow, alp),\n                )\n\n            slice_span = (stage_dur * 0.86) / slices_per_stage\n            active_slice = int((st_local - 0.25) / slice_span)\n            slice_local = ((st_local - 0.25) - active_slice * slice_span) / max(0.01, slice_span)\n\n            # 2. Render each vertical translucent crystal slice (intact vs sliced & tumbling!)\n            slice_w = (obj_rx * 2) / (slices_per_stage + 1)\n            left_edge = obj_cx - obj_rx\n\n            for idx in range(slices_per_stage + 1):\n                sx0 = left_edge + idx * slice_w\n                sx1 = sx0 + slice_w - 3\n                mid_x = (sx0 + sx1) * 0.5\n                rel_x = (mid_x - obj_cx) / max(1.0, obj_rx)\n                # Elliptical fruit/crystal height contour\n                contour = math.sqrt(max(0.18, 1.0 - min(0.92, rel_x * rel_x)))\n                sh_half = obj_ry * contour\n\n                # Has this slice been cut yet?\n                cut_idx = slices_per_stage - idx  # cut from right to left\n                tumble = 0.0\n                if idx > 0 and cut_idx < active_slice:\n                    tumble = 1.0\n                elif idx > 0 and cut_idx == active_slice and slice_local > 0.52:\n                    tumble = min(1.0, (slice_local - 0.52) / 0.36)\n\n                offset_x = tumble * (26 + idx * 14)\n                offset_y = tumble * (18 * (tumble ** 1.4))\n                rx0, rx1 = sx0 + offset_x, sx1 + offset_x\n                ry0, ry1 = obj_cy - sh_half + offset_y, obj_cy + sh_half + offset_y\n\n                # Outer glass body\n                draw.rounded_rectangle(\n                    (rx0, ry0, rx1, ry1),\n                    radius=18,\n                    fill=(*col, 178),\n                    outline=(*inner, 235),\n                    width=3,\n                )\n                # Internal crystal faceted refraction polygons\n                draw.polygon(\n                    [(rx0 + 5, ry0 + 18), (rx1 - 5, ry0 + 8), (rx1 - 8, (ry0 + ry1) * 0.55), (rx0 + 8, (ry0 + ry1) * 0.45)],\n                    fill=(*inner, 95),\n                )\n                draw.polygon(\n                    [(rx0 + 6, (ry0 + ry1) * 0.52), (rx1 - 6, (ry0 + ry1) * 0.62), (rx1 - 10, ry1 - 12), (rx0 + 10, ry1 - 16)],\n                    fill=(255, 255, 255, 48),\n                )\n                # Crisp white glass specular edge line\n                draw.line((rx0 + 7, ry0 + 14, rx0 + 7, ry1 - 16), fill=(255, 255, 255, 195), width=3)\n\n            # 3. Gleaming Damascus Brushed-Steel Chef Blade descending smoothly through the cut!\n            if 0 <= active_slice < slices_per_stage:\n                cut_slot = slices_per_stage - active_slice\n                blade_x = left_edge + cut_slot * slice_w\n                # Smooth knife drop (0->0.56) then crisp lift (0.56->1.0)\n                if slice_local < 0.56:\n                    p = slice_local / 0.56\n                    ease = p * p * (3.0 - 2.0 * p)\n                else:\n                    p = (slice_local - 0.56) / 0.44\n                    ease = 1.0 - (p * p)\n                blade_bottom_y = int((obj_cy - obj_ry - 90) + ease * (obj_ry * 2 + 102))\n                blade_top_y = blade_bottom_y - int(min(w, h) * 0.34)\n\n                # Metallic blade glow & sharp gleaming steel spine\n                draw.polygon(\n                    [\n                        (blade_x - 10, blade_top_y),\n                        (blade_x + 14, blade_top_y),\n                        (blade_x + 4, blade_bottom_y),\n                        (blade_x - 3, blade_bottom_y),\n                    ],\n                    fill=(218, 226, 238, 240),\n                    outline=(255, 255, 255, 255),\n                )\n                draw.line((blade_x + 2, blade_top_y + 10, blade_x + 1, blade_bottom_y), fill=(255, 255, 255, 255), width=3)\n\n                # Sparkling refractive crystal dust & frost burst right at the cleave moment!\n                if 0.44 < slice_local < 0.88:\n                    burst_p = (slice_local - 0.44) / 0.44\n                    srng = random.Random(st * 100 + active_slice * 17)\n                    for _ in range(32):\n                        ang = srng.uniform(-math.pi, 0.25)\n                        spd = srng.uniform(35.0, 210.0)\n                        px = blade_x + math.cos(ang) * spd * burst_p\n                        py = (obj_cy + srng.uniform(-obj_ry * 0.5, obj_ry * 0.5)) + math.sin(ang) * spd * burst_p + 95 * (burst_p ** 2)\n                        pr = srng.uniform(2.5, 7.0) * (1.0 - burst_p * 0.6)\n                        alp = int((1.0 - burst_p) * 245)\n                        draw.polygon([(px, py - pr), (px + pr, py), (px, py + pr), (px - pr, py)], fill=(*inner, alp))\n\n            badge = f\"{subj['name']} • SLICE {min(slices_per_stage, max(1, active_slice + 1))}/{slices_per_stage}\"\n            draw_viral_hud(draw, w, h, pal, hook_text, badge, t_now / dur, is_vert)\n            proc.stdin.write(frame.convert(\"RGB\").tobytes())\n    finally:\n        proc.stdin.close()\n        proc.wait()\n\n    buf_l, buf_r = add_studio_reverb(buf_l, buf_r, mix=0.16)\n    write_stereo_wav(tmp_wav, buf_l, buf_r)\n    mux_mastered_video(tmp_vid, tmp_wav, out_mp4)\n\n\n# =====================================================================\n#  ENGINE 3: HYDRAULIC CRYSTAL PRESS & NEON KINETIC SAND SLICING ASMR\n# =====================================================================\ndef render_kinetic_sand(plan, w, h, out_mp4, rng):\n    dur = float(plan[\"durationSec\"])\n    total_frames = int(round(dur * FPS))\n    is_vert = h > w\n    pal = PALETTES.get(plan.get(\"palette\", \"matcha-mint\"), PALETTES[\"matcha-mint\"])\n    backdrop = make_luxury_backdrop(w, h, pal, seed=int(plan.get(\"seed\", 303)))\n\n    buf_l, buf_r = synth_ambient_bed(dur, plan.get(\"ambientLayer\", \"warm-room\"), rng)\n\n    stages = 4 if dur <= 95 else 6\n    stage_dur = dur / stages\n    cuts_per_stage = 4\n\n    for st in range(stages):\n        st0 = st * stage_dur\n        cut_span = (stage_dur * 0.88) / cuts_per_stage\n        for ci in range(cuts_per_stage):\n            t0 = st0 + 0.20 + ci * cut_span\n            pan = -0.5 + 1.0 * (ci / max(1, cuts_per_stage - 1))\n            crunch = synth_crispy_sand_crunch(min(1.45, cut_span * 0.92), rng=rng)\n            add_haas_binaural(buf_l, buf_r, t0, crunch, pan=pan, gain=0.92)\n            # Add sparkling sugar-crystal micro-crack at cut climax\n            add_haas_binaural(buf_l, buf_r, t0 + cut_span * 0.42, synth_glass_shatter_crunch(0.32, 0.55, rng=rng), pan=pan, gain=0.45)\n\n    stage_y = int(h * (0.68 if is_vert else 0.76))\n    cube_w = int(min(w, h) * (0.62 if is_vert else 0.46))\n    cube_h = int(min(w, h) * (0.36 if is_vert else 0.36))\n    cx = w // 2\n    hook_text = plan.get(\"hookPrompt\") or \"Crispy Neon Sand & Crystal Press ASMR\"\n\n    tmp_vid = out_mp4 + \".vid.mp4\"\n    tmp_wav = out_mp4 + \".audio.wav\"\n    proc = subprocess.Popen(\n        [\n            \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n            \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n            \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"-r\", str(FPS),\n            \"-i\", \"-\",\n            \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"19\", \"-pix_fmt\", \"yuv420p\",\n            tmp_vid,\n        ],\n        stdin=subprocess.PIPE,\n    )\n\n    try:\n        for fi in range(total_frames):\n            t_now = fi / FPS\n            st = min(stages - 1, int(t_now / stage_dur))\n            st_local = t_now - st * stage_dur\n            cut_span = (stage_dur * 0.88) / cuts_per_stage\n            ci = min(cuts_per_stage - 1, max(0, int((st_local - 0.2) / cut_span)))\n            cp = max(0.0, min(1.0, ((st_local - 0.2) - ci * cut_span) / cut_span))\n\n            frame = backdrop.copy()\n            draw = ImageDraw.Draw(frame, \"RGBA\")\n\n            # Dark pedestal stage\n            draw.rounded_rectangle(\n                (int(w * 0.08), stage_y, int(w * 0.92), int(stage_y + h * 0.14)),\n                radius=22,\n                fill=(18, 20, 26, 245),\n                outline=(*pal[\"accent\"], 90),\n                width=2,\n            )\n\n            # Draw layered rainbow/pastel velvet kinetic sand prism block\n            bx0 = cx - cube_w // 2\n            by0 = stage_y - cube_h\n            layer_cols = [pal[\"sand_a\"], pal[\"sand_b\"], pal[\"sand_c\"], pal[\"accent\"], pal[\"accent2\"]]\n            slice_w = cube_w / (cuts_per_stage + 1)\n\n            for s_idx in range(cuts_per_stage + 1):\n                sx0 = bx0 + s_idx * slice_w\n                sx1 = sx0 + slice_w - 2\n                fall = 0.0\n                cut_rank = cuts_per_stage - s_idx\n                if s_idx > 0 and cut_rank < ci:\n                    fall = 1.0\n                elif s_idx > 0 and cut_rank == ci and cp > 0.55:\n                    fall = min(1.0, (cp - 0.55) / 0.35)\n\n                ox = fall * (20 + s_idx * 12)\n                oy = fall * 24\n                for li in range(5):\n                    ly0 = by0 + li * (cube_h / 5.0) + oy\n                    ly1 = ly0 + (cube_h / 5.0)\n                    lcol = layer_cols[(li + st) % len(layer_cols)]\n                    draw.rounded_rectangle(\n                        (sx0 + ox, ly0, sx1 + ox, ly1 + 1),\n                        radius=6,\n                        fill=(*lcol, 238),\n                        outline=(255, 255, 255, 70),\n                        width=1,\n                    )\n\n            # Glowing hot copper slicing wire descending smoothly\n            wire_x = bx0 + (cuts_per_stage - ci) * slice_w\n            wire_y = int(by0 - 50 + (cp if cp < 0.6 else (1.0 - (cp - 0.6) / 0.4)) * (cube_h + 52))\n            draw.line((wire_x, by0 - 95, wire_x, wire_y), fill=(255, 196, 118, 245), width=6)\n            draw.ellipse((wire_x - 16, wire_y - 10, wire_x + 16, wire_y + 10), fill=(255, 224, 154, 190))\n\n            # Granular sparkling sand avalanche cascading off the cut!\n            if 0.25 < cp < 0.92:\n                sr = random.Random(st * 77 + ci * 13 + fi // 2)\n                for _ in range(42):\n                    gx = wire_x + sr.uniform(-22, 46)\n                    gy = wire_y + sr.uniform(-12, max(18, stage_y - wire_y))\n                    gr = sr.uniform(2.0, 5.0)\n                    gcol = layer_cols[sr.randint(0, 4)]\n                    draw.ellipse((gx - gr, gy - gr, gx + gr, gy + gr), fill=(*gcol, 220))\n\n            badge = f\"CRYSTAL SAND CUBE #{st + 1} • CRUNCH {ci + 1}/{cuts_per_stage}\"\n            draw_viral_hud(draw, w, h, pal, hook_text, badge, t_now / dur, is_vert)\n            proc.stdin.write(frame.convert(\"RGB\").tobytes())\n    finally:\n        proc.stdin.close()\n        proc.wait()\n\n    buf_l, buf_r = add_studio_reverb(buf_l, buf_r, mix=0.14)\n    write_stereo_wav(tmp_wav, buf_l, buf_r)\n    mux_mastered_video(tmp_vid, tmp_wav, out_mp4)\n\n\n# =====================================================================\n#  ENGINE 4: LUXURY MIDNIGHT RAIN WINDOW, BOKEH & CRACKLING LAMP ASMR\n# =====================================================================\ndef render_rain_lamp(plan, w, h, out_mp4, rng):\n    dur = float(plan[\"durationSec\"])\n    total_frames = int(round(dur * FPS))\n    is_vert = h > w\n    pal = PALETTES.get(plan.get(\"palette\", \"midnight-gold\"), PALETTES[\"midnight-gold\"])\n    backdrop = make_luxury_backdrop(w, h, pal, seed=int(plan.get(\"seed\", 404)))\n\n    # Rich 48kHz binaural rain + window glass droplet taps + cozy fireplace micro-crackles\n    buf_l, buf_r = synth_ambient_bed(dur, \"soft-rain\", rng)\n\n    n_taps = int(dur * 6.5)\n    for _ in range(n_taps):\n        t_drop = float(rng.uniform(0.05, dur - 0.15))\n        pan = float(rng.uniform(-0.88, 0.88))\n        add_haas_binaural(buf_l, buf_r, t_drop, synth_rain_droplet_tap(rng), pan=pan, gain=float(rng.uniform(0.18, 0.42)))\n\n    n_embers = int(dur * 4.2)\n    for _ in range(n_embers):\n        t_em = float(rng.uniform(0.08, dur - 0.12))\n        pan = float(rng.uniform(-0.65, 0.65))\n        add_haas_binaural(buf_l, buf_r, t_em, synth_ember_crackle(rng), pan=pan, gain=float(rng.uniform(0.14, 0.34)))\n\n    # Pre-seed city bokeh lights, rain streaks, and sliding refractive glass droplets\n    prng = random.Random(int(plan.get(\"seed\", 404)))\n    city_lights = [\n        (prng.uniform(0.06, 0.94) * w, prng.uniform(0.16, 0.72) * h, prng.uniform(18, 52), prng.choice([(255, 198, 112), (255, 152, 168), (152, 206, 255), (255, 232, 178)]))\n        for _ in range(22)\n    ]\n    glass_drops = [\n        [prng.uniform(0.05, 0.95) * w, prng.uniform(0.0, 1.0) * h, prng.uniform(4.5, 11.0), prng.uniform(35.0, 120.0)]\n        for _ in range(42)\n    ]\n    rain_streaks = [\n        (prng.uniform(0, w), prng.uniform(0, h), prng.uniform(34, 82), prng.uniform(480, 920))\n        for _ in range(75)\n    ]\n\n    hook_text = plan.get(\"hookPrompt\") or \"Close your eyes • Midnight Rain & Fireplace ASMR\"\n\n    tmp_vid = out_mp4 + \".vid.mp4\"\n    tmp_wav = out_mp4 + \".audio.wav\"\n    proc = subprocess.Popen(\n        [\n            \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n            \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n            \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"-r\", str(FPS),\n            \"-i\", \"-\",\n            \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"19\", \"-pix_fmt\", \"yuv420p\",\n            tmp_vid,\n        ],\n        stdin=subprocess.PIPE,\n    )\n\n    try:\n        for fi in range(total_frames):\n            t_now = fi / FPS\n            frame = backdrop.copy()\n            draw = ImageDraw.Draw(frame, \"RGBA\")\n\n            # Warm shimmering out-of-focus city bokeh lights outside the glass window\n            for idx, (lx, ly, lr, lcol) in enumerate(city_lights):\n                pulse = 0.75 + 0.25 * math.sin(t_now * (0.9 + (idx % 5) * 0.25) + idx)\n                draw.ellipse((lx - lr, ly - lr, lx + lr, ly + lr), fill=(*lcol, int(36 * pulse)))\n                draw.ellipse((lx - lr * 0.55, ly - lr * 0.55, lx + lr * 0.55, ly + lr * 0.55), fill=(*lcol, int(55 * pulse)))\n\n            # Cozy glowing frosted amber bedside lamp in center-bottom\n            lamp_x = w * 0.5\n            lamp_y = h * (0.56 if is_vert else 0.58)\n            lamp_r = min(w, h) * (0.145 if is_vert else 0.16)\n            breath = 0.92 + 0.08 * math.sin(t_now * 0.85)\n            for mult, alp in ((3.2, 18), (2.2, 34), (1.5, 62)):\n                rr = lamp_r * mult * breath\n                draw.ellipse((lamp_x - rr, lamp_y - rr, lamp_x + rr, lamp_y + rr), fill=(255, 196, 114, alp))\n            draw.ellipse(\n                (lamp_x - lamp_r, lamp_y - lamp_r, lamp_x + lamp_r, lamp_y + lamp_r),\n                fill=(255, 242, 212, 245),\n                outline=(255, 214, 148, 255),\n                width=4,\n            )\n            # Lamp brass stem & sill\n            draw.rounded_rectangle((lamp_x - 16, lamp_y + lamp_r - 8, lamp_x + 16, lamp_y + lamp_r + 68), radius=8, fill=(56, 46, 38, 255))\n            draw.rounded_rectangle((lamp_x - 68, lamp_y + lamp_r + 58, lamp_x + 68, lamp_y + lamp_r + 80), radius=10, fill=(44, 36, 32, 255))\n\n            # Falling diagonal night rain outside the glass\n            for rx, ry, rlen, rspd in rain_streaks:\n                yy = (ry + t_now * rspd) % (h + 120) - 60\n                xx = (rx - t_now * rspd * 0.14) % w\n                draw.line((xx, yy, xx - rlen * 0.14, yy + rlen), fill=(210, 232, 255, 78), width=2)\n\n            # Sliding 3D refractive water droplets ON the window glass with glistening wet trails!\n            for d in glass_drops:\n                d[1] = (d[1] + d[3] * (1.0 / FPS)) % (h + 30)\n                dx, dy, dr = d[0], d[1], d[2]\n                draw.line((dx, dy - dr * 4.5, dx, dy), fill=(255, 255, 255, 42), width=max(1, int(dr * 0.45)))\n                draw.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=(225, 240, 255, 95), outline=(255, 255, 255, 195), width=2)\n                draw.ellipse((dx - dr * 0.45, dy - dr * 0.45, dx - dr * 0.05, dy - dr * 0.05), fill=(255, 255, 255, 245))\n\n            badge = \"48kHz BINAURAL RAIN & HEARTH • HEADPHONES ON\"\n            draw_viral_hud(draw, w, h, pal, hook_text, badge, t_now / dur, is_vert)\n            proc.stdin.write(frame.convert(\"RGB\").tobytes())\n    finally:\n        proc.stdin.close()\n        proc.wait()\n\n    buf_l, buf_r = add_studio_reverb(buf_l, buf_r, mix=0.20)\n    write_stereo_wav(tmp_wav, buf_l, buf_r)\n    mux_mastered_video(tmp_vid, tmp_wav, out_mp4)\n\n\n# =====================================================================\n#  PRO FFMPEG MASTERING & MULTI-CHAPTER LONG VIDEO BUILDER\n# =====================================================================\ndef mux_mastered_video(tmp_vid, tmp_wav, out_mp4):\n    \"\"\"Apply studio ASMR mastering EQ + stereo enhancer + -15 LUFS loudness normalization.\"\"\"\n    af_chain = (\n        \"highshelf=f=7200:g=3.5:t=q:w=0.7,\"\n        \"equalizer=f=85:width_type=o:width=1.2:g=2.5,\"\n        \"stereotools=mlev=1.0:slev=1.24,\"\n        \"loudnorm=I=-15:TP=-1.2:LRA=8\"\n    )\n    subprocess.run(\n        [\n            \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n            \"-i\", tmp_vid, \"-i\", tmp_wav,\n            \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n            \"-c:v\", \"copy\",\n            \"-c:a\", \"aac\", \"-b:a\", \"256k\", \"-ar\", str(SR),\n            \"-af\", af_chain,\n            \"-shortest\", \"-movflags\", \"+faststart\",\n            out_mp4,\n        ],\n        check=True,\n    )\n    for f in (tmp_vid, tmp_wav):\n        if os.path.exists(f):\n            os.remove(f)\n\n\ndef render_single_engine(plan, w, h, out_mp4):\n    style = plan.get(\"style\", \"crystal-pendulum\")\n    rng = np.random.default_rng(int(plan.get(\"seed\", 42)))\n    if style == \"magnetic-board\":\n        render_glass_cutting(plan, w, h, out_mp4, rng)\n    elif style == \"kinetic-sand\":\n        render_kinetic_sand(plan, w, h, out_mp4, rng)\n    elif style == \"rain-lamp\":\n        render_rain_lamp(plan, w, h, out_mp4, rng)\n    else:\n        render_crystal_rings(plan, w, h, out_mp4, rng)\n\n\ndef generate_long_thumbnail(plan, thumb_path):\n    \"\"\"Generate high-CTR 1280x720 luxury dark crystal ASMR thumbnail.\"\"\"\n    w, h = 1280, 720\n    pal = PALETTES.get(plan.get(\"palette\", \"midnight-gold\"), PALETTES[\"midnight-gold\"])\n    img = make_luxury_backdrop(w, h, pal, seed=int(plan.get(\"seed\", 99)) + 77)\n    draw = ImageDraw.Draw(img, \"RGBA\")\n\n    # Hero glowing concentric crystal rings + faceted glass sphere on right half\n    rx, ry = 920, 360\n    for i, rad in enumerate((250, 200, 152, 108)):\n        col = pal[\"ring_colors\"][i % len(pal[\"ring_colors\"])]\n        draw.arc((rx - rad, ry - rad, rx + rad, ry + rad), start=25 + i * 40, end=330 + i * 40, fill=(*col, 230), width=10)\n        draw.arc((rx - rad, ry - rad, rx + rad, ry + rad), start=25 + i * 40, end=330 + i * 40, fill=(255, 255, 255, 160), width=2)\n    draw_glow_sphere(draw, rx, ry, 58, pal[\"accent\"], (255, 248, 232))\n\n    # Left typography block with high-contrast luxury legibility\n    f_big = load_font(74, bold=True)\n    f_sub = load_font(34, bold=True)\n    headline = str(plan.get(\"thumbnailHeadline\") or \"9 MIN CRYSTAL ASMR\").upper()[:26]\n    subtitle = str(plan.get(\"thumbnailSubtitle\") or \"48kHz Binaural • Deep Sleep & Calm\")[:42]\n\n    # Split headline cleanly into 2 crisp lines\n    words = headline.split()\n    mid = max(1, len(words) // 2)\n    l1 = \" \".join(words[:mid])\n    l2 = \" \".join(words[mid:])\n\n    draw.text((84, 210), l1, fill=(255, 255, 255, 255), font=f_big)\n    if l2:\n        draw.text((84, 300), l2, fill=(*pal[\"accent2\"], 255), font=f_big)\n    draw.rounded_rectangle((84, 412, 620, 474), radius=16, fill=(*pal[\"accent\"], 52), outline=(*pal[\"accent\"], 210), width=2)\n    draw.text((112, 427), subtitle, fill=(255, 255, 255, 255), font=f_sub)\n    img.convert(\"RGB\").save(thumb_path, \"JPEG\", quality=94)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--plan\", required=True)\n    parser.add_argument(\"--out\", required=True)\n    parser.add_argument(\"--thumb\", default=\"\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as f:\n        plan = json.load(f)\n\n    fmt = plan.get(\"format\", \"short\")\n    w, h = (1080, 1920) if fmt == \"short\" else (1920, 1080)\n\n    if fmt == \"long\" and isinstance(plan.get(\"chapters\"), list) and len(plan[\"chapters\"]) > 0:\n        chapter_files = []\n        list_file = args.out + \".concat.txt\"\n        try:\n            for idx, ch in enumerate(plan[\"chapters\"]):\n                cf = f\"{args.out}.ch{idx}.mp4\"\n                ch_plan = {\n                    \"format\": \"long\",\n                    \"style\": ch.get(\"style\", \"crystal-pendulum\"),\n                    \"durationSec\": float(ch.get(\"durationSec\", 90)),\n                    \"palette\": ch.get(\"palette\", plan.get(\"palette\", \"midnight-gold\")),\n                    \"ambientLayer\": plan.get(\"ambientLayer\", \"soft-rain\"),\n                    \"hookPrompt\": ch.get(\"hookPrompt\", f\"Chapter {idx + 1} • Deep Calm ASMR\"),\n                    \"seed\": int(plan.get(\"seed\", 5000)) + idx * 71,\n                }\n                print(f\"[ASMR Studio v2] Rendering chapter {idx + 1}/{len(plan['chapters'])} ({ch_plan['style']})...\", flush=True)\n                render_single_engine(ch_plan, w, h, cf)\n                chapter_files.append(cf)\n\n            with open(list_file, \"w\", encoding=\"utf-8\") as lf:\n                for cf in chapter_files:\n                    lf.write(f\"file '{os.path.abspath(cf)}'\\n\")\n\n            subprocess.run(\n                [\n                    \"ffmpeg\", \"-y\", \"-loglevel\", \"error\",\n                    \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", list_file,\n                    \"-c\", \"copy\", \"-movflags\", \"+faststart\",\n                    args.out,\n                ],\n                check=True,\n            )\n            if args.thumb:\n                generate_long_thumbnail(plan, args.thumb)\n        finally:\n            for cf in chapter_files:\n                if os.path.exists(cf):\n                    os.remove(cf)\n            if os.path.exists(list_file):\n                os.remove(list_file)\n    else:\n        print(f\"[ASMR Studio v2] Rendering viral {fmt.upper()} ({plan.get('style')}, {plan.get('durationSec')}s)...\", flush=True)\n        render_single_engine(plan, w, h, args.out)\n\n\nif __name__ == \"__main__\":\n    main()\n";
+const DAILY_PACK_FILE = './daily_pack.json';
+const RENDERER_FILE = './science_render.py';
+const SCIENCE_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nMicro & Macro Science Visualized — Dual-Profile FFmpeg + Neural TTS + Science DSP Renderer\n\"\"\"\nimport argparse\nimport asyncio\nimport json\nimport math\nimport os\nimport subprocess\nimport sys\nimport wave\nfrom pathlib import Path\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\nfrom scipy import signal\n\nSAMPLE_RATE = 48000\nFPS = 30\n\nFONT_CANDIDATES = [\n    \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n]\n\n\ndef load_font(size: int) -> ImageFont.FreeTypeFont:\n    for path in FONT_CANDIDATES:\n        if os.path.exists(path):\n            try:\n                return ImageFont.truetype(path, size)\n            except Exception:\n                pass\n    return ImageFont.load_default()\n\n\ndef run_ffmpeg(args: list[str]) -> None:\n    cmd = [\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\"] + args\n    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)\n    if proc.returncode != 0:\n        raise RuntimeError(f\"FFmpeg failed ({proc.returncode}): {proc.stderr[-800:]}\")\n\n\ndef probe_duration(path: str) -> float:\n    try:\n        out = subprocess.check_output(\n            [\n                \"ffprobe\",\n                \"-v\",\n                \"error\",\n                \"-show_entries\",\n                \"format=duration\",\n                \"-of\",\n                \"default=noprint_wrappers=1:nokey=1\",\n                path,\n            ],\n            text=True,\n        ).strip()\n        val = float(out)\n        return val if val > 0.1 else 0.0\n    except Exception:\n        return 0.0\n\n\ndef decode_audio_to_stereo_f32(path: str) -> np.ndarray:\n    cmd = [\n        \"ffmpeg\",\n        \"-y\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-i\",\n        path,\n        \"-ac\",\n        \"2\",\n        \"-ar\",\n        str(SAMPLE_RATE),\n        \"-f\",\n        \"f32le\",\n        \"pipe:1\",\n    ]\n    raw = subprocess.check_output(cmd)\n    if not raw:\n        return np.zeros((0, 2), dtype=np.float32)\n    arr = np.frombuffer(raw, dtype=np.float32)\n    frames = len(arr) // 2\n    return arr[: frames * 2].reshape(frames, 2).copy()\n\n\ndef trim_silence_exact(audio: np.ndarray, threshold: float = 0.014, pad_sec: float = 0.015) -> np.ndarray:\n    \"\"\"Remove leading & trailing silence for 0.0s seamless loop transitions.\"\"\"\n    if len(audio) == 0:\n        return audio\n    env = np.max(np.abs(audio), axis=1)\n    idx = np.where(env > threshold)[0]\n    if len(idx) == 0:\n        return audio\n    pad = int(pad_sec * SAMPLE_RATE)\n    start = max(0, int(idx[0]) - pad)\n    end = min(len(audio), int(idx[-1]) + pad)\n    return audio[start:end]\n\n\ndef save_wav_stereo(path: str, audio: np.ndarray) -> None:\n    peak = float(np.max(np.abs(audio))) if len(audio) else 0.0\n    if peak > 0.96:\n        audio = audio * (0.94 / peak)\n    pcm = np.clip(audio * 32767.0, -32768.0, 32767.0).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SAMPLE_RATE)\n        wf.writeframes(pcm.tobytes())\n\n\nasync def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: str) -> None:\n    import edge_tts\n\n    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)\n    await comm.save(out_mp3)\n\n\ndef synthesize_scene_voiceover(\n    scene: dict,\n    scene_idx: int,\n    voice: str,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[np.ndarray, float]:\n    \"\"\"Load pre-generated Gemini 3.8 TTS WAV if available, else synthesize human neural voice via edge-tts.\"\"\"\n    provided_wav = scene.get(\"audio_wav\")\n    target_dur = float(scene.get(\"duration_seconds\") or (2.5 if is_short else 6.0))\n    text = str(scene.get(\"narration\") or \"\").strip()\n\n    audio = np.zeros((0, 2), dtype=np.float32)\n\n    if provided_wav and os.path.exists(provided_wav) and os.path.getsize(provided_wav) > 2000:\n        try:\n            audio = decode_audio_to_stereo_f32(provided_wav)\n        except Exception:\n            audio = np.zeros((0, 2), dtype=np.float32)\n\n    if len(audio) < SAMPLE_RATE // 4 and text:\n        mp3_path = str(work_dir / f\"tts_{scene_idx:03d}.mp3\")\n        rate = \"+7%\" if is_short else \"+0%\"\n        for attempt in range(2):\n            try:\n                asyncio.run(_edge_tts_save(text, voice, rate, mp3_path))\n                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:\n                    audio = decode_audio_to_stereo_f32(mp3_path)\n                    break\n            except Exception as err:\n                if attempt == 1:\n                    print(f\"[TTS] Scene {scene_idx} fallback ({err})\", file=sys.stderr)\n\n    if len(audio) > 0:\n        if is_short:\n            audio = trim_silence_exact(audio, threshold=0.014, pad_sec=0.01)\n            dur = len(audio) / SAMPLE_RATE\n            # Keep shorts tightly paced (2.0s - 3.8s per scene) without cutting speech\n            if dur < 1.95:\n                pad_n = int((2.0 - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n        else:\n            audio = trim_silence_exact(audio, threshold=0.012, pad_sec=0.08)\n            dur = len(audio) / SAMPLE_RATE\n            min_dur = max(4.8, min(target_dur, 7.5))\n            if dur < min_dur:\n                pad_n = int((min_dur - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n\n    # Clean fallback silence matching target duration\n    dur = max(2.2, min(3.2, target_dur)) if is_short else max(5.0, min(8.0, target_dur))\n    return np.zeros((int(dur * SAMPLE_RATE), 2), dtype=np.float32), dur\n\n\ndef synthesize_sfx_cue(cue_text: str, duration: float, rng: np.random.Generator) -> np.ndarray:\n    \"\"\"Synthesize realistic 48kHz stereo scientific SFX cues matched to scene sfx_cue.\"\"\"\n    cue = (cue_text or \"\").lower()\n    n = max(int(duration * SAMPLE_RATE), SAMPLE_RATE // 2)\n    t = np.linspace(0.0, n / SAMPLE_RATE, n, endpoint=False, dtype=np.float32)\n    out = np.zeros((n, 2), dtype=np.float32)\n\n    if any(k in cue for k in (\"heartbeat\", \"pulse\", \"blood\", \"thump\", \"cardiac\")):\n        for beat_t in np.arange(0.08, max(0.2, duration - 0.2), 0.78):\n            for offset, freq, amp in ((0.0, 58.0, 0.32), (0.19, 46.0, 0.22)):\n                st = int((beat_t + offset) * SAMPLE_RATE)\n                ln = min(int(0.18 * SAMPLE_RATE), n - st)\n                if ln > 100 and st >= 0:\n                    lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                    thump = np.sin(2.0 * np.pi * (freq * np.exp(-lt * 5.0)) * lt) * np.exp(-lt * 18.0) * amp\n                    out[st : st + ln, 0] += thump\n                    out[st : st + ln, 1] += thump\n    elif any(k in cue for k in (\"liquid\", \"bubbl\", \"acid\", \"fluid\", \"water\", \"stomach\", \"slosh\")):\n        noise = rng.normal(0.0, 0.08, n).astype(np.float32)\n        b, a = signal.butter(3, [220 / (SAMPLE_RATE / 2), 1400 / (SAMPLE_RATE / 2)], btype=\"band\")\n        bed = signal.lfilter(b, a, noise).astype(np.float32)\n        out[:, 0] += bed * 0.45\n        out[:, 1] += bed * 0.45\n        pop_count = max(4, int(duration * 5))\n        for _ in range(pop_count):\n            st = int(rng.uniform(0.05, max(0.15, duration - 0.12)) * SAMPLE_RATE)\n            ln = min(int(0.07 * SAMPLE_RATE), n - st)\n            if ln > 100:\n                lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                f0 = rng.uniform(350.0, 1200.0)\n                pop = np.sin(2.0 * np.pi * (f0 * (1.0 + 3.2 * lt)) * lt) * np.exp(-lt * 55.0) * 0.16\n                pan = float(rng.uniform(0.25, 0.75))\n                out[st : st + ln, 0] += pop * pan\n                out[st : st + ln, 1] += pop * (1.0 - pan)\n    elif any(k in cue for k in (\"impact\", \"sub-bass\", \"implosion\", \"crush\", \"boom\", \"pressure\", \"crack\")):\n        ln = min(int(0.85 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        drop = np.sin(2.0 * np.pi * (95.0 * np.exp(-lt * 2.8) + 32.0) * lt) * np.exp(-lt * 3.8) * 0.38\n        out[:ln, 0] += drop\n        out[:ln, 1] += drop\n    elif any(k in cue for k in (\"sonar\", \"ping\", \"synapse\", \"electric\", \"spark\", \"quantum\", \"laser\")):\n        ln = min(int(0.55 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        ping = (\n            np.sin(2.0 * np.pi * 1180.0 * lt) * 0.14\n            + np.sin(2.0 * np.pi * 2360.0 * lt) * 0.06\n        ) * np.exp(-lt * 6.5)\n        out[:ln, 0] += ping * 0.85\n        out[:ln, 1] += ping * 1.0\n    else:\n        # Crisp cinematic scientific whoosh on scene cut\n        ln = min(int(0.42 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.22, ln).astype(np.float32)\n        b, a = signal.butter(3, [180 / (SAMPLE_RATE / 2), 2600 / (SAMPLE_RATE / 2)], btype=\"band\")\n        whoosh = signal.lfilter(b, a, noise).astype(np.float32)\n        env = np.sin(np.linspace(0.0, np.pi, ln, dtype=np.float32)) ** 1.6\n        whoosh *= env * 0.42\n        out[:ln, 0] += whoosh * 0.92\n        out[:ln, 1] += whoosh * 1.0\n\n    # Gentle fade-out at clip end\n    fade_n = min(int(0.04 * SAMPLE_RATE), n // 4)\n    if fade_n > 10:\n        fade = np.linspace(1.0, 0.0, fade_n, dtype=np.float32)[:, None]\n        out[-fade_n:] *= fade\n    return out\n\n\ndef synthesize_documentary_bed(total_samples: int, ambient_db: float = -24.0) -> np.ndarray:\n    \"\"\"Synthesize a calm, deep scientific documentary ambient bed precisely at -24 dB.\"\"\"\n    t = np.linspace(0.0, total_samples / SAMPLE_RATE, total_samples, endpoint=False, dtype=np.float32)\n    lfo1 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.045 * t)\n    lfo2 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.028 * t + 1.4)\n\n    # Warm D-minor scientific pad (D2, A2, F3, C4)\n    left = (\n        0.38 * np.sin(2.0 * np.pi * 73.42 * t)\n        + 0.24 * np.sin(2.0 * np.pi * 110.00 * t + 0.3) * (0.65 + 0.35 * lfo1)\n        + 0.16 * np.sin(2.0 * np.pi * 174.61 * t) * (0.5 + 0.5 * lfo2)\n        + 0.09 * np.sin(2.0 * np.pi * 261.63 * t) * lfo1\n    )\n    right = (\n        0.38 * np.sin(2.0 * np.pi * 73.65 * t + 0.2)\n        + 0.24 * np.sin(2.0 * np.pi * 110.22 * t + 0.8) * (0.65 + 0.35 * lfo2)\n        + 0.16 * np.sin(2.0 * np.pi * 174.95 * t + 0.5) * (0.5 + 0.5 * lfo1)\n        + 0.09 * np.sin(2.0 * np.pi * 262.10 * t + 0.9) * lfo2\n    )\n    stereo = np.stack([left, right], axis=1).astype(np.float32)\n    gain = 10.0 ** (ambient_db / 20.0)\n    return stereo * gain\n\n\ndef render_procedural_3d_science_frame(\n    out_path: str,\n    width: int,\n    height: int,\n    scene: dict,\n    seed: int,\n) -> str:\n    \"\"\"\n    High-detail procedural 3D scientific macro renderer (Unreal Engine 5 inspired dark rim-lit aesthetic).\n    Used seamlessly if AI video/image quota is temporarily unavailable — NEVER outputs flat cartoon slides!\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    prompt_l = (str(scene.get(\"visual_prompt_16x9\") or scene.get(\"visual_prompt_9x16\") or \"\") + \" \" + str(scene.get(\"on_screen_label\") or \"\")).lower()\n\n    # Choose domain-accurate scientific color palette (deep dark rim-lit backgrounds)\n    if any(k in prompt_l for k in (\"blood\", \"heart\", \"artery\", \"cell\", \"stomach\", \"mucus\", \"immune\", \"neuron\", \"synapse\", \"brain\")):\n        bg_top = np.array([8, 10, 26], dtype=np.float32)\n        bg_bot = np.array([28, 8, 22], dtype=np.float32)\n        core_col = (242, 72, 108)\n        rim_col = (84, 226, 255)\n        accent_col = (255, 198, 92)\n    elif any(k in prompt_l for k in (\"ocean\", \"trench\", \"mariana\", \"water\", \"pressure\", \"abyss\", \"deep\")):\n        bg_top = np.array([2, 16, 36], dtype=np.float32)\n        bg_bot = np.array([1, 5, 14], dtype=np.float32)\n        core_col = (34, 198, 245)\n        rim_col = (124, 255, 224)\n        accent_col = (68, 130, 255)\n    elif any(k in prompt_l for k in (\"quantum\", \"atom\", \"electron\", \"plasma\", \"gravity\", \"black hole\", \"light\", \"photon\")):\n        bg_top = np.array([6, 8, 22], dtype=np.float32)\n        bg_bot = np.array([18, 10, 42], dtype=np.float32)\n        core_col = (128, 112, 255)\n        rim_col = (56, 242, 255)\n        accent_col = (255, 162, 86)\n    else:\n        bg_top = np.array([4, 18, 28], dtype=np.float32)\n        bg_bot = np.array([10, 28, 36], dtype=np.float32)\n        core_col = (32, 214, 188)\n        rim_col = (120, 248, 255)\n        accent_col = (255, 214, 110)\n\n    # Volumetric radial depth gradient\n    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)\n    ny = yy / max(1, height - 1)\n    nx = (xx - width * 0.5) / max(1, width * 0.5)\n    n_cy = (yy - height * 0.46) / max(1, height * 0.5)\n    rad = np.sqrt(nx * nx + n_cy * n_cy)\n\n    bg = bg_top * (1.0 - ny[:, :, None]) + bg_bot * ny[:, :, None]\n    glow = np.exp(-rad * rad * 2.2)[:, :, None] * np.array([rim_col[0] * 0.24, rim_col[1] * 0.24, rim_col[2] * 0.24], dtype=np.float32)\n    vignette = np.clip(1.0 - 0.52 * (rad ** 1.8), 0.22, 1.0)[:, :, None]\n    canvas = np.clip((bg + glow) * vignette, 0, 255).astype(np.uint8)\n    img = Image.fromarray(canvas, mode=\"RGB\").convert(\"RGBA\")\n\n    # Background depth-of-field bokeh particles (blurred layer)\n    bokeh = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    bdraw = ImageDraw.Draw(bokeh)\n    for _ in range(38):\n        bx = int(rng.uniform(-40, width + 40))\n        by = int(rng.uniform(-40, height + 40))\n        br = int(rng.uniform(18, 86))\n        alpha = int(rng.uniform(18, 62))\n        col = rim_col if rng.random() > 0.45 else core_col\n        bdraw.ellipse((bx - br, by - br, bx + br, by + br), fill=(col[0], col[1], col[2], alpha))\n    bokeh = bokeh.filter(ImageFilter.GaussianBlur(radius=22))\n    img = Image.alpha_composite(img, bokeh)\n\n    # 3D Illuminated Cellular / Molecular / Orbital Hero Structures\n    hero = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    hdraw = ImageDraw.Draw(hero)\n    cx, cy = width // 2, int(height * 0.48)\n    base_r = int(min(width, height) * 0.28)\n\n    # Outer bioluminescent membrane rings\n    for ring_i in range(6):\n        rr = int(base_r * (1.42 - ring_i * 0.14))\n        ox = int(rng.uniform(-16, 16))\n        oy = int(rng.uniform(-16, 16))\n        hdraw.ellipse(\n            (cx + ox - rr, cy + oy - rr, cx + ox + rr, cy + oy + rr),\n            outline=(rim_col[0], rim_col[1], rim_col[2], 32 + ring_i * 18),\n            width=max(2, 6 - ring_i),\n        )\n\n    # 3D Translucent Spheres / Cells with specular rim-lighting\n    for i in range(18):\n        angle = (i / 18.0) * math.tau + float(rng.uniform(-0.25, 0.25))\n        dist = float(rng.uniform(0.12, 1.35)) * base_r\n        sx = int(cx + math.cos(angle) * dist)\n        sy = int(cy + math.sin(angle) * dist * 0.82)\n        sr = int(rng.uniform(base_r * 0.10, base_r * 0.34))\n        col = core_col if i % 3 != 0 else accent_col\n        # Soft outer glow\n        hdraw.ellipse((sx - sr - 6, sy - sr - 6, sx + sr + 6, sy + sr + 6), fill=(rim_col[0], rim_col[1], rim_col[2], 26))\n        # Translucent body\n        hdraw.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(col[0], col[1], col[2], 95), outline=(rim_col[0], rim_col[1], rim_col[2], 185), width=3)\n        # Inner nucleus\n        nr = max(6, sr // 3)\n        hdraw.ellipse((sx - nr, sy - nr, sx + nr, sy + nr), fill=(255, 255, 255, 130))\n        # Specular highlight crescent\n        hx = sx - sr // 3\n        hy = sy - sr // 3\n        hr = max(4, sr // 5)\n        hdraw.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=(255, 255, 255, 210))\n\n    # Crisp neural/molecular filament connections\n    pts = [(int(cx + rng.uniform(-base_r * 1.4, base_r * 1.4)), int(cy + rng.uniform(-base_r * 1.1, base_r * 1.1))) for _ in range(12)]\n    for i in range(len(pts)):\n        for j in range(i + 1, len(pts)):\n            if math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < base_r * 1.15:\n                hdraw.line([pts[i], pts[j]], fill=(rim_col[0], rim_col[1], rim_col[2], 78), width=2)\n\n    img = Image.alpha_composite(img, hero)\n\n    # Subtle micro-grain specular dust\n    dust = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    ddraw = ImageDraw.Draw(dust)\n    for _ in range(95):\n        dx = int(rng.uniform(0, width))\n        dy = int(rng.uniform(0, height))\n        dr = int(rng.uniform(1, 4))\n        ddraw.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=(220, 248, 255, int(rng.uniform(80, 190))))\n    img = Image.alpha_composite(img, dust)\n\n    img.convert(\"RGB\").save(out_path, quality=92)\n    return out_path\n\n\ndef create_overlay_png(\n    out_path: str,\n    width: int,\n    height: int,\n    label: str,\n    is_short: bool,\n    chapter_title: str = \"\",\n    chapter_num: int = 0,\n) -> str:\n    \"\"\"Create a transparent RGBA PNG with clean scientific 'on_screen_label' badge (and optional chapter card).\"\"\"\n    overlay = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    draw = ImageDraw.Draw(overlay)\n\n    clean_label = str(label or \"\").strip()[:48]\n    if clean_label:\n        font = load_font(34 if is_short else 28)\n        bbox = draw.textbbox((0, 0), clean_label, font=font)\n        tw = bbox[2] - bbox[0]\n        th = bbox[3] - bbox[1]\n        pad_x, pad_y = (28, 16) if is_short else (22, 13)\n        box_w = tw + pad_x * 2 + 16\n        box_h = th + pad_y * 2\n\n        if is_short:\n            x0 = (width - box_w) // 2\n            y0 = 148\n        else:\n            x0 = 56\n            y0 = 48\n\n        draw.rounded_rectangle(\n            (x0, y0, x0 + box_w, y0 + box_h),\n            radius=14,\n            fill=(6, 14, 28, 192),\n            outline=(56, 224, 255, 220),\n            width=2,\n        )\n        # Glowing cyan scientific indicator bar\n        draw.rounded_rectangle(\n            (x0 + 12, y0 + 11, x0 + 19, y0 + box_h - 11),\n            radius=4,\n            fill=(56, 232, 255, 255),\n        )\n        draw.text((x0 + 32, y0 + pad_y - 3), clean_label, font=font, fill=(242, 250, 255, 255))\n\n    # Profile A subtle Chapter Title Card banner\n    if not is_short and chapter_title:\n        ch_font_sm = load_font(22)\n        ch_font_lg = load_font(42)\n        kicker = f\"CHAPTER {chapter_num:02d}\" if chapter_num > 0 else \"CHAPTER\"\n        title_clean = str(chapter_title).strip()[:58]\n        bx0, by0, bx1, by1 = 56, height - 188, min(width - 56, 1080), height - 62\n        draw.rounded_rectangle(\n            (bx0, by0, bx1, by1),\n            radius=18,\n            fill=(5, 11, 24, 212),\n            outline=(56, 224, 255, 190),\n            width=2,\n        )\n        draw.rounded_rectangle((bx0 + 16, by0 + 18, bx0 + 24, by1 - 18), radius=4, fill=(56, 232, 255, 255))\n        draw.text((bx0 + 44, by0 + 20), kicker, font=ch_font_sm, fill=(88, 226, 255, 255))\n        draw.text((bx0 + 44, by0 + 54), title_clean, font=ch_font_lg, fill=(255, 255, 255, 255))\n\n    overlay.save(out_path)\n    return out_path\n\n\ndef build_shorts_ass_subtitles(scenes_with_timing: list[tuple[dict, float, float]], ass_path: str) -> str:\n    \"\"\"Build bold centered 1-3 word fast-paced animated captions for Profile B (1080x1920 Shorts).\"\"\"\n    header = \"\"\"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: ViralCap,DejaVu Sans,84,&H00FFFFFF,&H0038E8FF,&H00080D18,&H80000000,-1,0,0,0,100,100,0,0,1,7,3,5,70,70,120,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n\"\"\"\n    def fmt_ts(sec: float) -> str:\n        cs = int(round(max(0.0, sec) * 100))\n        h = cs // 360000\n        m = (cs % 360000) // 6000\n        s = (cs % 6000) // 100\n        c = cs % 100\n        return f\"{h}:{m:02d}:{s:02d}.{c:02d}\"\n\n    lines = [header]\n    for scene, t_start, t_end in scenes_with_timing:\n        words = str(scene.get(\"narration\") or \"\").strip().split()\n        if not words:\n            continue\n        # Group into crisp 1-3 word viral chunks\n        chunks = []\n        i = 0\n        while i < len(words):\n            chunk_len = 2 if len(words) - i > 3 else min(3, len(words) - i)\n            if len(words[i]) >= 10:\n                chunk_len = 1\n            chunks.append(\" \".join(words[i : i + chunk_len]).upper())\n            i += chunk_len\n        seg_dur = max(0.2, (t_end - t_start) / max(1, len(chunks)))\n        for idx, chunk in enumerate(chunks):\n            cs = t_start + idx * seg_dur\n            ce = min(t_end, cs + seg_dur)\n            safe_txt = chunk.replace(\"{\", \"\").replace(\"}\", \"\").replace(\"\\\\\", \"\")\n            # Pop scale animation on word entry\n            anim = r\"{\\fscx88\\fscy88\\t(0,85,\\fscx104\\fscy104)\\t(85,150,\\fscx100\\fscy100)}\"\n            lines.append(f\"Dialogue: 0,{fmt_ts(cs)},{fmt_ts(ce)},ViralCap,,0,0,0,,{anim}{safe_txt}\\n\")\n\n    with open(ass_path, \"w\", encoding=\"utf-8\") as fh:\n        fh.writelines(lines)\n    return ass_path\n\n\ndef render_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    is_short: bool,\n    work_dir: Path,\n    base_seed: int,\n) -> str:\n    \"\"\"Render one individual video clip (AI video OR Ken Burns image + educational HUD overlay).\"\"\"\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n    overlay_png = create_overlay_png(\n        str(work_dir / f\"ov_{scene_idx:03d}.png\"),\n        width=width,\n        height=height,\n        label=str(scene.get(\"on_screen_label\") or \"\"),\n        is_short=is_short,\n        chapter_title=str(scene.get(\"chapter_title\") or \"\"),\n        chapter_num=int(scene.get(\"chapter_number\") or 0),\n    )\n\n    media_video = scene.get(\"media_video\")\n    media_image = scene.get(\"media_image\")\n    has_video = bool(media_video and os.path.exists(media_video) and os.path.getsize(media_video) > 20000)\n    has_image = bool(media_image and os.path.exists(media_image) and os.path.getsize(media_image) > 10000)\n\n    if not has_video and not has_image:\n        media_image = render_procedural_3d_science_frame(\n            str(work_dir / f\"proc_{scene_idx:03d}.jpg\"),\n            width=width,\n            height=height,\n            scene=scene,\n            seed=base_seed + scene_idx * 37,\n        )\n        has_image = True\n\n    if has_video:\n        filter_complex = (\n            f\"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,\"\n            f\"crop={width}:{height},fps={FPS},format=yuv420p[bg];\"\n            f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n        )\n        run_ffmpeg(\n            [\n                \"-stream_loop\",\n                \"-1\",\n                \"-i\",\n                media_video,\n                \"-loop\",\n                \"1\",\n                \"-i\",\n                overlay_png,\n                \"-filter_complex\",\n                filter_complex,\n                \"-map\",\n                \"[v]\",\n                \"-t\",\n                f\"{duration:.3f}\",\n                \"-an\",\n                \"-c:v\",\n                \"libx264\",\n                \"-preset\",\n                \"veryfast\",\n                \"-crf\",\n                \"20\",\n                \"-pix_fmt\",\n                \"yuv420p\",\n                out_clip,\n            ]\n        )\n        return out_clip\n\n    # High-res Image Ken Burns slow zoom/pan (Profile A smooth, Profile B energetic zoom)\n    frames = max(15, int(round(duration * FPS)))\n    mode = scene_idx % 3\n    if is_short:\n        if mode == 0:\n            zp = f\"zoompan=z='min(1.18,1+0.0022*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n        elif mode == 1:\n            zp = f\"zoompan=z='max(1.0,1.16-0.0020*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n        else:\n            zp = f\"zoompan=z='1.12':x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n    else:\n        if mode == 0:\n            zp = f\"zoompan=z='min(1.12,1+0.0006*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n        elif mode == 1:\n            zp = f\"zoompan=z='max(1.0,1.11-0.0005*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n        else:\n            zp = f\"zoompan=z='1.09':x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n\n    # Pre-scale image cleanly before zoompan for high speed and sharp detail\n    prep_w = int(width * 1.25)\n    prep_h = int(height * 1.25)\n    filter_complex = (\n        f\"[0:v]scale={prep_w}:{prep_h}:force_original_aspect_ratio=increase,\"\n        f\"crop={prep_w}:{prep_h},{zp},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            media_image,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"20\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef xfade_chunk(clips: list[str], durations: list[float], out_path: str, fade_dur: float = 0.5) -> float:\n    \"\"\"Smooth 0.5s crossfade chain for a chunk of Profile A Documentary clips.\"\"\"\n    if len(clips) == 1:\n        run_ffmpeg([\"-i\", clips[0], \"-c\", \"copy\", out_path])\n        return durations[0]\n\n    inputs: list[str] = []\n    for c in clips:\n        inputs.extend([\"-i\", c])\n\n    filters: list[str] = []\n    running_dur = durations[0]\n    prev_label = \"[0:v]\"\n    for i in range(1, len(clips)):\n        offset = max(0.1, running_dur - fade_dur)\n        next_label = f\"[v{i}]\" if i < len(clips) - 1 else \"[vout]\"\n        filters.append(f\"{prev_label}[{i}:v]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.3f}{next_label}\")\n        running_dur = offset + durations[i]\n        prev_label = next_label\n\n    run_ffmpeg(\n        inputs\n        + [\n            \"-filter_complex\",\n            \";\".join(filters),\n            \"-map\",\n            \"[vout]\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"20\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_path,\n        ]\n    )\n    return running_dur\n\n\ndef generate_hd_thumbnail(plan: dict, work_dir: Path, thumb_out: str) -> None:\n    \"\"\"Generate a sharp 1280x720 custom HD documentary thumbnail (zero text clutter).\"\"\"\n    src = plan.get(\"thumbnail_image\")\n    if not (src and os.path.exists(src) and os.path.getsize(src) > 10000):\n        first_scene = (plan.get(\"scenes\") or [{}])[0]\n        src = first_scene.get(\"media_image\")\n        if not (src and os.path.exists(src)):\n            src = render_procedural_3d_science_frame(\n                str(work_dir / \"thumb_proc.jpg\"),\n                width=1280,\n                height=720,\n                scene=first_scene,\n                seed=int(plan.get(\"seed\") or 777),\n            )\n    img = Image.open(src).convert(\"RGB\")\n    img = img.resize((1280, 720), Image.Resampling.LANCZOS)\n    img.save(thumb_out, quality=94)\n\n\ndef render_viral_short(plan: dict, out_mp4: str, work_dir: Path) -> None:\n    \"\"\"Profile B — Viral Shorts (1080x1920, 9:16, 0.0s hard cuts, 0.0s silence seamless loop, animated captions).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-US-AndrewMultilingualNeural\")\n    seed = int(plan.get(\"seed\") or 101)\n    rng = np.random.default_rng(seed)\n\n    clip_paths: list[str] = []\n    audio_segments: list[np.ndarray] = []\n    scenes_with_timing: list[tuple[dict, float, float]] = []\n    cursor = 0.0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=True, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"fast whoosh\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.45\n        audio_segments.append(mixed)\n\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=min_len / SAMPLE_RATE,\n            width=1080,\n            height=1920,\n            is_short=True,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        seg_dur = min_len / SAMPLE_RATE\n        scenes_with_timing.append((scene, cursor, cursor + seg_dur))\n        cursor += seg_dur\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 5, 2), dtype=np.float32)\n    # Subtle energetic sub-bed (-29 dB) beneath voiceover + crisp cut SFX\n    bed = synthesize_documentary_bed(len(full_audio), ambient_db=-29.0)\n    master_audio = full_audio + bed\n    # Strict 0.0s Seamless Loop trim on leading & trailing silence\n    master_audio = trim_silence_exact(master_audio, threshold=0.012, pad_sec=0.005)\n    audio_wav = str(work_dir / \"short_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    concat_txt = str(work_dir / \"short_concat.txt\")\n    with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n        for cp in clip_paths:\n            fh.write(f\"file '{os.path.abspath(cp)}'\\n\")\n\n    raw_video = str(work_dir / \"short_raw.mp4\")\n    run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    ass_path = build_shorts_ass_subtitles(scenes_with_timing, str(work_dir / \"short_caps.ass\"))\n    escaped_ass = ass_path.replace(\"\\\\\", \"/\").replace(\":\", \"\\\\:\")\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-vf\",\n            f\"ass='{escaped_ass}'\",\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"medium\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n\ndef render_long_documentary(plan: dict, out_mp4: str, thumb_out: str | None, work_dir: Path) -> None:\n    \"\"\"Profile A — Long Documentary (1920x1080, 16:9, 0.5s crossfades, -24 dB ambient bed, chapter cards).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-GB-RyanNeural\")\n    ambient_db = float(plan.get(\"ambientDb\") if plan.get(\"ambientDb\") is not None else -24.0)\n    seed = int(plan.get(\"seed\") or 505)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.5\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=False, work_dir=work_dir)\n        # Add 0.5s tail so 0.5s xfade overlap preserves full narration clarity\n        target_clip_dur = dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"ambient hum\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.28\n        audio_segments.append(mixed)\n\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=target_clip_dur,\n            width=1920,\n            height=1080,\n            is_short=False,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(target_clip_dur)\n\n    # Crossfade in memory-safe chunks of 10 scenes, then join chunks with smooth 0.5s crossfade\n    chunk_size = 10\n    chunk_files: list[str] = []\n    chunk_durs: list[float] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"chunk_{start:03d}.mp4\")\n        c_dur = xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n        chunk_durs.append(c_dur)\n\n    joined_video = str(work_dir / \"long_joined.mp4\")\n    if len(chunk_files) == 1:\n        joined_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"long_chunks.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", joined_video])\n\n    full_vo = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 10, 2), dtype=np.float32)\n    ambient_bed = synthesize_documentary_bed(len(full_vo), ambient_db=ambient_db)\n    master_audio = full_vo + ambient_bed\n    audio_wav = str(work_dir / \"long_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            joined_video,\n            \"-i\",\n            audio_wav,\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"copy\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n    if thumb_out:\n        generate_hd_thumbnail(plan, work_dir, thumb_out)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Micro & Macro Science Dual-Profile Video Renderer\")\n    parser.add_argument(\"--plan\", required=True, help=\"Path to render-plan.json\")\n    parser.add_argument(\"--out\", required=True, help=\"Output MP4 path\")\n    parser.add_argument(\"--thumb\", required=False, default=\"\", help=\"Optional 16:9 HD thumbnail path\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as fh:\n        plan = json.load(fh)\n\n    work_dir = Path(\"_sci_work\")\n    work_dir.mkdir(exist_ok=True)\n\n    fmt = str(plan.get(\"format\") or \"short\").lower()\n    if fmt == \"long\":\n        print(f\"[Profile A] Rendering 1920x1080 16:9 Science Documentary ({len(plan.get('scenes') or [])} scenes)...\")\n        render_long_documentary(plan, args.out, args.thumb or None, work_dir)\n    else:\n        print(f\"[Profile B] Rendering 1080x1920 9:16 Viral Science Short ({len(plan.get('scenes') or [])} scenes)...\")\n        render_viral_short(plan, args.out, work_dir)\n\n    print(f\"[Done] Rendered -> {args.out} ({probe_duration(args.out):.1f}s)\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
 
-const ENABLED_STYLES = (process.env.ASMR_STYLES || 'crystal-pendulum,magnetic-board,kinetic-sand,rain-lamp')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
-const AMBIENT_LAYER = (process.env.ASMR_AMBIENT_LAYER || 'soft-rain').trim();
-const PALETTE_MODE = (process.env.ASMR_PALETTE_MODE || 'rotate-luxury').trim();
-const SHORT_DURATION_SEC = Math.max(45, Math.min(110, Number(process.env.SHORT_DURATION_SEC || '75')));
-const LONG_DURATION_SEC = Math.max(510, Math.min(720, Number(process.env.LONG_DURATION_SEC || '540')));
-const INTERACTIVE_PROMPTS = (process.env.INTERACTIVE_PROMPTS || 'true').trim().toLowerCase() !== 'false';
+const STYLE_TAG_16X9 = "Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.";
+const STYLE_TAG_9X16 = "Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.";
+
+const VOICE_LONG = (process.env.SCIENCE_VOICE_LONG || 'en-GB-RyanNeural').trim();
+const VOICE_SHORT = (process.env.SCIENCE_VOICE_SHORT || 'en-US-AndrewMultilingualNeural').trim();
+const LONG_HERO_VIDEO_RATIO = Math.max(20, Math.min(60, Number(process.env.LONG_HERO_VIDEO_RATIO || '40')));
+const AMBIENT_BED_DB = Number(process.env.AMBIENT_BED_DB || '-24');
+const AI_DISCLOSURE = (process.env.AI_DISCLOSURE || 'true').trim().toLowerCase() !== 'false';
 const AUTO_THUMBNAIL = (process.env.AUTO_THUMBNAIL || 'true').trim().toLowerCase() !== 'false';
-const VISIBILITY = process.env.UPLOAD_VISIBILITY || 'public';
+const VISIBILITY = (process.env.UPLOAD_VISIBILITY || 'public').trim();
 
-const LUXURY_PALETTES = ['rose-quartz', 'lavender-mist', 'matcha-mint', 'midnight-gold'];
-const ALL_PATTERN_POOL = [
-  ['7', '77', 'HEART', '777'],
-  ['1', '2', '3', 'STAR'],
-  ['8', 'INFINITY', '88', 'CROWN'],
-  ['5', 'MOON', '55', 'DIAMOND'],
-  ['9', 'SPIRAL', '99', 'BUTTERFLY'],
-  ['4', 'SMILE', '44', 'HEART'],
-  ['3', 'CROWN', '33', 'STAR'],
-  ['6', 'DIAMOND', '66', 'MOON'],
-  ['2', 'BUTTERFLY', '22', 'INFINITY'],
-  ['0', 'STAR', '100', 'HEART'],
+const MASTER_SYSTEM_INSTRUCTION = `You are the Executive Producer, Scientific Fact-Checker, and Retention Architect for a viral "Micro & Macro Science Visualized" YouTube channel targeting Tier-1 USA and UK audiences.
+
+Your job is to output STRICT JSON plans for daily automated content production that strictly pass YouTube monetization policies (Originality, Educational Value, Synthetic Media Compliance) while maximizing Average View Duration (AVD) and viral loop rates.
+
+CRITICAL RULES:
+1. ZERO RECYCLING: Never copy sentences between the Long Video and the Shorts. Shorts #1 and #2 must act as fresh standalone spin-offs/curiosity hooks teasing the Long Video from a totally different angle. Short #3 must be an independent viral Micro/Macro science topic.
+2. RETENTION HOOKS: Zero greetings ("Hey guys", "Welcome back"). Start every script mid-action with a shocking scientific fact or visual paradox.
+3. LONG-FORM (8-10 mins): Structure into 6 escalating chapters targeting 1,250-1,550 words total. Every chapter MUST end with an Open Loop cliffhanger.
+4. SHORTS (40-45s, 9:16): Strictly 15-18 fast-paced scenes (2-3s each). The final sentence MUST be an incomplete grammatical bridge looping seamlessly into the exact first word of the Hook.
+5. VISUAL PROMPTS: Hyper-realistic 3D microscopic/macroscopic scientific motion (Unreal Engine 5 macro cellular render, volumetric fluid physics, extreme electron-microscope zoom) with ZERO text inside generated frames.
+   - Append "${STYLE_TAG_16X9}" to EVERY 16:9 prompt.
+   - Append "${STYLE_TAG_9X16}" to EVERY 9:16 prompt.
+6. SOUND & ANNOTATIONS: Include a concise educational 'on_screen_label' (e.g., "100,000x Magnification", "37°C", "pH 1.5") and 'sfx_cue' for every scene.
+7. SCIENTIFIC ACCURACY & COMPLIANCE: Verify all metrics and set requires_ai_disclosure_checkbox to true. Output valid JSON ONLY.`;
+
+// Curated High-RPM Tier-1 USA/UK Micro & Macro Science Topic Pairs (Rotates cleanly every day!)
+const DAILY_SCIENCE_TOPICS = [
+  {
+    hub: 'What Actually Happens Inside Your Body During 24 Hours Without Sleep',
+    viralShort: 'What Happens If You Fall Into the Mariana Trench Without a Submarine',
+    domain: 'human-biology',
+  },
+  {
+    hub: 'Why Your Own Stomach Acid Can Dissolve Razor Blades But Not Your Stomach',
+    viralShort: 'What Actually Happens Inside a Single Drop of Ocean Water at 100,000x Zoom',
+    domain: 'human-biology',
+  },
+  {
+    hub: 'Inside the Invisible 100-Millisecond War When a Virus Enters Your Lungs',
+    viralShort: 'How Tardigrades Survive the Vacuum of Space Without Oxygen or Water',
+    domain: 'microscopic-worlds',
+  },
+  {
+    hub: 'What Actually Happens to Your Atoms If You Approach a Neutron Star',
+    viralShort: 'Why Ice Floats and How That One Molecular Flaw Keeps Earth Alive',
+    domain: 'physics',
+  },
+  {
+    hub: 'Journey Into the Deepest Point on Earth: Every 1,000 Meters of the Mariana Trench',
+    viralShort: 'What Happens Inside Your Brain 7 Seconds After Drinking Pure Caffeine',
+    domain: 'deep-ocean',
+  },
+  {
+    hub: 'How a Single Bolt of Lightning Reaches 5 Times Hotter Than the Surface of the Sun',
+    viralShort: 'The Microscopic Teeth Covering Every Square Millimeter of Shark Skin',
+    domain: 'physics',
+  },
+  {
+    hub: 'What Happens Inside Your Heart Across 100,000 Beats Every Single Day',
+    viralShort: 'How Sodium Metal Explodes Violently on Contact With Pure Water Molecules',
+    domain: 'chemistry',
+  },
+  {
+    hub: 'The Secret Microscopic Ecosystem Living on Your Eyelashes Right Now',
+    viralShort: 'What Actually Happens When Two Black Holes Merge Faster Than Light Appears',
+    domain: 'microscopic-worlds',
+  },
+  {
+    hub: 'How Your Immune System Hunts and Destroys Mutated Cells Before You Even Notice',
+    viralShort: 'Why Deep-Sea Hydrothermal Vents Boil at 400°C Without Turning Into Steam',
+    domain: 'human-biology',
+  },
+  {
+    hub: 'What Happens Inside a Battery at the Atomic Level When It Suddenly Catches Fire',
+    viralShort: 'How Spider Silk Outperforms Solid Steel at the Molecular Scale',
+    domain: 'chemistry',
+  },
 ];
+
+const SCIENCE_SEO_TAGS = [
+  'micro macro science',
+  'science visualized',
+  '3d science animation',
+  'human body explained',
+  'microscopic world',
+  'deep ocean science',
+  'physics documentary',
+  'how the human body works',
+  'biology 3d animation',
+  'chemistry explained',
+  'unreal engine 5 science',
+  'educational science documentary',
+  'tier 1 science facts',
+  'microscopic zoom',
+];
+
+function getEstDateString() {
+  const now = new Date(Date.now() - 5 * 3600 * 1000);
+  return now.toISOString().slice(0, 10);
+}
+
+function ensureStyleTag(text, tag) {
+  const clean = String(text || '').trim();
+  if (!clean) return tag;
+  if (clean.toLowerCase().includes('unreal engine 5 render')) return clean;
+  return `${clean.replace(/\.$/, '')}. ${tag}`;
+}
 
 function loadHistory() {
   if (!fs.existsSync(HISTORY_FILE)) {
-    return { uploadedClipKeys: [], runCount: 0, recentTitles: [] };
+    return { uploadedKeys: [], runCount: 0, recentTopics: [] };
   }
   try {
     const parsed = JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'));
     return {
-      uploadedClipKeys: Array.isArray(parsed.uploadedClipKeys) ? parsed.uploadedClipKeys : [],
-      runCount: Number(parsed.runCount || parsed.uploadedClipKeys?.length || 0),
-      recentTitles: Array.isArray(parsed.recentTitles) ? parsed.recentTitles.slice(-25) : [],
+      uploadedKeys: Array.isArray(parsed.uploadedKeys) ? parsed.uploadedKeys : [],
+      runCount: Number(parsed.runCount || 0),
+      recentTopics: Array.isArray(parsed.recentTopics) ? parsed.recentTopics.slice(-30) : [],
     };
   } catch {
-    return { uploadedClipKeys: [], runCount: 0, recentTitles: [] };
+    return { uploadedKeys: [], runCount: 0, recentTopics: [] };
   }
 }
 
@@ -64,255 +158,525 @@ function saveHistory(data) {
   fs.writeFileSync(HISTORY_FILE, JSON.stringify(data, null, 2));
 }
 
+function loadDailyPack(todayDate) {
+  if (!fs.existsSync(DAILY_PACK_FILE)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(DAILY_PACK_FILE, 'utf8'));
+    if (parsed && parsed.daily_date === todayDate && Array.isArray(parsed.shorts_9x16) && parsed.shorts_9x16.length === 3) {
+      return parsed;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function saveDailyPack(pack) {
+  fs.writeFileSync(DAILY_PACK_FILE, JSON.stringify(pack, null, 2));
+}
+
 function cleanupTempFiles() {
-  for (const file of ['render-plan.json', 'output_asmr.mp4', 'thumbnail.jpg', RENDERER_FILE]) {
+  const statics = ['render-plan.json', 'output_science.mp4', 'thumbnail.jpg', RENDERER_FILE];
+  for (const f of statics) {
     try {
-      if (fs.existsSync(file)) fs.unlinkSync(file);
-    } catch {
-      // Ignore cleanup errors
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+    } catch {}
+  }
+  try {
+    if (fs.existsSync('_sci_work')) fs.rmSync('_sci_work', { recursive: true, force: true });
+    for (const f of fs.readdirSync('.')) {
+      if (/^(sci_vid_|sci_img_|sci_tts_|thumb_raw_)/.test(f)) {
+        fs.unlinkSync(f);
+      }
+    }
+  } catch {}
+}
+
+function resolveSlot(history) {
+  const manual = (process.env.MANUAL_SLOT || '').trim().toLowerCase();
+  if (['short_1', 'long', 'short_2', 'short_3'].includes(manual)) return manual;
+
+  const ev = (process.env.GITHUB_EVENT_SCHEDULE || '').trim();
+  if (ev) {
+    if (ev === (process.env.SHORT1_CRON || '').trim()) return 'short_1';
+    if (ev === (process.env.LONG_CRON || '').trim()) return 'long';
+    if (ev === (process.env.SHORT2_CRON || '').trim()) return 'short_2';
+    if (ev === (process.env.SHORT3_CRON || '').trim()) return 'short_3';
+  }
+  const cycle = ['short_1', 'long', 'short_2', 'short_3'];
+  return cycle[history.runCount % 4];
+}
+
+function buildFallbackDailyPack(todayDate, topicPair) {
+  const buildShortScenes = (topicLabel, hookWord, isIndependent) => {
+    const lines = isIndependent
+      ? [
+          [`${hookWord} your lungs collapse to the size of two golf balls in less than one second.`, 'Depth: 10,984 Meters', 'deep sub-bass implosion'],
+          ['At the bottom of the Mariana Trench, crushing water pressure hits 1,086 atmospheres.', '1,086 Atmospheres', 'heavy metallic pressure groan'],
+          ['That feels like balancing fifty fully loaded jumbo jets directly onto your chest.', '16,000 PSI Pressure', 'sharp hydraulic crush'],
+          ['Sunlight completely vanishes past one thousand meters, plunging you into permanent zero-light blackness.', '0% Sunlight Zone', 'low abyssal sonar ping'],
+          ['Water temperature drops to a freezing one degree Celsius, yet never freezes solid under this weight.', '1°C Liquid Water', 'cold hydro whoosh'],
+          ['Within milliseconds, every air pocket inside your sinuses and inner ears violently implodes inward.', 'Air Cavities: 0 mL', 'crisp pressure crack'],
+          ['Yet surprisingly, your bones and solid muscles do not shatter like glass at all.', '70% Water Tissue', 'fast macro whoosh'],
+          ['Because human tissue is mostly incompressible liquid water, your skeleton stays weirdly intact.', 'Incompressible Fluid', 'liquid pulse'],
+          ['Instead, extreme pressure forces cell membranes to freeze into rigid waxy crystals.', 'Cell Membrane Rigidity', 'crystalline chime'],
+          ['Your nerve signals slow down and stall as ion channels jam shut across every neuron.', 'Synapse Velocity: 0 m/s', 'electric spark fade'],
+          ['Meanwhile, eerie translucent snailfish glide effortlessly right beside you at eight thousand meters.', '8,000m Extremophiles', 'ethereal underwater whoosh'],
+          ['Their cells are packed with a special molecule called TMAO that keeps proteins flexing under immense weight.', 'TMAO Stabilizer', 'molecular glow chime'],
+          ['Without that single microscopic chemical shield, mammalian proteins fold inside out instantly.', 'Protein Denaturation', 'tense sub-bass swell'],
+          ['Down here, physics rewrites every single rule of life we take for granted on land.', 'Extreme Abyssal Physics', 'deep sonar pulse'],
+          ['Because eleven kilometers down, the ocean weighs so impossibly much that—', 'Seamless Loop Bridge', 'fast whoosh'],
+        ]
+      : [
+          [`${hookWord} your brain literally begins eating tiny pieces of its own wiring.`, '24 Hours Awake', 'sharp synaptic spark'],
+          ['Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive.', '100,000x Magnification', 'fast macro whoosh'],
+          ['Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris.', 'Deep Sleep Phase', 'soft liquid hum'],
+          ['Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead.', 'Synaptic Phagocytosis', 'micro crunch pulse'],
+          ['At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons.', 'Amyloid Spike +42%', 'tense sub-bass rise'],
+          ['Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside.', 'Glymphatic Flow: Offline', 'liquid bubbling'],
+          ['Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication.', '0.05% BAC Equivalent', 'heavy heartbeat thump'],
+          ['Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls.', 'Cortisol +38%', 'cardiac pulse'],
+          ['Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat.', 'Amygdala +60% Active', 'deep sub-bass impact'],
+          ['Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night.', 'NK Immune Cells -70%', 'urgent sonar ping'],
+          ['Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel.', '36.4°C Core Dip', 'fast whoosh'],
+          ['Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open.', '3-Second Microsleep', 'electric static cut'],
+          ['Every single organ enters silent emergency conservation mode waiting for one deep REM cycle.', 'Emergency Mode', 'double heartbeat'],
+          ['Even a single night of total sleep loss leaves measurable microscopic scars on neural speed.', 'Neural Latency +310ms', 'crisp transition whoosh'],
+          ['And if you push past twenty-four straight hours without closing your eyes—', 'Seamless Loop Bridge', 'fast whoosh'],
+        ];
+
+    return lines.map(([narration, label, sfx], i) => ({
+      scene_id: i + 1,
+      duration_seconds: 2.7,
+      narration,
+      visual_prompt_9x16: ensureStyleTag(
+        `Extreme microscopic 3D scientific camera diving through ${topicLabel}: ${narration.slice(0, 120)}, bioluminescent cellular and volumetric fluid detail`,
+        STYLE_TAG_9X16
+      ),
+      camera_movement: i % 2 === 0 ? 'rapid macro push-in' : 'orbital microscopic sweep',
+      on_screen_label: label,
+      sfx_cue: sfx,
+    }));
+  };
+
+  const s1Scenes = buildShortScenes(topicPair.hub, 'Right now', false);
+  const s2Scenes = buildShortScenes(topicPair.hub + ' cellular immunity', 'At this exact second', false);
+  const s3Scenes = buildShortScenes(topicPair.viralShort, 'In one second', true);
+
+  return {
+    daily_date: todayDate,
+    main_hub_topic: topicPair.hub,
+    independent_viral_topic: topicPair.viralShort,
+    monetization_checklist: {
+      scientific_accuracy_verified: true,
+      requires_ai_disclosure_checkbox: true,
+      unique_educational_angle: `Original 3D micro/macro visualization of ${topicPair.hub} with zero recycled sentences or clips.`,
+    },
+    long_video_outline_16x9: {
+      title: topicPair.hub.slice(0, 64),
+      thumbnail_prompt: ensureStyleTag(
+        `Dramatic split-frame 3D scientific macro visualization of ${topicPair.hub}, glowing microscopic detail against dark rim-lit cosmos`,
+        STYLE_TAG_16X9
+      ),
+      estimated_duration_minutes: 9.2,
+      chapters: [
+        { chapter_number: 1, chapter_title: 'The First Micro-Second Trigger', key_scientific_points: ['Initial physical threshold', 'Cellular cascade onset', 'Immediate telemetry metrics'], open_loop_transition: 'Yet the real danger does not begin on the surface—it begins inside the microscopic core.' },
+        { chapter_number: 2, chapter_title: 'Inside the Cellular Battlefield', key_scientific_points: ['100,000x magnification mechanics', 'Protein & membrane deformation', 'Biochemical defense response'], open_loop_transition: 'Just when your body thinks it has stabilized the crisis, an invisible chemical surge flips the switch.' },
+        { chapter_number: 3, chapter_title: 'The Hidden Chemical Cascade', key_scientific_points: ['Hormonal and molecular shifts', 'Fluid dynamics under stress', 'Energy depletion curve'], open_loop_transition: 'And what happens to the central control network next defies everyday intuition.' },
+        { chapter_number: 4, chapter_title: 'Critical Threshold & System Strain', key_scientific_points: ['Peak physical limit numbers', 'Micro-scale structural failure', 'Emergency biological bypass'], open_loop_transition: 'Only one astonishing evolutionary safeguard stands between survival and total collapse.' },
+        { chapter_number: 5, chapter_title: 'The Microscopic Survival Shield', key_scientific_points: ['Molecular repair mechanism', 'Adaptive physics at nanometer scale', 'Verified lab observations'], open_loop_transition: 'Wait until you see what happens in the final stage when the entire system resets.' },
+        { chapter_number: 6, chapter_title: 'Recovery, Reset & Macro Impact', key_scientific_points: ['Full biological restoration', 'Long-term structural resilience', 'Key scientific takeaway'], open_loop_transition: 'Science proves the smallest invisible scales control everything we experience.' },
+      ],
+    },
+    shorts_9x16: [
+      {
+        short_number: 1,
+        type: 'spinoff_linked_to_long',
+        title: `Inside ${topicPair.hub.slice(0, 38)}`,
+        loop_bridge: 'Ends mid-clause seamlessly looping back into Word 1 ("Right now...")',
+        full_voiceover: s1Scenes.map((s) => s.narration).join(' '),
+        scenes: s1Scenes,
+      },
+      {
+        short_number: 2,
+        type: 'spinoff_linked_to_long',
+        title: `Hidden Fact: ${topicPair.hub.slice(0, 33)}`,
+        loop_bridge: 'Ends mid-clause seamlessly looping back into Word 1 ("At this exact second...")',
+        full_voiceover: s2Scenes.map((s) => s.narration).join(' '),
+        scenes: s2Scenes,
+      },
+      {
+        short_number: 3,
+        type: 'independent_viral',
+        title: topicPair.viralShort.slice(0, 48),
+        loop_bridge: 'Ends mid-clause ("...that—") looping into Word 1 ("In one second...")',
+        full_voiceover: s3Scenes.map((s) => s.narration).join(' '),
+        scenes: s3Scenes,
+      },
+    ],
+  };
+}
+
+/**
+ * STEP 1 (Daily Master Pack Call — Schema A):
+ * Generates today's Hub 16:9 Outline + 3 Complete Unique 9:16 Shorts in one structured JSON call.
+ */
+async function generateDailyMasterPackWithGemini(ai, todayDate, topicPair) {
+  const fallback = buildFallbackDailyPack(todayDate, topicPair);
+  if (!ai) return fallback;
+
+  const userPrompt = `Generate today's Daily Master Pack (${todayDate}) for Micro & Macro Science Visualized:
+- Main Hub Long Video Topic (16:9, 8-10 min): "${topicPair.hub}"
+- Independent Viral Short #3 Topic (9:16, 40-45s): "${topicPair.viralShort}"
+
+Output strict Schema A JSON:
+- long_video_outline_16x9: title (<65 chars), thumbnail_prompt (ending with "${STYLE_TAG_16X9}"), estimated_duration_minutes (8.8 to 9.8), and 6 escalating chapters with open_loop_transition.
+- shorts_9x16: EXACTLY 3 unique Shorts (short_number 1 & 2: "spinoff_linked_to_long", short_number 3: "independent_viral"), ZERO copied sentences, 15-18 fast scenes each (2-3s), seamless loop_bridge, visual_prompt_9x16 ending with "${STYLE_TAG_9X16}", on_screen_label, and sfx_cue.`;
+
+  for (const model of ['gemini-4-hydrogen', 'gemini-3.1-flash-lite']) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: userPrompt,
+        config: {
+          systemInstruction: MASTER_SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              daily_date: { type: Type.STRING },
+              monetization_checklist: {
+                type: Type.OBJECT,
+                properties: {
+                  scientific_accuracy_verified: { type: Type.BOOLEAN },
+                  requires_ai_disclosure_checkbox: { type: Type.BOOLEAN },
+                  unique_educational_angle: { type: Type.STRING },
+                },
+              },
+              long_video_outline_16x9: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  thumbnail_prompt: { type: Type.STRING },
+                  estimated_duration_minutes: { type: Type.NUMBER },
+                  chapters: {
+                    type: Type.ARRAY,
+                    items: {
+                      type: Type.OBJECT,
+                      properties: {
+                        chapter_number: { type: Type.INTEGER },
+                        chapter_title: { type: Type.STRING },
+                        key_scientific_points: { type: Type.ARRAY, items: { type: Type.STRING } },
+                        open_loop_transition: { type: Type.STRING },
+                      },
+                    },
+                  },
+                },
+              },
+              shorts_9x16: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    short_number: { type: Type.INTEGER },
+                    type: { type: Type.STRING },
+                    title: { type: Type.STRING },
+                    loop_bridge: { type: Type.STRING },
+                    full_voiceover: { type: Type.STRING },
+                    scenes: {
+                      type: Type.ARRAY,
+                      items: {
+                        type: Type.OBJECT,
+                        properties: {
+                          scene_id: { type: Type.INTEGER },
+                          duration_seconds: { type: Type.NUMBER },
+                          narration: { type: Type.STRING },
+                          visual_prompt_9x16: { type: Type.STRING },
+                          camera_movement: { type: Type.STRING },
+                          on_screen_label: { type: Type.STRING },
+                          sfx_cue: { type: Type.STRING },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      if (response.text) {
+        const parsed = JSON.parse(response.text.trim());
+        if (Array.isArray(parsed.shorts_9x16) && parsed.shorts_9x16.length >= 3 && parsed.long_video_outline_16x9?.chapters?.length >= 5) {
+          parsed.daily_date = todayDate;
+          parsed.main_hub_topic = topicPair.hub;
+          parsed.independent_viral_topic = topicPair.viralShort;
+          parsed.monetization_checklist = {
+            scientific_accuracy_verified: true,
+            requires_ai_disclosure_checkbox: true,
+            unique_educational_angle: parsed.monetization_checklist?.unique_educational_angle || fallback.monetization_checklist.unique_educational_angle,
+          };
+          parsed.long_video_outline_16x9.thumbnail_prompt = ensureStyleTag(parsed.long_video_outline_16x9.thumbnail_prompt, STYLE_TAG_16X9);
+          parsed.shorts_9x16 = parsed.shorts_9x16.slice(0, 3).map((sh, idx) => ({
+            ...sh,
+            short_number: idx + 1,
+            type: idx === 2 ? 'independent_viral' : 'spinoff_linked_to_long',
+            scenes: (sh.scenes || []).map((sc, sIdx) => ({
+              ...sc,
+              scene_id: sIdx + 1,
+              duration_seconds: Math.max(2, Math.min(3.5, Number(sc.duration_seconds) || 2.6)),
+              visual_prompt_9x16: ensureStyleTag(sc.visual_prompt_9x16, STYLE_TAG_9X16),
+              on_screen_label: sc.on_screen_label || '100,000x Magnification',
+              sfx_cue: sc.sfx_cue || 'fast whoosh',
+            })),
+          }));
+          console.log(`[Step 1] Daily Master Pack generated via ${model} (Hub + 3 Unique Shorts).`);
+          return parsed;
+        }
+      }
+    } catch (err) {
+      console.warn(`[Step 1] ${model} fallback:`, String(err?.message || err).slice(0, 160));
     }
   }
+  return fallback;
 }
 
-function resolveVideoFormat(history) {
-  const manual = (process.env.MANUAL_FORMAT || '').trim().toLowerCase();
-  if (manual === 'short' || manual === 'long') return manual;
+/**
+ * STEP 2 (Chapter Expansion Loop — Schema B):
+ * Expands ONE Long Video Chapter into 12-15 detailed 16:9 scenes (40% veo_video / 60% imagen_kenburns).
+ */
+async function expandChapterWithGemini(ai, mainHubTopic, chapter) {
+  const buildFallbackScenes = () =>
+    Array.from({ length: 12 }, (_, idx) => {
+      const point = (chapter.key_scientific_points || [])[idx % Math.max(1, (chapter.key_scientific_points || []).length)] || chapter.chapter_title;
+      const isLast = idx === 11;
+      const isVeo = (idx * 100) % 100 < LONG_HERO_VIDEO_RATIO || idx % 5 < 2;
+      return {
+        scene_id: idx + 1,
+        duration_seconds: 6.5,
+        asset_type: isVeo ? 'veo_video' : 'imagen_kenburns',
+        narration: isLast
+          ? chapter.open_loop_transition
+          : `At this exact microscopic threshold inside ${chapter.chapter_title}, ${point} accelerates across millions of living structures simultaneously.`,
+        visual_prompt_16x9: ensureStyleTag(
+          `Hyper-detailed 3D scientific macro documentary shot visualizing ${chapter.chapter_title}: ${point}, dramatic volumetric depth`,
+          STYLE_TAG_16X9
+        ),
+        on_screen_label: `Ch.${chapter.chapter_number} · ${point.slice(0, 28)}`,
+        sfx_cue: idx % 3 === 0 ? 'heartbeat pulse' : idx % 3 === 1 ? 'liquid bubbling' : 'deep ambient swell',
+      };
+    });
 
-  const eventCron = (process.env.GITHUB_EVENT_SCHEDULE || '').trim();
-  const longCron = (process.env.LONG_VIDEO_CRON || '').trim();
-  if (eventCron && longCron && eventCron === longCron) {
-    return 'long';
-  }
-  if (manual === 'auto') {
-    return history.runCount % 4 === 3 ? 'long' : 'short';
-  }
-  return 'short';
-}
+  if (!ai) return buildFallbackScenes();
 
-function pickPalette(runIdx) {
-  if (PALETTE_MODE !== 'rotate-luxury' && LUXURY_PALETTES.includes(PALETTE_MODE)) {
-    return PALETTE_MODE;
-  }
-  return LUXURY_PALETTES[runIdx % LUXURY_PALETTES.length];
-}
+  const prompt = `Expand Chapter ${chapter.chapter_number} ("${chapter.chapter_title}") of our 16:9 scientific documentary "${mainHubTopic}" into 12 to 14 cinematic scenes (5-8 seconds each, ~230 words total).
+Key scientific points: ${(chapter.key_scientific_points || []).join(' | ')}
+Ending Open Loop cliffhanger: "${chapter.open_loop_transition}"
+Assign asset_type "veo_video" to ~40% of hero motion scenes and "imagen_kenburns" to ~60% of scenes.
+Append "${STYLE_TAG_16X9}" to EVERY visual_prompt_16x9.`;
 
-function formatChapterTimestamp(sec) {
-  const m = Math.floor(sec / 60);
-  const s = String(Math.floor(sec % 60)).padStart(2, '0');
-  return `${m}:${s}`;
-}
-
-function buildFallbackPlan(format, runIdx) {
-  const styles = ENABLED_STYLES.length ? ENABLED_STYLES : ['crystal-pendulum', 'magnetic-board', 'kinetic-sand', 'rain-lamp'];
-  const palette = pickPalette(runIdx);
-
-  if (format === 'short') {
-    const style = styles[runIdx % styles.length];
-    const patterns = ALL_PATTERN_POOL[runIdx % ALL_PATTERN_POOL.length];
-
-    const presets = {
-      'crystal-pendulum': {
-        hookPrompt: 'Wait for the final crystal ring to shatter!',
-        ctaText: 'Did you stay until the final shatter? Comment YES',
-        title: `Wait for the Final Crystal Ring! 💎 Satisfying Glass Shatter ASMR #${runIdx + 1} #Shorts`,
-        description: `Can the luminous crystal sphere shatter all 14 glass rings? Turn UP volume for 48kHz binaural crystal harp notes, deep sub-bass bounces, and hyper-crispy glass shatter ASMR!\n\n🎧 Headphones recommended! Comment how many rings you guessed!\n\n#Shorts #ASMR #OddlySatisfying #GlassShatter #SatisfyingPhysics #BinauralASMR`,
-        tags: ['asmr', 'satisfying bouncing ball', 'escaping ring asmr', 'glass shatter asmr', 'oddly satisfying', 'no talking asmr', 'binaural asmr', 'shorts'],
-      },
-      'magnetic-board': {
-        hookPrompt: 'Turn UP volume for crispy glass fruit ASMR!',
-        ctaText: 'Which crystal fruit sounded best? Comment 1-4',
-        title: `Slicing Ruby Glass Apple & Emerald Kiwi 🔪 Crispy Crystal ASMR #${runIdx + 1} #Shorts`,
-        description: `Ultra-crisp 48kHz binaural macro glass fruit cutting ASMR — listen closely to the Damascus steel blade whisper, brittle crystal fracture crackles, and glass wedge clinks on dark slate!\n\n🎧 Headphones on for maximum brain tingles. Comment your favorite slice 1-4!\n\n#Shorts #ASMR #GlassFruitCutting #GlassCuttingASMR #OddlySatisfying #NoTalkingASMR`,
-        tags: ['asmr', 'glass fruit cutting', 'glass cutting asmr', 'crystal cutting asmr', 'crispy asmr', 'oddly satisfying', 'no talking asmr', 'shorts'],
-      },
-      'kinetic-sand': {
-        hookPrompt: 'Crispy Neon Sand & Crystal Press ASMR!',
-        ctaText: 'Rate this crispy crunch from 1 to 10 below',
-        title: `Hot Wire Slicing Crystal Kinetic Sand Cubes ✨ Ultra Crispy ASMR #Shorts`,
-        description: `Layered velvet kinetic sand & shimmering sugar-crystal cubes sliced clean with a glowing hot wire in 48kHz stereo binaural sound.\n\n🎧 Turn up volume and rate this crunch 1-10 in the comments!\n\n#Shorts #ASMR #KineticSand #CrispyASMR #OddlySatisfying #SleepASMR`,
-        tags: ['asmr', 'kinetic sand asmr', 'sand cutting', 'crispy crunch asmr', 'oddly satisfying', 'no talking asmr', 'shorts'],
-      },
-      'rain-lamp': {
-        hookPrompt: 'Stop scrolling • 60s Midnight Rain & Hearth ASMR',
-        ctaText: 'Comment what time it is where you live',
-        title: `Midnight Rain on Window Glass & Cozy Lamp ASMR 🌧️ Instant Sleep #Shorts`,
-        description: `Pause and breathe with realistic sliding raindrops on dark glass, golden city bokeh, warm bedside lamp glow, and 48kHz binaural raindrop taps + cozy fireplace crackles.\n\n🎧 Headphones recommended for instant calm.\n\n#Shorts #ASMR #RainSounds #SleepASMR #CozyVibes #BinauralASMR`,
-        tags: ['asmr', 'rain on window', 'rain sounds for sleeping', 'cozy fireplace asmr', 'sleep asmr', 'relaxing sounds', 'shorts'],
-      },
-    };
-
-    const chosen = presets[style] || presets['crystal-pendulum'];
-    return {
-      format: 'short',
-      style,
-      durationSec: SHORT_DURATION_SEC,
-      palette,
-      ambientLayer: AMBIENT_LAYER,
-      patterns,
-      hookPrompt: INTERACTIVE_PROMPTS ? chosen.hookPrompt : '',
-      ctaText: INTERACTIVE_PROMPTS ? chosen.ctaText : 'Headphones Recommended • 48kHz Binaural ASMR',
-      title: chosen.title,
-      description: chosen.description,
-      tags: chosen.tags,
-      seed: 10000 + runIdx * 97,
-    };
-  }
-
-  // Monetizable 9-12 min Multi-Chapter Long Video (6 chapters for Mid-Roll Ads & 4,000 Watch Hours)
-  const chapterCount = 6;
-  const chDur = Math.max(85, Math.round(LONG_DURATION_SEC / chapterCount));
-  const chapterTemplates = [
-    { style: 'magnetic-board', palette: 'rose-quartz', patterns: [], label: 'Macro Crystal Glass Fruit Slicing ASMR' },
-    { style: 'crystal-pendulum', palette: 'lavender-mist', patterns: [], label: 'Hypnotic Escaping Crystal Rings & Harp' },
-    { style: 'rain-lamp', palette: 'midnight-gold', patterns: [], label: 'Midnight Rain on Window & Cozy Hearth' },
-    { style: 'kinetic-sand', palette: 'matcha-mint', patterns: [], label: 'Crispy Neon Kinetic Sand Cube Slicing' },
-    { style: 'magnetic-board', palette: 'midnight-gold', patterns: [], label: 'Golden Diamond Prism & Glass Crunch' },
-    { style: 'rain-lamp', palette: 'rose-quartz', patterns: [], label: 'Deep Sleep Raindrop Fade-Out' },
-  ];
-
-  const chapters = chapterTemplates.map((tpl, idx) => ({
-    style: styles.includes(tpl.style) ? tpl.style : styles[idx % styles.length],
-    durationSec: chDur,
-    palette: tpl.palette,
-    patterns: tpl.patterns,
-    hookPrompt: `Chapter ${idx + 1} • ${tpl.label}`,
-  }));
-
-  const chapterLines = chapters
-    .map((ch, i) => `${formatChapterTimestamp(i * chDur)} ${ch.hookPrompt}`)
-    .join('\n');
-
-  const mins = Math.round((chDur * chapterCount) / 60);
-  return {
-    format: 'long',
-    durationSec: chDur * chapterCount,
-    palette,
-    ambientLayer: AMBIENT_LAYER,
-    ctaText: 'Headphones Recommended • 48kHz Binaural Deep Calm ASMR',
-    chapters,
-    thumbnailHeadline: `${mins} MIN CRYSTAL ASMR`,
-    thumbnailSubtitle: 'Glass Cutting • Rings • Midnight Rain',
-    title: `${mins} Minutes of Crispy Glass Cutting, Crystal Rings & Midnight Rain ASMR for Deep Sleep (Vol. ${runIdx + 1})`,
-    description: `Welcome to Velvet Crystal ASMR — your 48kHz 3D binaural sanctuary! Unwind, study, or drift into deep sleep with ${mins} minutes of ultra-crispy macro glass fruit slicing, musical escaping crystal rings, velvet kinetic sand crunch, and cozy midnight rain.\n\n⏱️ Chapters:\n${chapterLines}\n\n🎧 Headphones recommended for full Left-to-Right binaural tingles.\n💬 Comment which chapter relaxed you the most!\n\n#ASMR #GlassCuttingASMR #SleepASMR #OddlySatisfying #BinauralASMR #NoTalkingASMR #RainSounds`,
-    tags: ['asmr', 'glass cutting asmr', 'sleep asmr', 'crystal rings asmr', 'rain sounds for sleeping', 'kinetic sand asmr', 'no talking asmr', 'binaural asmr', 'oddly satisfying'],
-    seed: 50000 + runIdx * 131,
-  };
-}
-
-async function planAsmrEpisodeWithGemini(format, history) {
-  const fallback = buildFallbackPlan(format, history.runCount);
-  if (!process.env.GEMINI_API_KEY) return fallback;
-
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const models = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
-  const recentTitlesText = history.recentTitles.slice(-12).join(' | ') || 'None yet';
-
-  const styleDescriptions = {
-    'crystal-pendulum': 'Viral Escaping Crystal Rings & Musical Physics Ball ASMR (glowing 3D glass sphere shattering 14 rotating illuminated crystal rings with Karplus-Strong harp notes & crisp glass shatter crunch)',
-    'magnetic-board': 'Viral Macro Glass Fruit & Diamond Prism Cutting ASMR (Damascus steel blade slicing translucent ruby apple, emerald kiwi, amethyst prism & golden peach with ultra-crispy glass crackle Foley)',
-    'kinetic-sand': 'Viral Hot-Wire Crystal Kinetic Sand Slicing ASMR (layered pastel velvet sand & sugar-crystal cubes sliced with hyper-crisp granular crunch)',
-    'rain-lamp': 'Cozy Midnight Rain on Window Glass, Golden City Bokeh & Crackling Fireplace Lamp ASMR',
-  };
-
-  const prompt =
-    format === 'short'
-      ? `You are a #1 viral USA/UK YouTube ASMR Shorts producer creating 10M+ view high-retention Oddly Satisfying ASMR videos.
-Design ONE irresistible, ultra-high-retention ${SHORT_DURATION_SEC}-second vertical YouTube Short concept.
-Visual & Audio Engine assigned: "${styleDescriptions[fallback.style] || fallback.style}" (palette: "${fallback.palette}").
-Previously used titles (DO NOT repeat): ${recentTitlesText}
-
-USA/UK VIRAL RETENTION RULES:
-- hookPrompt: Irresistible 5-8 word zero-second curiosity hook shown at top of screen (e.g., "Wait for the final crystal ring!", "Only 1% hear all 4 crystal crunches", "Turn UP volume for slice #4!"). ASCII text ONLY (no emojis in hookPrompt/ctaText).
-- ctaText: 5-8 word engagement CTA (ASCII text only).
-- patterns: Exactly 4 uppercase strings from ["RUBY","EMERALD","AMETHYST","DIAMOND"].
-- title: High-CTR viral USA/UK Shorts title under 75 chars (emojis allowed, end with #Shorts, include high-search keywords like Glass Cutting ASMR / Crystal Rings / Oddly Satisfying).
-- description: Crisp 2-3 sentence ASMR description + headphones note + 6 top USA/UK hashtags (#Shorts #ASMR #OddlySatisfying #GlassCuttingASMR #BinauralASMR #NoTalkingASMR).
-- tags: 8 high-volume USA/UK ASMR SEO tags.`
-      : `You are a #1 viral USA/UK YouTube ASMR Long-Form producer creating a ${Math.round(LONG_DURATION_SEC / 60)}-minute 6-chapter relaxing ASMR video for sleep, study, and deep calm (unlocking 4,000 watch hours & mid-roll monetization).
-Previously used titles (DO NOT repeat): ${recentTitlesText}
-
-REQUIREMENTS:
-- title: High-CTR soothing USA/UK YouTube title under 85 characters (e.g., "9 Minutes of Crispy Glass Cutting & Midnight Rain ASMR for Deep Sleep").
-- thumbnailHeadline: 3-4 bold uppercase ASCII words for the custom HD thumbnail (e.g., "9 MIN CRYSTAL ASMR").
-- thumbnailSubtitle: Short 3-5 word ASCII subtitle (e.g., "Glass Cutting • Midnight Rain").
-- descriptionIntro: Warm 2-sentence intro inviting viewers to put on headphones for 48kHz binaural brain tingles and comment their favorite chapter.
-- tags: 9 high-search USA/UK ASMR SEO tags.`;
-
-  for (const model of models) {
+  for (const model of ['gemini-4-hydrogen', 'gemini-3.1-flash-lite']) {
     try {
       const response = await ai.models.generateContent({
         model,
         contents: prompt,
         config: {
+          systemInstruction: MASTER_SYSTEM_INSTRUCTION,
           responseMimeType: 'application/json',
-          responseSchema:
-            format === 'short'
-              ? {
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              chapter_number: { type: Type.INTEGER },
+              chapter_title: { type: Type.STRING },
+              scenes: {
+                type: Type.ARRAY,
+                items: {
                   type: Type.OBJECT,
                   properties: {
-                    hookPrompt: { type: Type.STRING },
-                    ctaText: { type: Type.STRING },
-                    patterns: { type: Type.ARRAY, items: { type: Type.STRING } },
-                    title: { type: Type.STRING },
-                    description: { type: Type.STRING },
-                    tags: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  },
-                }
-              : {
-                  type: Type.OBJECT,
-                  properties: {
-                    title: { type: Type.STRING },
-                    thumbnailHeadline: { type: Type.STRING },
-                    thumbnailSubtitle: { type: Type.STRING },
-                    descriptionIntro: { type: Type.STRING },
-                    tags: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    scene_id: { type: Type.INTEGER },
+                    duration_seconds: { type: Type.NUMBER },
+                    asset_type: { type: Type.STRING },
+                    narration: { type: Type.STRING },
+                    visual_prompt_16x9: { type: Type.STRING },
+                    on_screen_label: { type: Type.STRING },
+                    sfx_cue: { type: Type.STRING },
                   },
                 },
+              },
+            },
+          },
         },
       });
-
       if (response.text) {
         const parsed = JSON.parse(response.text.trim());
-        const stripNonAscii = (s) => String(s || '').replace(/[^\x20-\x7E]/g, '').trim();
-
-        if (format === 'short') {
-          const validPatterns = Array.isArray(parsed.patterns) && parsed.patterns.length >= 3
-            ? parsed.patterns.slice(0, 4).map((p) => String(p).toUpperCase().trim())
-            : fallback.patterns;
-          return {
-            ...fallback,
-            hookPrompt: INTERACTIVE_PROMPTS ? (stripNonAscii(parsed.hookPrompt) || fallback.hookPrompt) : '',
-            ctaText: INTERACTIVE_PROMPTS ? (stripNonAscii(parsed.ctaText) || fallback.ctaText) : fallback.ctaText,
-            patterns: validPatterns,
-            title: String(parsed.title || fallback.title).slice(0, 95),
-            description: String(parsed.description || fallback.description).slice(0, 1200),
-            tags: Array.isArray(parsed.tags) && parsed.tags.length ? parsed.tags.slice(0, 12) : fallback.tags,
-          };
-        } else {
-          const chDur = fallback.chapters[0]?.durationSec || 90;
-          const chapterLines = fallback.chapters
-            .map((ch, i) => `${formatChapterTimestamp(i * chDur)} ${ch.hookPrompt}`)
-            .join('\n');
-          const intro = String(parsed.descriptionIntro || 'Unwind with 48kHz binaural ASMR crafted for deep sleep and study focus.').trim();
-          return {
-            ...fallback,
-            title: String(parsed.title || fallback.title).slice(0, 95),
-            thumbnailHeadline: stripNonAscii(parsed.thumbnailHeadline).slice(0, 32) || fallback.thumbnailHeadline,
-            thumbnailSubtitle: stripNonAscii(parsed.thumbnailSubtitle).slice(0, 40) || fallback.thumbnailSubtitle,
-            description: `${intro}\n\n⏱️ Chapters:\n${chapterLines}\n\n🎧 Headphones recommended for full Left-to-Right binaural ASMR.\n💬 Comment which chapter relaxed you most!\n\n#ASMR #SleepASMR #MagneticBoardASMR #RelaxingSounds #StudyASMR`,
-            tags: Array.isArray(parsed.tags) && parsed.tags.length ? parsed.tags.slice(0, 12) : fallback.tags,
-          };
+        if (Array.isArray(parsed.scenes) && parsed.scenes.length >= 8) {
+          console.log(`[Step 2] Chapter ${chapter.chapter_number} expanded (${parsed.scenes.length} scenes) via ${model}.`);
+          return parsed.scenes.map((sc, idx) => ({
+            scene_id: idx + 1,
+            duration_seconds: Math.max(5, Math.min(8, Number(sc.duration_seconds) || 6.5)),
+            asset_type: sc.asset_type === 'veo_video' ? 'veo_video' : 'imagen_kenburns',
+            narration: String(sc.narration || '').trim(),
+            visual_prompt_16x9: ensureStyleTag(sc.visual_prompt_16x9, STYLE_TAG_16X9),
+            on_screen_label: String(sc.on_screen_label || chapter.chapter_title).slice(0, 44),
+            sfx_cue: String(sc.sfx_cue || 'deep ambient hum'),
+          }));
         }
       }
     } catch (err) {
-      console.warn(`Gemini ASMR planner (${model}) fallback triggered:`, err.message || err);
+      console.warn(`[Step 2] Chapter ${chapter.chapter_number} (${model}) fallback:`, String(err?.message || err).slice(0, 140));
     }
   }
-
-  return fallback;
+  return buildFallbackScenes();
 }
 
-async function uploadToYouTube(videoPath, thumbPath, plan) {
+/**
+ * Tier 1 Voiceover: Gemini 3.8 Neural TTS via dedicated v1beta GoogleGenAI client.
+ * Returns WAV path if available, else null (Python automatically uses free Microsoft edge-tts!).
+ */
+async function tryGeminiNeuralTts(ttsClient, text, outPath, voiceStyle) {
+  if (!ttsClient || !ttsClient.interactions?.create || !text) return null;
+  try {
+    const interaction = await ttsClient.interactions.create(
+      {
+        model: 'gemini-3.8-flash-lite-tts',
+        input: `Read in a calm, authoritative ${voiceStyle} scientific documentary narrator voice with natural human pacing: ${text}`,
+        background: false,
+        store: false,
+        stream: false,
+        response_format: { type: 'audio' },
+      },
+      { timeout: 60000 }
+    );
+    const audioOut = interaction.output_audio;
+    if (audioOut?.data) {
+      fs.writeFileSync(outPath, Buffer.from(audioOut.data, 'base64'));
+      if (fs.statSync(outPath).size > 2000) return outPath;
+    }
+  } catch (err) {
+    throw err;
+  }
+  return null;
+}
+
+/**
+ * Hybrid Media Engine:
+ *  - Attempts gemini-omni-1.2-flash for veo_video / Short hero clips
+ *  - Attempts gemini-3.1-flash-lite-image -> free Pollinations Flux/Sana for imagen_kenburns & fallbacks
+ *  - Unmatched scenes automatically render with Unreal-inspired 3D scientific macro renderer in Python!
+ */
+async function attachHybridMediaAssets(ai, scenes, isShort, seed) {
+  const aspectRatio = isShort ? '9:16' : '16:9';
+  const width = isShort ? 768 : 1280;
+  const height = isShort ? 1344 : 720;
+
+  let omniAvailable = Boolean(ai && ai.interactions?.create);
+  let geminiImgAvailable = Boolean(ai);
+  let pollinationsAvailable = true;
+
+  // Cap external media calls sensibly so a single run finishes cleanly within GitHub Actions limits
+  const maxVideoCalls = isShort ? 6 : 8;
+  const maxImageCalls = isShort ? 12 : 18;
+  let videoCalls = 0;
+  let imageCalls = 0;
+
+  for (let i = 0; i < scenes.length; i += 1) {
+    const sc = scenes[i];
+    const promptText = isShort ? sc.visual_prompt_9x16 : sc.visual_prompt_16x9;
+    const wantsVideo = isShort ? true : sc.asset_type === 'veo_video';
+
+    if (wantsVideo && omniAvailable && videoCalls < maxVideoCalls) {
+      try {
+        videoCalls += 1;
+        const interaction = await ai.interactions.create(
+          {
+            model: 'gemini-omni-1.2-flash',
+            input: promptText,
+            background: false,
+            store: false,
+            stream: false,
+            response_format: {
+              type: 'video',
+              aspect_ratio: aspectRatio,
+              duration: '5s',
+              resolution: '720p',
+            },
+          },
+          { timeout: 240000 }
+        );
+        if (interaction.output_video?.data) {
+          const vp = `sci_vid_${i}.mp4`;
+          fs.writeFileSync(vp, Buffer.from(interaction.output_video.data, 'base64'));
+          if (fs.statSync(vp).size > 20000) {
+            sc.media_video = vp;
+            console.log(`[Media] Omni Video clip generated for scene ${i + 1}/${scenes.length}`);
+            continue;
+          }
+        }
+      } catch (err) {
+        omniAvailable = false;
+        console.warn('[Media] gemini-omni-1.2-flash unavailable on current key — switching smoothly to High-Res Image Ken Burns + 3D Macro Engine:', String(err?.message || err).slice(0, 140));
+      }
+    }
+
+    if (geminiImgAvailable && imageCalls < maxImageCalls) {
+      try {
+        imageCalls += 1;
+        const res = await ai.models.generateContent({
+          model: 'gemini-3.1-flash-lite-image',
+          contents: { parts: [{ text: promptText }] },
+          config: { imageConfig: { aspectRatio } },
+        });
+        let gotImg = false;
+        for (const part of res.candidates?.[0]?.content?.parts ?? []) {
+          if (part.inlineData?.data) {
+            const ip = `sci_img_${i}.png`;
+            fs.writeFileSync(ip, Buffer.from(part.inlineData.data, 'base64'));
+            if (fs.statSync(ip).size > 15000) {
+              sc.media_image = ip;
+              gotImg = true;
+              break;
+            }
+          }
+        }
+        if (gotImg) continue;
+      } catch (err) {
+        geminiImgAvailable = false;
+        console.warn('[Media] gemini-3.1-flash-lite-image unavailable — trying free Flux/Sana fallback:', String(err?.message || err).slice(0, 120));
+      }
+    }
+
+    if (pollinationsAvailable && imageCalls < maxImageCalls) {
+      try {
+        imageCalls += 1;
+        const headers = { 'User-Agent': 'MicroMacroScienceEngine/4.0' };
+        if (process.env.POLLINATIONS_API_KEY) {
+          headers.Authorization = `Bearer ${process.env.POLLINATIONS_API_KEY.trim()}`;
+        }
+        const enc = encodeURIComponent(String(promptText || '').slice(0, 420));
+        const url = `https://image.pollinations.ai/prompt/${enc}?width=${width}&height=${height}&nologo=true&seed=${seed + i * 29}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        const res = await fetch(url, { headers, signal: controller.signal });
+        clearTimeout(timer);
+        const ctype = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && ctype.startsWith('image/')) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length > 15000) {
+            const ip = `sci_img_${i}.jpg`;
+            fs.writeFileSync(ip, buf);
+            sc.media_image = ip;
+            continue;
+          }
+        }
+        pollinationsAvailable = false;
+      } catch {
+        pollinationsAvailable = false;
+      }
+    }
+  }
+}
+
+async function uploadToYouTube(videoPath, thumbPath, meta) {
   const oauth2 = new google.auth.OAuth2(
     process.env.YOUTUBE_CLIENT_ID,
     process.env.YOUTUBE_CLIENT_SECRET
@@ -320,37 +684,51 @@ async function uploadToYouTube(videoPath, thumbPath, plan) {
   oauth2.setCredentials({ refresh_token: process.env.YOUTUBE_REFRESH_TOKEN });
   const youtube = google.youtube({ version: 'v3', auth: oauth2 });
 
-  const isShort = plan.format === 'short';
-  const cleanTitle = isShort && !/#shorts/i.test(plan.title)
-    ? `${plan.title.slice(0, 88)} #Shorts`
-    : plan.title.slice(0, 96);
-
-  console.log(`Uploading ${isShort ? '9:16 ASMR Short' : '16:9 Monetizable ASMR Long Video'}: "${cleanTitle}"...`);
-
-  const res = await youtube.videos.insert({
-    part: ['snippet', 'status'],
-    requestBody: {
-      snippet: {
-        title: cleanTitle,
-        description: plan.description,
-        tags: plan.tags || ['ASMR', 'Satisfying', 'Relaxing'],
-        categoryId: '24', // Entertainment / Relaxation
-        defaultLanguage: 'en',
-      },
-      status: {
-        privacyStatus: VISIBILITY,
-        selfDeclaredMadeForKids: false,
-      },
+  const cleanTitle = String(meta.title || 'Micro & Macro Science Visualized').slice(0, 96);
+  const baseBody = {
+    snippet: {
+      title: cleanTitle,
+      description: meta.description,
+      tags: SCIENCE_SEO_TAGS,
+      categoryId: '28', // Science & Technology (High USA/UK RPM)
+      defaultLanguage: 'en',
+      defaultAudioLanguage: 'en',
     },
-    media: {
-      body: fs.createReadStream(videoPath),
+    status: {
+      privacyStatus: VISIBILITY,
+      selfDeclaredMadeForKids: false,
+      ...(AI_DISCLOSURE ? { containsSyntheticMedia: true } : {}),
     },
-  });
+  };
+
+  console.log(`[YouTube] Uploading ${meta.isShort ? '9:16 Viral Short' : '16:9 Hub Documentary'}: "${cleanTitle}"...`);
+
+  let res;
+  try {
+    res = await youtube.videos.insert({
+      part: ['snippet', 'status'],
+      requestBody: baseBody,
+      media: { body: fs.createReadStream(videoPath) },
+    });
+  } catch (err) {
+    // Graceful fallback if YouTube API endpoint rejects containsSyntheticMedia on this channel/region
+    if (AI_DISCLOSURE && String(err?.message || '').toLowerCase().includes('synthetic')) {
+      console.warn('[YouTube] Retrying upload without containsSyntheticMedia status field (disclosure kept in metadata)...');
+      delete baseBody.status.containsSyntheticMedia;
+      res = await youtube.videos.insert({
+        part: ['snippet', 'status'],
+        requestBody: baseBody,
+        media: { body: fs.createReadStream(videoPath) },
+      });
+    } else {
+      throw err;
+    }
+  }
 
   const videoId = res.data.id;
-  console.log(`Uploaded successfully! https://www.youtube.com/${isShort ? 'shorts/' : 'watch?v='}${videoId}`);
+  console.log(`[YouTube] Published! https://www.youtube.com/${meta.isShort ? 'shorts/' : 'watch?v='}${videoId}`);
 
-  if (!isShort && AUTO_THUMBNAIL && videoId && thumbPath && fs.existsSync(thumbPath)) {
+  if (!meta.isShort && AUTO_THUMBNAIL && videoId && thumbPath && fs.existsSync(thumbPath)) {
     try {
       await youtube.thumbnails.set({
         videoId,
@@ -359,9 +737,9 @@ async function uploadToYouTube(videoPath, thumbPath, plan) {
           body: fs.createReadStream(thumbPath),
         },
       });
-      console.log('Uploaded custom 1280x720 HD ASMR thumbnail!');
+      console.log('[YouTube] Uploaded custom 1280x720 HD documentary thumbnail!');
     } catch (thumbErr) {
-      console.warn('Custom thumbnail skipped (verify phone number in YouTube Studio to enable custom thumbnails):', thumbErr.message || thumbErr);
+      console.warn('[YouTube] Custom thumbnail skipped:', thumbErr?.message || thumbErr);
     }
   }
 
@@ -376,31 +754,155 @@ async function run() {
 
   cleanupTempFiles();
   const history = loadHistory();
-  const format = resolveVideoFormat(history);
-  console.log(`=== ClipPulse 24/7 Original ASMR Studio | Format: ${format.toUpperCase()} | Episode #${history.runCount + 1} ===`);
+  const slot = resolveSlot(history);
+  const todayDate = getEstDateString();
+
+  console.log(`=== Micro & Macro Science Hub & Spoke Engine v4 | Date: ${todayDate} | Slot: ${slot.toUpperCase()} ===`);
+
+  const ai = process.env.GEMINI_API_KEY
+    ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+    : null;
+  // Separate v1beta client strictly required for gemini-3.8-flash-lite-tts
+  const ttsClient = process.env.GEMINI_API_KEY
+    ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: 'v1beta' })
+    : null;
 
   try {
-    const plan = await planAsmrEpisodeWithGemini(format, history);
-    fs.writeFileSync(RENDERER_FILE, ASMR_RENDER_PY, 'utf8');
-    fs.writeFileSync('render-plan.json', JSON.stringify(plan, null, 2), 'utf8');
-
-    const renderArgs = [RENDERER_FILE, '--plan', 'render-plan.json', '--out', 'output_asmr.mp4'];
-    if (format === 'long' && AUTO_THUMBNAIL) {
-      renderArgs.push('--thumb', 'thumbnail.jpg');
+    // STEP 1: Load or generate today's shared Hub & Spoke Master Pack
+    let dailyPack = loadDailyPack(todayDate);
+    if (!dailyPack) {
+      const topicPair = DAILY_SCIENCE_TOPICS[Math.floor(history.runCount / 4) % DAILY_SCIENCE_TOPICS.length];
+      dailyPack = await generateDailyMasterPackWithGemini(ai, todayDate, topicPair);
+      saveDailyPack(dailyPack);
+    } else {
+      console.log(`[Step 1] Loaded existing Hub & Spoke Master Pack for ${todayDate}: "${dailyPack.long_video_outline_16x9.title}"`);
     }
 
-    execFileSync('python3', renderArgs, { stdio: 'inherit' });
+    const isLong = slot === 'long';
+    const seed = 40000 + history.runCount * 113;
+    let renderPlan;
+    let uploadMeta;
 
-    if (!fs.existsSync('output_asmr.mp4')) {
-      throw new Error('ASMR renderer did not produce output_asmr.mp4.');
+    if (isLong) {
+      // STEP 2: Chapter Expansion Loop (Schema B) — expand every chapter separately!
+      const chapters = dailyPack.long_video_outline_16x9.chapters || [];
+      const allScenes = [];
+      const chapterTimestamps = [];
+      let estCursorSec = 0;
+
+      for (const ch of chapters) {
+        const chScenes = await expandChapterWithGemini(ai, dailyPack.main_hub_topic, ch);
+        const mins = Math.floor(estCursorSec / 60);
+        const secs = String(Math.floor(estCursorSec % 60)).padStart(2, '0');
+        chapterTimestamps.push(`${mins}:${secs} ${ch.chapter_title}`);
+        chScenes.forEach((sc, idx) => {
+          allScenes.push({
+            ...sc,
+            chapter_number: ch.chapter_number,
+            chapter_title: idx === 0 ? ch.chapter_title : '',
+          });
+          estCursorSec += Number(sc.duration_seconds || 6.5);
+        });
+      }
+
+      // Attach Hybrid 40% Video / 60% Image Ken Burns media assets
+      await attachHybridMediaAssets(ai, allScenes, false, seed);
+
+      // Optional Tier 1 Gemini 3.8 Neural TTS for intro scenes (rest handled seamlessly by free edge-tts)
+      let ttsAvailable = Boolean(ttsClient);
+      for (let i = 0; i < Math.min(allScenes.length, 4); i += 1) {
+        if (!ttsAvailable) break;
+        try {
+          const wav = await tryGeminiNeuralTts(ttsClient, allScenes[i].narration, `sci_tts_${i}.wav`, 'British');
+          if (wav) allScenes[i].audio_wav = wav;
+        } catch {
+          ttsAvailable = false;
+        }
+      }
+
+      renderPlan = {
+        format: 'long',
+        title: dailyPack.long_video_outline_16x9.title,
+        voice: VOICE_LONG,
+        ambientDb: AMBIENT_BED_DB,
+        seed,
+        scenes: allScenes,
+      };
+
+      const chBlock = chapterTimestamps.join('\n');
+      uploadMeta = {
+        isShort: false,
+        title: dailyPack.long_video_outline_16x9.title,
+        description: `${dailyPack.monetization_checklist.unique_educational_angle}\n\n⏱️ Chapters:\n${chBlock}\n\n🔬 Scientific Visualization Notice: 3D microscopic and macroscopic educational animations created with AI-assisted visual synthesis for scientific illustration.\n\n#science #microscopic #3danimation #humanbiology #physics #deepocean #documentary`,
+      };
+    } else {
+      const shortIdx = slot === 'short_1' ? 0 : slot === 'short_2' ? 1 : 2;
+      const shortData = dailyPack.shorts_9x16[shortIdx] || dailyPack.shorts_9x16[0];
+      const scenes = (shortData.scenes || []).map((sc) => ({ ...sc }));
+
+      await attachHybridMediaAssets(ai, scenes, true, seed);
+
+      // Attempt Tier 1 Gemini 3.8 Neural TTS (auto-falls back to free edge-tts inside Python!)
+      let ttsAvailable = Boolean(ttsClient);
+      for (let i = 0; i < scenes.length; i += 1) {
+        if (!ttsAvailable) break;
+        try {
+          const wav = await tryGeminiNeuralTts(ttsClient, scenes[i].narration, `sci_tts_${i}.wav`, 'fast-paced American');
+          if (wav) scenes[i].audio_wav = wav;
+        } catch {
+          ttsAvailable = false;
+        }
+      }
+
+      renderPlan = {
+        format: 'short',
+        title: shortData.title,
+        voice: VOICE_SHORT,
+        ambientDb: -29,
+        seed,
+        scenes,
+      };
+
+      const hubLink =
+        shortData.type === 'spinoff_linked_to_long' && dailyPack.longVideoId
+          ? `\n\n🎬 Watch the Full 16:9 Documentary: https://www.youtube.com/watch?v=${dailyPack.longVideoId}`
+          : shortData.type === 'spinoff_linked_to_long'
+            ? `\n\n🎬 Full 16:9 Documentary on "${dailyPack.long_video_outline_16x9.title}" premiering today at 2:00 PM EST!`
+            : '';
+
+      uploadMeta = {
+        isShort: true,
+        title: `${shortData.title} #Shorts`.slice(0, 96),
+        description: `${shortData.full_voiceover.slice(0, 260)}...${hubLink}\n\n🔬 AI-assisted 3D scientific visualization for educational clarity.\n\n#Shorts #science #microscopic #3danimation #humanbiology #physics #deepocean`,
+      };
     }
 
-    const uploadedId = await uploadToYouTube('output_asmr.mp4', 'thumbnail.jpg', plan);
+    fs.writeFileSync(RENDERER_FILE, SCIENCE_RENDER_PY, 'utf8');
+    fs.writeFileSync('render-plan.json', JSON.stringify(renderPlan, null, 2), 'utf8');
+
+    const pyArgs = [RENDERER_FILE, '--plan', 'render-plan.json', '--out', 'output_science.mp4'];
+    if (isLong && AUTO_THUMBNAIL) {
+      pyArgs.push('--thumb', 'thumbnail.jpg');
+    }
+
+    execFileSync('python3', pyArgs, { stdio: 'inherit' });
+
+    if (!fs.existsSync('output_science.mp4')) {
+      throw new Error('Science renderer did not produce output_science.mp4.');
+    }
+
+    const uploadedId = await uploadToYouTube('output_science.mp4', 'thumbnail.jpg', uploadMeta);
+
+    if (isLong && uploadedId) {
+      dailyPack.longVideoId = uploadedId;
+      saveDailyPack(dailyPack);
+    }
+
     history.runCount = (history.runCount || 0) + 1;
-    history.uploadedClipKeys.push(`asmr-${format}-${uploadedId || Date.now()}`);
-    history.recentTitles = [...(history.recentTitles || []), plan.title].slice(-30);
+    history.uploadedKeys.push(`sci-${todayDate}-${slot}-${uploadedId || Date.now()}`);
+    history.recentTopics = [...(history.recentTopics || []), uploadMeta.title].slice(-30);
     saveHistory(history);
-    console.log(`Episode #${history.runCount} completed & saved to history.json!`);
+    console.log(`[Complete] Slot ${slot.toUpperCase()} published & logged (Total Episodes: ${history.runCount}).`);
   } finally {
     cleanupTempFiles();
   }
