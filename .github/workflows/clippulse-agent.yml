@@ -2,9 +2,9 @@ name: Micro & Macro Science Visualized — 24/7 Hub & Spoke YouTube Engine
 
 on:
   schedule:
-    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Spinoff Teaser -> Link to Hub Long Video)
+    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Doctor Spinoff Teaser -> Link to Hub Long Video)
     - cron: '0 19 * * *' # 14:00 (America/New_York (EST, UTC-5)) — Long Video 16:9 (Main Hub Documentary, 8-10 min Mid-Roll Ready)
-    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Spinoff Deep Fact -> Link to Hub Long Video)
+    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Doctor Deep Fact -> Link to Hub Long Video)
     - cron: '0 3 * * *' # 22:00 (America/New_York (EST, UTC-5)) — Short #3 (Independent Viral Micro/Macro Science Topic)
   workflow_dispatch:
     inputs:
@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (Dual-Profile Science Renderer)
+      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (Dual-Profile Real-Footage Renderer)
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fontconfig
@@ -56,12 +56,15 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run Micro & Macro Science 24/7 Hub & Spoke Engine
+      - name: Run Micro & Macro Science 24/7 Hub & Spoke Engine (v5 Real Footage + Doctor Perspective)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # Strictly OPTIONAL free stock video keys (Wikimedia & NASA HD videos already work with 0 keys!)
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_SLOT: ${{ github.event.inputs.slot }}
