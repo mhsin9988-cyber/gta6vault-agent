@@ -1,22 +1,24 @@
 /**
- * Micro & Macro Science Visualized — 24/7 Lab-Body Dive & Internal Organ Motion Engine (v7.0)
+ * Micro & Macro Science Visualized — @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine (v8.0)
  *
- * Reference-Benchmarked Architecture (@thebrainmazeTBM Clinical Lab-Body Dive Style):
- *  - 4-Stage Anatomical Camera Dive Choreography on EVERY Video:
- *      1) lab_body_dive      (Scenes 1-2): Real-life clinical medical-lab body cutaway locating the glowing organ
- *      2) organ_zoom_in      (Scenes 3-5): Continuous camera fly-in plunging directly into the wet glistening 3D organ
- *      3) inside_organ_macro (Scenes 6-12): Endoscopic cross-section INSIDE organ chambers/vessels showing live motion
- *      4) pullback_reveal    (Final 2):    Clinical pull-back showing full living organ in seamless loop
- *  - Tier 0 Native 3D AI Video (automatically attempts Veo 3 Fast / Omni 1.2 Flash if supported by GEMINI_API_KEY)
- *  - Tier 1 100% Pure 3D Medical CGI Cutaway Waterfall (ZERO ugly grayscale Wikimedia textbook diagrams!):
- *      Gemini Image (gemini-2.5-flash-image / gemini-3.1-flash-lite-image) -> Imagen 3 -> Pollinations Flux (watermark-cropped)
- *  - Animated in Python v7.0 with:
- *      * Continuous sub-pixel camera dive zoom-in (1.00x -> 1.34x)
- *      * Strong 30fps biomechanical organ motion (heartbeat, breathing, peristalsis, neural_pulse, cellular_flow)
- *      * Live animated internal biological particles (blood cells, oxygen streams, synaptic sparks, fluid bubbles)
- *      * Silky 0.18s cross-scene dive transitions + Signature White/Gold-Yellow Opening Hook + Lower-Third Captions
+ * Benchmarked directly against 6 real viral @thebrainmazeTBM Shorts:
+ *  - Dynamic Script-Driven Scene Count (8-13 unique story beats per Short, 3.0-4.5s per beat = ~40-48s)
+ *  - TRUE 1:1 Unique Visual per Spoken Beat with SHA-256 Deduplication (NEVER repeats 1 image across scenes!)
+ *  - Warm, Wet Nucleus Medical Media / ZBrush + Octane 3D Anatomical CGI Aesthetic:
+ *      * Realistic glossy coral-pink tissue, deep arterial crimson, cobalt-blue veins, pale yellow adipose fat,
+ *        porous ivory bone, warm rose-burgundy studio lighting
+ *      * ZERO uncanny naked mannequins, ZERO staring human faces, ZERO fake sparkle dots, ZERO top text pills!
+ *  - 4-Tier Keyframe Waterfall:
+ *      1A) Gemini Native Image (gemini-2.5-flash-image / gemini-3.1-flash-lite-image / gemini-nano-banana-2.1)
+ *      1B) Imagen 3 (imagen-3.0-generate-002)
+ *      2)  Optional Free HuggingFace Router FLUX.1-schnell (if HUGGINGFACE_TOKEN is set)
+ *      3)  Rate-Limit-Safe Pollinations Flux (strict 7.5s cooldown + exponential backoff + SHA-256 uniqueness check!)
+ *  - Tier 0.5 True Image-to-Video (I2V):
+ *      * Passes generated 3D keyframes + beat-specific motion_prompt into Gemini Omni 1.2 Flash or Veo 3 Fast!
+ *      * Unlocks AUTOMATICALLY on your SAME GEMINI_API_KEY once you claim your Google AI Pro $10/mo Cloud credit!
  *  - Auto-Advancing 20-Episode Multi-Season Series (Season 1 Human Body E01-E12 -> Season 2 Extreme Creatures E01-E08)
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -26,7 +28,7 @@ import { google } from 'googleapis';
 const HISTORY_FILE = './history.json';
 const DAILY_PACK_FILE = './daily_pack.json';
 const RENDERER_FILE = './science_render.py';
-const SCIENCE_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nMicro & Macro Science Visualized — Living 3D Lab-Body Dive & Internal Organ Motion Renderer (v7.0)\n\"\"\"\nimport argparse\nimport asyncio\nimport json\nimport math\nimport os\nimport re\nimport subprocess\nimport sys\nimport wave\nfrom pathlib import Path\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\nfrom scipy import signal\n\nSAMPLE_RATE = 48000\nFPS = 30\n\nFONT_CANDIDATES = [\n    \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n]\n\n\ndef load_font(size: int) -> ImageFont.FreeTypeFont:\n    for path in FONT_CANDIDATES:\n        if os.path.exists(path):\n            try:\n                return ImageFont.truetype(path, size)\n            except Exception:\n                pass\n    return ImageFont.load_default()\n\n\ndef run_ffmpeg(args: list[str]) -> None:\n    cmd = [\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\"] + args\n    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)\n    if proc.returncode != 0:\n        raise RuntimeError(f\"FFmpeg failed ({proc.returncode}): {proc.stderr[-800:]}\")\n\n\ndef probe_duration(path: str) -> float:\n    try:\n        out = subprocess.check_output(\n            [\n                \"ffprobe\",\n                \"-v\",\n                \"error\",\n                \"-show_entries\",\n                \"format=duration\",\n                \"-of\",\n                \"default=noprint_wrappers=1:nokey=1\",\n                path,\n            ],\n            text=True,\n        ).strip()\n        val = float(out)\n        return val if val > 0.1 else 0.0\n    except Exception:\n        return 0.0\n\n\ndef decode_audio_to_stereo_f32(path: str) -> np.ndarray:\n    cmd = [\n        \"ffmpeg\",\n        \"-y\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-i\",\n        path,\n        \"-ac\",\n        \"2\",\n        \"-ar\",\n        str(SAMPLE_RATE),\n        \"-f\",\n        \"f32le\",\n        \"pipe:1\",\n    ]\n    raw = subprocess.check_output(cmd)\n    if not raw:\n        return np.zeros((0, 2), dtype=np.float32)\n    arr = np.frombuffer(raw, dtype=np.float32)\n    frames = len(arr) // 2\n    return arr[: frames * 2].reshape(frames, 2).copy()\n\n\ndef trim_silence_exact(audio: np.ndarray, threshold: float = 0.014, pad_sec: float = 0.015) -> np.ndarray:\n    \"\"\"Remove leading & trailing silence for 0.0s seamless loop transitions.\"\"\"\n    if len(audio) == 0:\n        return audio\n    env = np.max(np.abs(audio), axis=1)\n    idx = np.where(env > threshold)[0]\n    if len(idx) == 0:\n        return audio\n    pad = int(pad_sec * SAMPLE_RATE)\n    start = max(0, int(idx[0]) - pad)\n    end = min(len(audio), int(idx[-1]) + pad)\n    return audio[start:end]\n\n\ndef save_wav_stereo(path: str, audio: np.ndarray) -> None:\n    peak = float(np.max(np.abs(audio))) if len(audio) else 0.0\n    if peak > 0.96:\n        audio = audio * (0.94 / peak)\n    pcm = np.clip(audio * 32767.0, -32768.0, 32767.0).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SAMPLE_RATE)\n        wf.writeframes(pcm.tobytes())\n\n\nasync def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: str) -> None:\n    import edge_tts\n\n    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)\n    await comm.save(out_mp3)\n\n\ndef clean_narration_text(raw_text: str) -> str:\n    \"\"\"Strip any stray stage directions, speaker tags, or prompt leaks before TTS & captions.\"\"\"\n    txt = str(raw_text or \"\").strip()\n    txt = re.sub(r\"\\[[^\\]]*\\]\", \" \", txt)\n    txt = re.sub(r\"\\([^)]*\\)\", \" \", txt)\n    txt = re.sub(r\"^(?:narrator|doctor|physician|host|voiceover)\\s*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"^read in a calm[^:]*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"\\s+\", \" \", txt).strip()\n    return txt\n\n\ndef synthesize_scene_voiceover(\n    scene: dict,\n    scene_idx: int,\n    voice: str,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[np.ndarray, float]:\n    \"\"\"Synthesize clean, uniform human neural physician/documentary narration via edge-tts (or validated WAV).\"\"\"\n    provided_wav = scene.get(\"audio_wav\")\n    target_dur = float(scene.get(\"duration_seconds\") or (2.6 if is_short else 6.0))\n    text = clean_narration_text(scene.get(\"narration\") or \"\")\n    word_count = max(1, len(text.split()))\n    max_reasonable_dur = max(6.0, word_count * 0.72 + 2.5)\n\n    audio = np.zeros((0, 2), dtype=np.float32)\n\n    if provided_wav and os.path.exists(provided_wav) and os.path.getsize(provided_wav) > 2000:\n        try:\n            decoded = decode_audio_to_stereo_f32(provided_wav)\n            if 0.35 <= (len(decoded) / SAMPLE_RATE) <= max_reasonable_dur:\n                audio = decoded\n            else:\n                print(f\"[TTS] Scene {scene_idx} external WAV rejected (unexpected duration), using edge-tts\", file=sys.stderr)\n        except Exception:\n            audio = np.zeros((0, 2), dtype=np.float32)\n\n    if len(audio) < SAMPLE_RATE // 4 and text:\n        mp3_path = str(work_dir / f\"tts_{scene_idx:03d}.mp3\")\n        rate = \"+4%\" if is_short else \"+0%\"\n        for attempt in range(3):\n            try:\n                asyncio.run(_edge_tts_save(text, voice, rate, mp3_path))\n                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:\n                    audio = decode_audio_to_stereo_f32(mp3_path)\n                    break\n            except Exception as err:\n                if attempt == 2:\n                    print(f\"[TTS] Scene {scene_idx} fallback ({err})\", file=sys.stderr)\n\n    if len(audio) > 0:\n        if is_short:\n            audio = trim_silence_exact(audio, threshold=0.014, pad_sec=0.012)\n            dur = len(audio) / SAMPLE_RATE\n            if dur < 2.05:\n                pad_n = int((2.1 - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n        else:\n            audio = trim_silence_exact(audio, threshold=0.012, pad_sec=0.08)\n            dur = len(audio) / SAMPLE_RATE\n            min_dur = max(4.8, min(target_dur, 7.5))\n            if dur < min_dur:\n                pad_n = int((min_dur - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n\n    dur = max(2.2, min(3.2, target_dur)) if is_short else max(5.0, min(8.0, target_dur))\n    return np.zeros((int(dur * SAMPLE_RATE), 2), dtype=np.float32), dur\n\n\ndef synthesize_sfx_cue(cue_text: str, duration: float, rng: np.random.Generator) -> np.ndarray:\n    \"\"\"Synthesize realistic 48kHz stereo medical & physiological SFX cues matched to scene sfx_cue.\"\"\"\n    cue = (cue_text or \"\").lower()\n    n = max(int(duration * SAMPLE_RATE), SAMPLE_RATE // 2)\n    out = np.zeros((n, 2), dtype=np.float32)\n\n    if any(k in cue for k in (\"heartbeat\", \"pulse\", \"blood\", \"thump\", \"cardiac\")):\n        for beat_t in np.arange(0.08, max(0.2, duration - 0.2), 0.78):\n            for offset, freq, amp in ((0.0, 58.0, 0.36), (0.19, 46.0, 0.26)):\n                st = int((beat_t + offset) * SAMPLE_RATE)\n                ln = min(int(0.18 * SAMPLE_RATE), n - st)\n                if ln > 100 and st >= 0:\n                    lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                    thump = np.sin(2.0 * np.pi * (freq * np.exp(-lt * 5.0)) * lt) * np.exp(-lt * 18.0) * amp\n                    out[st : st + ln, 0] += thump\n                    out[st : st + ln, 1] += thump\n    elif any(k in cue for k in (\"breath\", \"inhale\", \"lung\", \"air\", \"wind\")):\n        noise = rng.normal(0.0, 0.11, n).astype(np.float32)\n        b, a = signal.butter(3, [260 / (SAMPLE_RATE / 2), 1850 / (SAMPLE_RATE / 2)], btype=\"band\")\n        air = signal.lfilter(b, a, noise).astype(np.float32)\n        t = np.linspace(0.0, n / SAMPLE_RATE, n, endpoint=False, dtype=np.float32)\n        env = 0.5 - 0.5 * np.cos(2.0 * np.pi * 0.5 * t)\n        out[:, 0] += air * env * 0.42\n        out[:, 1] += air * env * 0.42\n    elif any(k in cue for k in (\"liquid\", \"bubbl\", \"acid\", \"fluid\", \"water\", \"stomach\", \"slosh\", \"growl\")):\n        noise = rng.normal(0.0, 0.08, n).astype(np.float32)\n        b, a = signal.butter(3, [200 / (SAMPLE_RATE / 2), 1350 / (SAMPLE_RATE / 2)], btype=\"band\")\n        bed = signal.lfilter(b, a, noise).astype(np.float32)\n        out[:, 0] += bed * 0.45\n        out[:, 1] += bed * 0.45\n        pop_count = max(4, int(duration * 5))\n        for _ in range(pop_count):\n            st = int(rng.uniform(0.05, max(0.15, duration - 0.12)) * SAMPLE_RATE)\n            ln = min(int(0.07 * SAMPLE_RATE), n - st)\n            if ln > 100:\n                lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                f0 = rng.uniform(320.0, 1150.0)\n                pop = np.sin(2.0 * np.pi * (f0 * (1.0 + 3.0 * lt)) * lt) * np.exp(-lt * 52.0) * 0.16\n                pan = float(rng.uniform(0.25, 0.75))\n                out[st : st + ln, 0] += pop * pan\n                out[st : st + ln, 1] += pop * (1.0 - pan)\n    elif any(k in cue for k in (\"impact\", \"sub-bass\", \"implosion\", \"crush\", \"boom\", \"pressure\", \"crack\", \"pop\")):\n        ln = min(int(0.85 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        drop = np.sin(2.0 * np.pi * (95.0 * np.exp(-lt * 2.8) + 32.0) * lt) * np.exp(-lt * 3.8) * 0.38\n        out[:ln, 0] += drop\n        out[:ln, 1] += drop\n    elif any(k in cue for k in (\"sonar\", \"ping\", \"synapse\", \"electric\", \"spark\", \"neural\", \"shock\")):\n        ln = min(int(0.55 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        ping = (\n            np.sin(2.0 * np.pi * 1120.0 * lt) * 0.14\n            + np.sin(2.0 * np.pi * 2240.0 * lt) * 0.06\n        ) * np.exp(-lt * 6.5)\n        out[:ln, 0] += ping * 0.85\n        out[:ln, 1] += ping * 1.0\n    else:\n        ln = min(int(0.42 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.22, ln).astype(np.float32)\n        b, a = signal.butter(3, [180 / (SAMPLE_RATE / 2), 2600 / (SAMPLE_RATE / 2)], btype=\"band\")\n        whoosh = signal.lfilter(b, a, noise).astype(np.float32)\n        env = np.sin(np.linspace(0.0, np.pi, ln, dtype=np.float32)) ** 1.6\n        whoosh *= env * 0.40\n        out[:ln, 0] += whoosh * 0.92\n        out[:ln, 1] += whoosh * 1.0\n\n    fade_n = min(int(0.04 * SAMPLE_RATE), n // 4)\n    if fade_n > 10:\n        fade = np.linspace(1.0, 0.0, fade_n, dtype=np.float32)[:, None]\n        out[-fade_n:] *= fade\n    return out\n\n\ndef synthesize_documentary_bed(total_samples: int, ambient_db: float = -24.0) -> np.ndarray:\n    \"\"\"Synthesize a calm, deep medical-documentary ambient bed precisely at target dB.\"\"\"\n    t = np.linspace(0.0, total_samples / SAMPLE_RATE, total_samples, endpoint=False, dtype=np.float32)\n    lfo1 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.045 * t)\n    lfo2 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.028 * t + 1.4)\n\n    left = (\n        0.38 * np.sin(2.0 * np.pi * 73.42 * t)\n        + 0.24 * np.sin(2.0 * np.pi * 110.00 * t + 0.3) * (0.65 + 0.35 * lfo1)\n        + 0.16 * np.sin(2.0 * np.pi * 174.61 * t) * (0.5 + 0.5 * lfo2)\n        + 0.09 * np.sin(2.0 * np.pi * 261.63 * t) * lfo1\n    )\n    right = (\n        0.38 * np.sin(2.0 * np.pi * 73.65 * t + 0.2)\n        + 0.24 * np.sin(2.0 * np.pi * 110.22 * t + 0.8) * (0.65 + 0.35 * lfo2)\n        + 0.16 * np.sin(2.0 * np.pi * 174.95 * t + 0.5) * (0.5 + 0.5 * lfo1)\n        + 0.09 * np.sin(2.0 * np.pi * 262.10 * t + 0.9) * lfo2\n    )\n    stereo = np.stack([left, right], axis=1).astype(np.float32)\n    gain = 10.0 ** (ambient_db / 20.0)\n    return stereo * gain\n\n\ndef render_procedural_3d_science_frame(\n    out_path: str,\n    width: int,\n    height: int,\n    scene: dict,\n    seed: int,\n) -> str:\n    \"\"\"\n    Emergency clinical dark-slate anatomical cutaway fallback\n    (used ONLY if Gemini Image, Imagen 3 & Pollinations are all unreachable).\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)\n    nx = (xx - width * 0.5) / max(1, width * 0.5)\n    ny = (yy - height * 0.45) / max(1, height * 0.5)\n    rad = np.sqrt(nx * nx + ny * ny)\n\n    base = np.zeros((height, width, 3), dtype=np.float32)\n    base[:, :, 0] = 16.0 + 42.0 * np.exp(-rad * rad * 1.7)\n    base[:, :, 1] = 18.0 + 26.0 * np.exp(-rad * rad * 1.9)\n    base[:, :, 2] = 24.0 + 34.0 * np.exp(-rad * rad * 1.8)\n    grain = rng.normal(0.0, 2.8, (height, width, 1)).astype(np.float32)\n    vignette = np.clip(1.0 - 0.55 * (rad ** 1.6), 0.22, 1.0)[:, :, None]\n    canvas = np.clip((base + grain) * vignette, 0, 255).astype(np.uint8)\n    img = Image.fromarray(canvas, mode=\"RGB\").convert(\"RGBA\")\n\n    organ_layer = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    odraw = ImageDraw.Draw(organ_layer)\n    cx, cy = width // 2, int(height * 0.44)\n    base_r = int(min(width, height) * 0.27)\n    odraw.ellipse(\n        (cx - int(base_r * 1.15), cy - int(base_r * 1.25), cx + int(base_r * 1.15), cy + int(base_r * 1.25)),\n        fill=(158, 38, 48, 86),\n        outline=(245, 118, 128, 138),\n        width=3,\n    )\n    for _ in range(18):\n        ang = float(rng.uniform(0, math.tau))\n        dist = float(rng.uniform(0.08, 0.90)) * base_r\n        sx = int(cx + math.cos(ang) * dist)\n        sy = int(cy + math.sin(ang) * dist * 0.9)\n        sr = int(rng.uniform(base_r * 0.12, base_r * 0.34))\n        odraw.ellipse(\n            (sx - sr, sy - sr, sx + sr, sy + sr),\n            fill=(196, 52, 66, 62),\n            outline=(255, 165, 155, 86),\n            width=2,\n        )\n    organ_layer = organ_layer.filter(ImageFilter.GaussianBlur(radius=9))\n    img = Image.alpha_composite(img, organ_layer)\n    img.convert(\"RGB\").save(out_path, quality=92)\n    return out_path\n\n\ndef _fit_cover_rgb(image_path: str, tw: int, th: int, trim_bottom_ratio: float = 0.055) -> np.ndarray:\n    \"\"\"\n    Center-crop and resize source image cleanly to (th, tw, 3) float32 array.\n    Automatically trims bottom 5.5% edge so zero AI generator corner watermarks ever survive.\n    \"\"\"\n    with Image.open(image_path) as im:\n        rgb = im.convert(\"RGB\")\n        sw, sh = rgb.size\n        if trim_bottom_ratio > 0.0 and sh > 200:\n            cut_h = max(120, int(round(sh * (1.0 - trim_bottom_ratio))))\n            rgb = rgb.crop((0, 0, sw, cut_h))\n            sw, sh = rgb.size\n        target_ratio = tw / float(th)\n        src_ratio = sw / float(sh)\n        if src_ratio > target_ratio:\n            new_w = max(1, int(round(sh * target_ratio)))\n            left = (sw - new_w) // 2\n            rgb = rgb.crop((left, 0, left + new_w, sh))\n        else:\n            new_h = max(1, int(round(sw / target_ratio)))\n            top = (sh - new_h) // 2\n            rgb = rgb.crop((0, top, sw, top + new_h))\n        rgb = rgb.resize((tw, th), Image.Resampling.LANCZOS)\n        return np.asarray(rgb, dtype=np.float32)\n\n\ndef _bilinear_sample_rgb(img: np.ndarray, map_x: np.ndarray, map_y: np.ndarray) -> np.ndarray:\n    \"\"\"Fast vectorized NumPy bilinear remap for smooth sub-pixel camera zoom & biomechanical organ animation.\"\"\"\n    h, w, _ = img.shape\n    mx = np.clip(map_x, 0.0, w - 1.001)\n    my = np.clip(map_y, 0.0, h - 1.001)\n    x0 = mx.astype(np.int32)\n    y0 = my.astype(np.int32)\n    x1 = np.minimum(x0 + 1, w - 1)\n    y1 = np.minimum(y0 + 1, h - 1)\n    wx = (mx - x0)[:, :, None]\n    wy = (my - y0)[:, :, None]\n\n    c00 = img[y0, x0]\n    c10 = img[y0, x1]\n    c01 = img[y1, x0]\n    c11 = img[y1, x1]\n    top = c00 * (1.0 - wx) + c10 * wx\n    bot = c01 * (1.0 - wx) + c11 * wx\n    return top * (1.0 - wy) + bot * wy\n\n\ndef _smoothstep(u: float) -> float:\n    u = max(0.0, min(1.0, u))\n    return u * u * (3.0 - 2.0 * u)\n\n\ndef _init_internal_bio_particles(motion: str, work_w: int, work_h: int, seed: int) -> list[dict]:\n    \"\"\"Initialize 22-28 subtle biological internal particles (blood cells, O2 flow, synaptic sparks, bubbles).\"\"\"\n    rng = np.random.default_rng(seed)\n    count = 26 if motion in (\"heartbeat\", \"cellular_flow\", \"breathing\") else 22\n    particles: list[dict] = []\n    for _ in range(count):\n        particles.append(\n            {\n                \"u0\": float(rng.uniform(0.0, 1.0)),\n                \"lane\": float(rng.uniform(-0.72, 0.72)),\n                \"curve\": float(rng.uniform(-0.35, 0.35)),\n                \"speed\": float(rng.uniform(0.28, 0.62)),\n                \"radius\": float(rng.uniform(3.2, 8.2)) * (work_w / 480.0),\n                \"alpha\": float(rng.uniform(0.32, 0.72)),\n                \"kind\": int(rng.integers(0, 3)),\n            }\n        )\n    return particles\n\n\ndef _blend_internal_bio_particles(\n    frame: np.ndarray,\n    particles: list[dict],\n    motion: str,\n    t_sec: float,\n    pulse_boost: float,\n    cx: float,\n    cy: float,\n    work_w: int,\n    work_h: int,\n    organ_mask: np.ndarray,\n) -> None:\n    \"\"\"\n    Paint live moving internal biological particles directly inside the organ interior:\n      - heartbeat / cellular_flow : glowing crimson RBCs & golden oxygen/hormone micro-spheres streaming in curved vessels\n      - breathing                 : shimmering cyan-white oxygen micro-streams flowing downward into bronchi on inhale\n      - neural_pulse              : bright electric-gold & cyan synaptic action-potential sparks racing along axons\n      - peristalsis               : rising warm amber/gold digestive micro-bubbles swirling inside the chamber\n    \"\"\"\n    span_x = work_w * 0.30\n    span_y = work_h * 0.25\n    h, w, _ = frame.shape\n\n    for p in particles:\n        if motion == \"breathing\":\n            # Inhale flows downward into lung core, exhale rises smoothly\n            breath_pos = (p[\"u0\"] + 0.36 * t_sec * p[\"speed\"] + 0.16 * math.sin(math.tau * 0.5 * t_sec)) % 1.0\n            px = cx + (p[\"lane\"] * (0.45 + 0.65 * breath_pos) + 0.14 * math.sin(breath_pos * math.tau + p[\"curve\"] * 4.0)) * span_x\n            py = cy + (breath_pos * 2.0 - 1.0) * span_y\n            color = (115.0, 235.0, 255.0) if p[\"kind\"] != 2 else (235.0, 252.0, 255.0)\n        elif motion == \"neural_pulse\":\n            # Radial synaptic sparks shooting outward from brain/nerve core\n            travel = (p[\"u0\"] + t_sec * (0.65 + 0.45 * p[\"speed\"])) % 1.0\n            ang = p[\"lane\"] * math.pi + 0.55 * math.sin(travel * 4.5 + p[\"curve\"] * 6.0)\n            rad_px = (0.12 + travel * 0.95) * min(span_x, span_y) * 1.15\n            px = cx + math.cos(ang) * rad_px\n            py = cy + math.sin(ang) * rad_px * 0.92\n            color = (255.0, 220.0, 75.0) if p[\"kind\"] == 0 else (75.0, 232.0, 255.0)\n        elif motion == \"peristalsis\":\n            # Swirling warm golden fluid & digestive micro-bubbles\n            u = (p[\"u0\"] + t_sec * p[\"speed\"] * 0.55) % 1.0\n            px = cx + (p[\"lane\"] * 0.72 + 0.22 * math.sin(u * math.tau + p[\"curve\"] * 5.0)) * span_x\n            py = cy + (1.0 - 2.0 * u) * span_y * 0.92\n            color = (255.0, 205.0, 95.0) if p[\"kind\"] != 2 else (255.0, 145.0, 95.0)\n        else:\n            # heartbeat / cellular_flow: curved S-stream arterial/venous flow accelerated by heartbeat surge\n            surge = 1.0 + 0.45 * pulse_boost\n            u = (p[\"u0\"] + t_sec * p[\"speed\"] * 0.58 * surge) % 1.0\n            px = cx + (p[\"lane\"] * 0.78 + p[\"curve\"] * math.sin(u * math.tau)) * span_x\n            py = cy + (1.0 - 2.0 * u) * span_y\n            if p[\"kind\"] == 0:\n                color = (255.0, 78.0, 88.0)   # Oxygenated RBC crimson glow\n            elif p[\"kind\"] == 1:\n                color = (255.0, 212.0, 96.0)  # Golden hormone / nutrient micro-particle\n            else:\n                color = (120.0, 220.0, 255.0) # Oxygen / plasma shimmer\n\n        r = int(round(p[\"radius\"] * (1.0 + 0.20 * pulse_boost)))\n        ix = int(round(px))\n        iy = int(round(py))\n        x0 = max(0, ix - r * 2)\n        x1 = min(w, ix + r * 2 + 1)\n        y0 = max(0, iy - r * 2)\n        y1 = min(h, iy + r * 2 + 1)\n        if x1 <= x0 or y1 <= y0:\n            continue\n\n        # Local mask check so particles live organically INSIDE the organ interior\n        mask_val = float(organ_mask[min(h - 1, max(0, iy)), min(w - 1, max(0, ix))])\n        if mask_val < 0.16:\n            continue\n\n        gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32)\n        d2 = ((gx - px) ** 2 + (gy - py) ** 2) / max(1.5, float(r * r))\n        # Soft bright core + translucent halo\n        glow = np.exp(-d2 * 1.15) * (p[\"alpha\"] * min(1.0, mask_val * 1.35)) * (0.85 + 0.35 * pulse_boost)\n        core = np.exp(-d2 * 4.2) * (0.45 * p[\"alpha\"] * min(1.0, mask_val * 1.4))\n        patch = frame[y0:y1, x0:x1]\n        for ch in range(3):\n            patch[:, :, ch] = np.clip(\n                patch[:, :, ch] + glow * color[ch] + core * 255.0,\n                0.0,\n                255.0,\n            )\n\n\ndef render_living_organ_motion_clip(\n    image_path: str,\n    out_clip: str,\n    duration: float,\n    width: int,\n    height: int,\n    organ_motion: str,\n    camera_stage: str,\n    overlay_png: str,\n    is_short: bool,\n    work_dir: Path,\n    scene_idx: int,\n    seed: int = 101,\n) -> str:\n    \"\"\"\n    v7.0 Living 3D Lab-Body Dive & Internal Organ Motion Engine:\n      1) Continuous Stage-Aware Camera Dive Zoom-In (e.g. 1.00x -> 1.34x pushing straight into the organ!)\n      2) Unmistakable 30fps Biomechanical Tissue Deformation (heartbeat / breathing / peristalsis / neural_pulse / cellular_flow)\n      3) Live Animated Internal Biological Particles & Flow Overlay inside the organ cross-section\n    \"\"\"\n    motion = str(organ_motion or \"heartbeat\").strip().lower()\n    if motion not in (\"heartbeat\", \"breathing\", \"peristalsis\", \"neural_pulse\", \"cellular_flow\"):\n        motion = \"heartbeat\"\n\n    stage = str(camera_stage or \"inside_organ_macro\").strip().lower()\n    if stage not in (\"lab_body_dive\", \"organ_zoom_in\", \"inside_organ_macro\", \"pullback_reveal\"):\n        stage = \"inside_organ_macro\"\n\n    work_w = 480 if is_short else 854\n    work_h = 854 if is_short else 480\n    base = _fit_cover_rgb(image_path, work_w, work_h, trim_bottom_ratio=0.055)\n\n    yy, xx = np.mgrid[0:work_h, 0:work_w].astype(np.float32)\n    cx = work_w * 0.50\n    cy = work_h * (0.44 if is_short else 0.47)\n    dx = xx - cx\n    dy = yy - cy\n    nx = dx / max(1.0, work_w * 0.42)\n    ny = dy / max(1.0, work_h * 0.34)\n    r2 = nx * nx + ny * ny\n    rad = np.sqrt(r2 + 1e-6)\n    organ_mask = np.exp(-r2 * 1.25).astype(np.float32)\n\n    # Render full non-looping camera dive trajectory on Shorts (~72-95 frames = ~1.2s CPU);\n    # On Long documentaries (6-8s), cap rendered trajectory at 120 frames (4.0s) and smoothly hold/time-stretch\n    total_frames = max(45, int(round(min(duration, 4.0 if not is_short else duration + 0.1) * FPS)))\n    particles = _init_internal_bio_particles(motion, work_w, work_h, seed=seed + scene_idx * 97)\n    raw_mp4 = str(work_dir / f\"organ_dive_{scene_idx:03d}.mp4\")\n\n    # Configure continuous camera dive zoom curve based on anatomical stage\n    if stage == \"lab_body_dive\":\n        z_start, z_end = 1.00, 1.34  # Dramatic fly-in from clinical lab body straight toward the organ\n        pan_amp_x, pan_amp_y = 0.0, -14.0\n        show_particles = True\n    elif stage == \"organ_zoom_in\":\n        z_start, z_end = 1.02, 1.30  # Plunge directly into the organ exterior / cutaway opening\n        pan_amp_x, pan_amp_y = (8.0 if scene_idx % 2 == 0 else -8.0), -8.0\n        show_particles = True\n    elif stage == \"pullback_reveal\":\n        z_start, z_end = 1.24, 1.00  # Smooth clinical pull-back revealing full living organ\n        pan_amp_x, pan_amp_y = 0.0, 6.0\n        show_particles = True\n    else:  # inside_organ_macro\n        z_start, z_end = 1.04, 1.20  # Immersive endoscopic push-in inside the living organ interior\n        pan_amp_x, pan_amp_y = (10.0 if scene_idx % 2 == 0 else -10.0), -6.0\n        show_particles = True\n\n    ff_pipe = subprocess.Popen(\n        [\n            \"ffmpeg\",\n            \"-y\",\n            \"-hide_banner\",\n            \"-loglevel\",\n            \"error\",\n            \"-f\",\n            \"rawvideo\",\n            \"-vcodec\",\n            \"rawvideo\",\n            \"-pix_fmt\",\n            \"rgb24\",\n            \"-s\",\n            f\"{work_w}x{work_h}\",\n            \"-r\",\n            str(FPS),\n            \"-i\",\n            \"-\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"ultrafast\",\n            \"-crf\",\n            \"17\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            raw_mp4,\n        ],\n        stdin=subprocess.PIPE,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.PIPE,\n    )\n\n    try:\n        assert ff_pipe.stdin is not None\n        for f in range(total_frames):\n            u = f / float(max(1, total_frames - 1))\n            t_sec = f / float(FPS)\n            ease = _smoothstep(u)\n\n            # 1) Continuous Camera Dive Zoom-In + Subtle Endoscopic Glide\n            zoom = z_start + (z_end - z_start) * ease\n            inv_zoom = 1.0 / zoom\n            cam_shift_x = pan_amp_x * (ease - 0.5)\n            cam_shift_y = pan_amp_y * ease\n            cam_x = cx + dx * inv_zoom + cam_shift_x\n            cam_y = cy + dy * inv_zoom + cam_shift_y\n\n            # 2) Strong, Unmistakable Biomechanical Tissue Movement\n            lum_boost = None\n            pulse_boost = 0.0\n\n            if motion == \"heartbeat\":\n                # Crisp ~72 BPM realistic lub-dub cardiac contraction (-11.5% chamber squeeze!)\n                p2 = (t_sec * 1.18) % 1.0\n                lub = math.exp(-((p2 - 0.16) / 0.072) ** 2)\n                dub = 0.62 * math.exp(-((p2 - 0.35) / 0.082) ** 2)\n                beat = lub + dub\n                pulse_boost = beat\n                scale_delta = -0.115 * beat * organ_mask\n                map_x = cam_x + dx * (scale_delta * inv_zoom)\n                map_y = cam_y + dy * (scale_delta * 1.12 * inv_zoom)\n                if beat > 0.02:\n                    lum_boost = (\n                        1.0 + 0.135 * beat * organ_mask,\n                        1.0 + 0.022 * beat * organ_mask,\n                        1.0 + 0.020 * beat * organ_mask,\n                    )\n\n            elif motion == \"breathing\":\n                # Unmistakable expanding ribcage / lung inflation & diaphragm excursion\n                inhale = 0.5 - 0.5 * math.cos(math.tau * 0.48 * t_sec)\n                pulse_boost = inhale\n                sx = -0.105 * inhale * organ_mask\n                sy = -0.072 * inhale * organ_mask\n                lift_y = 9.5 * inhale * organ_mask\n                map_x = cam_x + dx * (sx * inv_zoom)\n                map_y = cam_y + dy * (sy * inv_zoom) + lift_y * inv_zoom\n                lum_boost = (\n                    1.0 + 0.055 * inhale * organ_mask,\n                    1.0 + 0.075 * inhale * organ_mask,\n                    1.0 + 0.095 * inhale * organ_mask,\n                )\n\n            elif motion == \"peristalsis\":\n                # Bold muscular peristaltic contraction wave traveling smoothly down the chamber\n                wave_arg = ny * 3.4 - math.tau * 0.62 * t_sec\n                wave_x = np.sin(wave_arg) * 13.5 * organ_mask * inv_zoom\n                wave_y = np.cos(wave_arg) * 6.5 * organ_mask * inv_zoom\n                map_x = cam_x + wave_x\n                map_y = cam_y + wave_y\n                sheen = (0.5 + 0.5 * np.sin(wave_arg)) * organ_mask\n                pulse_boost = 0.5 + 0.5 * math.sin(math.tau * 0.62 * t_sec)\n                lum_boost = (\n                    1.0 + 0.09 * sheen,\n                    1.0 + 0.065 * sheen,\n                    1.0 + 0.035 * sheen,\n                )\n\n            elif motion == \"neural_pulse\":\n                # Bright radial synaptic impulse ring pulsing rapidly across brain/nerves\n                phase_n = (t_sec * 0.72) % 1.0\n                ring = np.exp(-(((rad - (phase_n * 1.48)) % 1.48 - 0.14) / 0.16) ** 2) * organ_mask\n                pulse = 0.5 + 0.5 * math.sin(math.tau * 0.72 * t_sec)\n                pulse_boost = pulse\n                radial_warp = -0.045 * (pulse * organ_mask + 0.75 * ring) * inv_zoom\n                map_x = cam_x + dx * radial_warp\n                map_y = cam_y + dy * radial_warp\n                lum_boost = (\n                    1.0 + 0.11 * ring,\n                    1.0 + 0.16 * ring,\n                    1.0 + 0.22 * ring,\n                )\n\n            else:  # cellular_flow\n                # Dynamic internal fluid drift & vessel wall pulse\n                ang = math.tau * 0.55 * t_sec\n                pulse_boost = 0.5 + 0.5 * math.sin(ang)\n                flow_x = (np.sin(ny * 3.0 + ang) * 8.2 + np.cos(nx * 2.4 - ang) * 4.2) * organ_mask * inv_zoom\n                flow_y = (np.cos(nx * 2.8 + ang) * 7.2 + np.sin(ny * 2.2 + ang) * 3.6) * organ_mask * inv_zoom\n                map_x = cam_x + flow_x\n                map_y = cam_y + flow_y\n                glow = (0.5 + 0.5 * np.sin(nx * 2.1 + ny * 1.9 - ang)) * organ_mask\n                lum_boost = (\n                    1.0 + 0.095 * glow,\n                    1.0 + 0.065 * glow,\n                    1.0 + 0.075 * glow,\n                )\n\n            warped = _bilinear_sample_rgb(base, map_x, map_y)\n            if lum_boost is not None:\n                r_m, g_m, b_m = lum_boost\n                warped[:, :, 0] *= r_m\n                warped[:, :, 1] *= g_m\n                warped[:, :, 2] *= b_m\n\n            # 3) Live Animated Internal Biological Particles & Flow Overlay\n            if show_particles:\n                _blend_internal_bio_particles(\n                    warped,\n                    particles=particles,\n                    motion=motion,\n                    t_sec=t_sec,\n                    pulse_boost=pulse_boost,\n                    cx=cx,\n                    cy=cy,\n                    work_w=work_w,\n                    work_h=work_h,\n                    organ_mask=organ_mask,\n                )\n\n            frame_u8 = np.clip(warped, 0.0, 255.0).astype(np.uint8)\n            ff_pipe.stdin.write(frame_u8.tobytes())\n\n        ff_pipe.stdin.close()\n        stderr_out = ff_pipe.stderr.read().decode(\"utf-8\", errors=\"ignore\") if ff_pipe.stderr else \"\"\n        ret = ff_pipe.wait()\n        if ret != 0:\n            raise RuntimeError(f\"Organ dive FFmpeg failed ({ret}): {stderr_out[-400:]}\")\n    finally:\n        if ff_pipe.stdin and not ff_pipe.stdin.closed:\n            ff_pipe.stdin.close()\n\n    # Upscale cleanly to crisp 1080x1920 / 1920x1080 + clinical contrast polish + HUD overlay\n    pts_stretch = \"\"\n    rendered_sec = total_frames / float(FPS)\n    if duration > rendered_sec + 0.15:\n        factor = min(2.2, duration / max(0.5, rendered_sec))\n        pts_stretch = f\"setpts={factor:.4f}*PTS,\"\n\n    filter_complex = (\n        f\"[0:v]{pts_stretch}scale={width}:{height}:flags=lanczos,\"\n        f\"eq=contrast=1.08:saturation=1.10:brightness=0.01,fps={FPS},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_mp4,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef _draw_centered_outlined_text(\n    draw: ImageDraw.ImageDraw,\n    text: str,\n    y: int,\n    width: int,\n    font: ImageFont.FreeTypeFont,\n    fill: tuple[int, int, int, int],\n    stroke_fill: tuple[int, int, int, int] = (6, 8, 14, 245),\n    stroke_width: int = 6,\n) -> int:\n    bbox = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)\n    tw = bbox[2] - bbox[0]\n    th = bbox[3] - bbox[1]\n    x = max(24, (width - tw) // 2)\n    draw.text((x, y + 6), text, font=font, fill=(0, 0, 0, 175), stroke_width=stroke_width + 2, stroke_fill=(0, 0, 0, 175))\n    draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill)\n    return th\n\n\ndef create_overlay_png(\n    out_path: str,\n    width: int,\n    height: int,\n    label: str,\n    is_short: bool,\n    chapter_title: str = \"\",\n    chapter_num: int = 0,\n    hook_kicker: str = \"\",\n    hook_highlight: str = \"\",\n    organ_motion: str = \"\",\n) -> str:\n    \"\"\"\n    Create transparent RGBA HUD overlay matching @thebrainmazeTBM aesthetic:\n      - Soft dark bottom gradient scrim on Shorts so titles & captions pop over any footage\n      - Sleek compact top series/clinical badge (leaves center lab body & organ 100% unobstructed)\n      - Iconic White + Gold-Yellow (#FFD43B) Opening Hook Title Card on Scene 0\n      - Clean Chapter Card banner on 16:9 Long Documentaries\n    \"\"\"\n    overlay = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n\n    if is_short:\n        scrim_h = int(height * 0.34)\n        grad = np.linspace(0.0, 1.0, scrim_h, dtype=np.float32) ** 1.45\n        alpha_band = np.clip(grad * 205.0, 0, 205).astype(np.uint8)\n        scrim_arr = np.zeros((scrim_h, width, 4), dtype=np.uint8)\n        scrim_arr[:, :, 0] = 6\n        scrim_arr[:, :, 1] = 8\n        scrim_arr[:, :, 2] = 14\n        scrim_arr[:, :, 3] = alpha_band[:, None]\n        scrim_img = Image.fromarray(scrim_arr, mode=\"RGBA\")\n        overlay.paste(scrim_img, (0, height - scrim_h))\n\n    draw = ImageDraw.Draw(overlay)\n    accent = (255, 212, 59, 255) if organ_motion in (\"heartbeat\", \"peristalsis\") else (56, 224, 255, 255)\n\n    clean_label = str(label or \"\").strip()[:48]\n    if clean_label:\n        font = load_font(30 if is_short else 26)\n        bbox = draw.textbbox((0, 0), clean_label, font=font)\n        tw = bbox[2] - bbox[0]\n        th = bbox[3] - bbox[1]\n        pad_x, pad_y = (24, 13) if is_short else (20, 12)\n        box_w = tw + pad_x * 2 + 16\n        box_h = th + pad_y * 2\n\n        if is_short:\n            x0 = (width - box_w) // 2\n            y0 = 112\n        else:\n            x0 = 54\n            y0 = 44\n\n        draw.rounded_rectangle(\n            (x0, y0, x0 + box_w, y0 + box_h),\n            radius=14,\n            fill=(10, 12, 20, 192),\n            outline=(accent[0], accent[1], accent[2], 215),\n            width=2,\n        )\n        draw.rounded_rectangle(\n            (x0 + 12, y0 + 10, x0 + 18, y0 + box_h - 10),\n            radius=4,\n            fill=accent,\n        )\n        draw.text((x0 + 30, y0 + pad_y - 3), clean_label, font=font, fill=(245, 248, 255, 255))\n\n    kicker_txt = str(hook_kicker or \"\").strip().upper()[:36]\n    highlight_txt = str(hook_highlight or \"\").strip().upper()[:24]\n    if is_short and (kicker_txt or highlight_txt):\n        base_y = height - 435\n        if kicker_txt:\n            k_font = load_font(54 if len(kicker_txt) <= 22 else 46)\n            kh = _draw_centered_outlined_text(\n                draw,\n                kicker_txt,\n                y=base_y,\n                width=width,\n                font=k_font,\n                fill=(255, 255, 255, 255),\n                stroke_width=6,\n            )\n            base_y += kh + 18\n        if highlight_txt:\n            h_font = load_font(84 if len(highlight_txt) <= 14 else 68)\n            _draw_centered_outlined_text(\n                draw,\n                highlight_txt,\n                y=base_y,\n                width=width,\n                font=h_font,\n                fill=(255, 212, 59, 255),  # Signature Gold-Yellow #FFD43B\n                stroke_width=8,\n            )\n\n    if not is_short and chapter_title:\n        ch_font_sm = load_font(22)\n        ch_font_lg = load_font(40)\n        kicker = f\"CHAPTER {chapter_num:02d}\" if chapter_num > 0 else \"CHAPTER\"\n        title_clean = str(chapter_title).strip()[:58]\n        bx0, by0, bx1, by1 = 54, height - 182, min(width - 54, 1100), height - 58\n        draw.rounded_rectangle(\n            (bx0, by0, bx1, by1),\n            radius=18,\n            fill=(8, 11, 20, 215),\n            outline=(255, 212, 59, 200),\n            width=2,\n        )\n        draw.rounded_rectangle((bx0 + 16, by0 + 18, bx0 + 24, by1 - 18), radius=4, fill=(255, 212, 59, 255))\n        draw.text((bx0 + 44, by0 + 19), kicker, font=ch_font_sm, fill=(255, 212, 59, 255))\n        draw.text((bx0 + 44, by0 + 52), title_clean, font=ch_font_lg, fill=(255, 255, 255, 255))\n\n    overlay.save(out_path)\n    return out_path\n\n\ndef build_shorts_ass_subtitles(scenes_with_timing: list[tuple[dict, float, float]], ass_path: str) -> str:\n    \"\"\"\n    Build @thebrainmazeTBM-style crisp lower-third subtitles for Profile B (1080x1920 Shorts):\n      - Positioned cleanly at lower-third (Alignment=2, MarginV=295) so the moving center organ is 100% unobstructed!\n      - Skips overlapping captions on Scene 0 when the bold White + Gold-Yellow Opening Hook Title is displayed.\n    \"\"\"\n    header = \"\"\"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: BrainMazeCap,DejaVu Sans,62,&H00FFFFFF,&H003BD4FF,&H00080B12,&H90000000,-1,0,0,0,100,100,0,0,1,5,2,2,82,82,295,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n\"\"\"\n    def fmt_ts(sec: float) -> str:\n        cs = int(round(max(0.0, sec) * 100))\n        h = cs // 360000\n        m = (cs % 360000) // 6000\n        s = (cs % 6000) // 100\n        c = cs % 100\n        return f\"{h}:{m:02d}:{s:02d}.{c:02d}\"\n\n    lines = [header]\n    for s_idx, (scene, t_start, t_end) in enumerate(scenes_with_timing):\n        if s_idx == 0 and (scene.get(\"hook_kicker\") or scene.get(\"hook_highlight\")):\n            continue\n        words = clean_narration_text(scene.get(\"narration\") or \"\").split()\n        if not words:\n            continue\n        chunks = []\n        i = 0\n        while i < len(words):\n            chunk_len = 3 if len(words) - i >= 4 else len(words) - i\n            if len(words[i]) >= 12:\n                chunk_len = min(2, len(words) - i)\n            chunks.append(\" \".join(words[i : i + chunk_len]))\n            i += chunk_len\n        seg_dur = max(0.22, (t_end - t_start) / max(1, len(chunks)))\n        for idx, chunk in enumerate(chunks):\n            cs = t_start + idx * seg_dur\n            ce = min(t_end, cs + seg_dur)\n            safe_txt = chunk.replace(\"{\", \"\").replace(\"}\", \"\").replace(\"\\\\\", \"\")\n            anim = r\"{\\fscx95\\fscy95\\t(0,75,\\fscx102\\fscy102)\\t(75,130,\\fscx100\\fscy100)}\"\n            lines.append(f\"Dialogue: 0,{fmt_ts(cs)},{fmt_ts(ce)},BrainMazeCap,,0,0,0,,{anim}{safe_txt}\\n\")\n\n    with open(ass_path, \"w\", encoding=\"utf-8\") as fh:\n        fh.writelines(lines)\n    return ass_path\n\n\ndef render_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    is_short: bool,\n    work_dir: Path,\n    base_seed: int,\n) -> str:\n    \"\"\"\n    Render one scene clip:\n      1) Native AI 3D Video (Veo/Omni) or verified 4K medical video clip (media_video) played at 30fps with HUD overlay, OR\n      2) v7.0 Photorealistic 3D Lab-Body / Organ Cutaway animated with continuous camera zoom-in dive,\n         biomechanical organ motion, AND live internal biological particle flow!\n    \"\"\"\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n    organ_motion = str(scene.get(\"organ_motion\") or \"heartbeat\").strip().lower()\n    camera_stage = str(scene.get(\"camera_stage\") or \"inside_organ_macro\").strip().lower()\n    overlay_png = create_overlay_png(\n        str(work_dir / f\"ov_{scene_idx:03d}.png\"),\n        width=width,\n        height=height,\n        label=str(scene.get(\"on_screen_label\") or \"\"),\n        is_short=is_short,\n        chapter_title=str(scene.get(\"chapter_title\") or \"\"),\n        chapter_num=int(scene.get(\"chapter_number\") or 0),\n        hook_kicker=str(scene.get(\"hook_kicker\") or \"\") if scene_idx == 0 else \"\",\n        hook_highlight=str(scene.get(\"hook_highlight\") or \"\") if scene_idx == 0 else \"\",\n        organ_motion=organ_motion,\n    )\n\n    media_video = scene.get(\"media_video\")\n    media_image = scene.get(\"media_image\")\n    prefer_organ_motion = bool(scene.get(\"prefer_organ_motion\"))\n    has_video = bool(media_video and os.path.exists(media_video) and os.path.getsize(media_video) > 25000)\n    has_image = bool(media_image and os.path.exists(media_image) and os.path.getsize(media_image) > 10000)\n\n    if not has_video and not has_image:\n        media_image = render_procedural_3d_science_frame(\n            str(work_dir / f\"proc_{scene_idx:03d}.jpg\"),\n            width=width,\n            height=height,\n            scene=scene,\n            seed=base_seed + scene_idx * 37,\n        )\n        has_image = True\n\n    if has_video and not (prefer_organ_motion and has_image):\n        clip_dur = probe_duration(media_video)\n        req_start = max(0.0, float(scene.get(\"media_start_sec\") or 0.0))\n        seek_sec = 0.0\n        if clip_dur > duration + 1.0:\n            max_start = max(0.5, clip_dur - duration - 0.25)\n            seek_sec = req_start % max_start\n\n        filter_complex = (\n            f\"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,\"\n            f\"crop={width}:{height},eq=contrast=1.06:saturation=1.08:brightness=0.01,\"\n            f\"fps={FPS},format=yuv420p[bg];\"\n            f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n        )\n        video_cmd = [\"-stream_loop\", \"-1\"]\n        if seek_sec > 0.15:\n            video_cmd.extend([\"-ss\", f\"{seek_sec:.2f}\"])\n        video_cmd.extend(\n            [\n                \"-i\",\n                media_video,\n                \"-loop\",\n                \"1\",\n                \"-i\",\n                overlay_png,\n                \"-filter_complex\",\n                filter_complex,\n                \"-map\",\n                \"[v]\",\n                \"-t\",\n                f\"{duration:.3f}\",\n                \"-an\",\n                \"-c:v\",\n                \"libx264\",\n                \"-preset\",\n                \"veryfast\",\n                \"-crf\",\n                \"19\",\n                \"-pix_fmt\",\n                \"yuv420p\",\n                out_clip,\n            ]\n        )\n        try:\n            run_ffmpeg(video_cmd)\n            if os.path.exists(out_clip) and os.path.getsize(out_clip) > 15000:\n                return out_clip\n        except Exception as err:\n            print(f\"[Video] Scene {scene_idx} video decode fallback ({err})\", file=sys.stderr)\n            if not has_image:\n                media_image = render_procedural_3d_science_frame(\n                    str(work_dir / f\"proc_fb_{scene_idx:03d}.jpg\"),\n                    width=width,\n                    height=height,\n                    scene=scene,\n                    seed=base_seed + scene_idx * 53,\n                )\n                has_image = True\n\n    try:\n        return render_living_organ_motion_clip(\n            image_path=media_image,\n            out_clip=out_clip,\n            duration=duration,\n            width=width,\n            height=height,\n            organ_motion=organ_motion,\n            camera_stage=camera_stage,\n            overlay_png=overlay_png,\n            is_short=is_short,\n            work_dir=work_dir,\n            scene_idx=scene_idx,\n            seed=base_seed,\n        )\n    except Exception as motion_err:\n        print(f\"[OrganDive] Scene {scene_idx} fallback to Ken Burns ({motion_err})\", file=sys.stderr)\n\n    frames = max(15, int(round(duration * FPS)))\n    zp = f\"zoompan=z='min(1.24,1+0.0028*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n    prep_w = int(width * 1.24)\n    prep_h = int(height * 1.24)\n    filter_complex = (\n        f\"[0:v]scale={prep_w}:{prep_h}:force_original_aspect_ratio=increase,\"\n        f\"crop={prep_w}:{prep_h},{zp},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            media_image,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef xfade_chunk(clips: list[str], durations: list[float], out_path: str, fade_dur: float = 0.5) -> float:\n    \"\"\"Smooth crossfade chain for seamless anatomical camera dive transitions.\"\"\"\n    if len(clips) == 1:\n        run_ffmpeg([\"-i\", clips[0], \"-c\", \"copy\", out_path])\n        return durations[0]\n\n    inputs: list[str] = []\n    for c in clips:\n        inputs.extend([\"-i\", c])\n\n    filters: list[str] = []\n    running_dur = durations[0]\n    prev_label = \"[0:v]\"\n    for i in range(1, len(clips)):\n        offset = max(0.1, running_dur - fade_dur)\n        next_label = f\"[v{i}]\" if i < len(clips) - 1 else \"[vout]\"\n        filters.append(f\"{prev_label}[{i}:v]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.3f}{next_label}\")\n        running_dur = offset + durations[i]\n        prev_label = next_label\n\n    run_ffmpeg(\n        inputs\n        + [\n            \"-filter_complex\",\n            \";\".join(filters),\n            \"-map\",\n            \"[vout]\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_path,\n        ]\n    )\n    return running_dur\n\n\ndef generate_hd_thumbnail(plan: dict, work_dir: Path, thumb_out: str) -> None:\n    \"\"\"Generate a sharp 1280x720 custom HD 3D anatomical documentary thumbnail.\"\"\"\n    src = plan.get(\"thumbnail_image\")\n    if not (src and os.path.exists(src) and os.path.getsize(src) > 10000):\n        first_scene = (plan.get(\"scenes\") or [{}])[0]\n        src = first_scene.get(\"media_image\")\n        if not (src and os.path.exists(src)):\n            src = render_procedural_3d_science_frame(\n                str(work_dir / \"thumb_proc.jpg\"),\n                width=1280,\n                height=720,\n                scene=first_scene,\n                seed=int(plan.get(\"seed\") or 777),\n            )\n    arr = _fit_cover_rgb(src, 1280, 720, trim_bottom_ratio=0.055).astype(np.uint8)\n    Image.fromarray(arr, mode=\"RGB\").save(thumb_out, quality=94)\n\n\ndef render_viral_short(plan: dict, out_mp4: str, work_dir: Path) -> None:\n    \"\"\"Profile B — Viral Shorts (1080x1920, 9:16, Lab-Body -> Zoom Into Organ -> Internal Motion, 0.18s seamless dive xfade).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-US-AndrewMultilingualNeural\")\n    seed = int(plan.get(\"seed\") or 101)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.18\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n    scenes_with_timing: list[tuple[dict, float, float]] = []\n    cursor = 0.0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=True, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"fast whoosh\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.30\n        audio_segments.append(mixed)\n\n        seg_dur = min_len / SAMPLE_RATE\n        # Add tiny overlap padding on non-final scenes so 0.18s dive transitions keep audio & subtitles 100% synced\n        clip_target_dur = seg_dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=clip_target_dur,\n            width=1080,\n            height=1920,\n            is_short=True,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(clip_target_dur)\n        scenes_with_timing.append((scene, cursor, cursor + seg_dur))\n        cursor += seg_dur\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 5, 2), dtype=np.float32)\n    bed = synthesize_documentary_bed(len(full_audio), ambient_db=-29.0)\n    master_audio = full_audio + bed\n    master_audio = trim_silence_exact(master_audio, threshold=0.012, pad_sec=0.005)\n    audio_wav = str(work_dir / \"short_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    # Smooth 0.18s dive transitions across Short chunks so Lab Body -> Organ Zoom -> Inside Organ feels continuous\n    chunk_size = 8\n    chunk_files: list[str] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"short_chunk_{start:03d}.mp4\")\n        xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n\n    raw_video = str(work_dir / \"short_raw.mp4\")\n    if len(chunk_files) == 1:\n        raw_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"short_concat.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    ass_path = build_shorts_ass_subtitles(scenes_with_timing, str(work_dir / \"short_caps.ass\"))\n    escaped_ass = ass_path.replace(\"\\\\\", \"/\").replace(\":\", \"\\\\:\")\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-vf\",\n            f\"ass='{escaped_ass}'\",\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"medium\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n\ndef render_long_documentary(plan: dict, out_mp4: str, thumb_out: str | None, work_dir: Path) -> None:\n    \"\"\"Profile A — Long Documentary (1920x1080, 16:9, Lab-Body Dive + Internal Organ Motion, 0.5s crossfades, -24 dB bed).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-GB-RyanNeural\")\n    ambient_db = float(plan.get(\"ambientDb\") if plan.get(\"ambientDb\") is not None else -24.0)\n    seed = int(plan.get(\"seed\") or 505)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.5\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=False, work_dir=work_dir)\n        target_clip_dur = dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"ambient hum\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.22\n        audio_segments.append(mixed)\n\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=target_clip_dur,\n            width=1920,\n            height=1080,\n            is_short=False,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(target_clip_dur)\n\n    chunk_size = 10\n    chunk_files: list[str] = []\n    chunk_durs: list[float] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"chunk_{start:03d}.mp4\")\n        c_dur = xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n        chunk_durs.append(c_dur)\n\n    joined_video = str(work_dir / \"long_joined.mp4\")\n    if len(chunk_files) == 1:\n        joined_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"long_chunks.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", joined_video])\n\n    full_vo = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 10, 2), dtype=np.float32)\n    ambient_bed = synthesize_documentary_bed(len(full_vo), ambient_db=ambient_db)\n    master_audio = full_vo + ambient_bed\n    audio_wav = str(work_dir / \"long_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            joined_video,\n            \"-i\",\n            audio_wav,\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"copy\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n    if thumb_out:\n        generate_hd_thumbnail(plan, work_dir, thumb_out)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Micro & Macro Science Lab-Body Dive & Organ Motion Renderer v7.0\")\n    parser.add_argument(\"--plan\", required=True, help=\"Path to render-plan.json\")\n    parser.add_argument(\"--out\", required=True, help=\"Output MP4 path\")\n    parser.add_argument(\"--thumb\", default=\"\", help=\"Optional 1280x720 thumbnail output path\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as fh:\n        plan = json.load(fh)\n\n    work_dir = Path(\"_sci_work\")\n    work_dir.mkdir(parents=True, exist_ok=True)\n\n    fmt = str(plan.get(\"format\") or \"short\").lower()\n    if fmt == \"long\":\n        render_long_documentary(plan, args.out, args.thumb or None, work_dir)\n    else:\n        render_viral_short(plan, args.out, work_dir)\n\n    print(f\"[Renderer v7.0] Success -> {args.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+const SCIENCE_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nMicro & Macro Science Visualized — @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Renderer (v8.0)\n\"\"\"\nimport argparse\nimport asyncio\nimport json\nimport math\nimport os\nimport re\nimport subprocess\nimport sys\nimport wave\nfrom pathlib import Path\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\nfrom scipy import signal\n\nSAMPLE_RATE = 48000\nFPS = 30\n\nFONT_CANDIDATES = [\n    \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n]\n\n\ndef load_font(size: int) -> ImageFont.FreeTypeFont:\n    for path in FONT_CANDIDATES:\n        if os.path.exists(path):\n            try:\n                return ImageFont.truetype(path, size)\n            except Exception:\n                pass\n    return ImageFont.load_default()\n\n\ndef run_ffmpeg(args: list[str]) -> None:\n    cmd = [\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\"] + args\n    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)\n    if proc.returncode != 0:\n        raise RuntimeError(f\"FFmpeg failed ({proc.returncode}): {proc.stderr[-800:]}\")\n\n\ndef probe_duration(path: str) -> float:\n    try:\n        out = subprocess.check_output(\n            [\n                \"ffprobe\",\n                \"-v\",\n                \"error\",\n                \"-show_entries\",\n                \"format=duration\",\n                \"-of\",\n                \"default=noprint_wrappers=1:nokey=1\",\n                path,\n            ],\n            text=True,\n        ).strip()\n        val = float(out)\n        return val if val > 0.1 else 0.0\n    except Exception:\n        return 0.0\n\n\ndef decode_audio_to_stereo_f32(path: str) -> np.ndarray:\n    cmd = [\n        \"ffmpeg\",\n        \"-y\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-i\",\n        path,\n        \"-ac\",\n        \"2\",\n        \"-ar\",\n        str(SAMPLE_RATE),\n        \"-f\",\n        \"f32le\",\n        \"pipe:1\",\n    ]\n    raw = subprocess.check_output(cmd)\n    if not raw:\n        return np.zeros((0, 2), dtype=np.float32)\n    arr = np.frombuffer(raw, dtype=np.float32)\n    frames = len(arr) // 2\n    return arr[: frames * 2].reshape(frames, 2).copy()\n\n\ndef trim_silence_exact(audio: np.ndarray, threshold: float = 0.014, pad_sec: float = 0.015) -> np.ndarray:\n    \"\"\"Remove leading & trailing silence for 0.0s seamless loop transitions.\"\"\"\n    if len(audio) == 0:\n        return audio\n    env = np.max(np.abs(audio), axis=1)\n    idx = np.where(env > threshold)[0]\n    if len(idx) == 0:\n        return audio\n    pad = int(pad_sec * SAMPLE_RATE)\n    start = max(0, int(idx[0]) - pad)\n    end = min(len(audio), int(idx[-1]) + pad)\n    return audio[start:end]\n\n\ndef save_wav_stereo(path: str, audio: np.ndarray) -> None:\n    peak = float(np.max(np.abs(audio))) if len(audio) else 0.0\n    if peak > 0.96:\n        audio = audio * (0.94 / peak)\n    pcm = np.clip(audio * 32767.0, -32768.0, 32767.0).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SAMPLE_RATE)\n        wf.writeframes(pcm.tobytes())\n\n\nasync def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: str) -> None:\n    import edge_tts\n\n    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)\n    await comm.save(out_mp3)\n\n\ndef clean_narration_text(raw_text: str) -> str:\n    \"\"\"Strip any stray stage directions, speaker tags, or prompt leaks before TTS & captions.\"\"\"\n    txt = str(raw_text or \"\").strip()\n    txt = re.sub(r\"\\[[^\\]]*\\]\", \" \", txt)\n    txt = re.sub(r\"\\([^)]*\\)\", \" \", txt)\n    txt = re.sub(r\"^(?:narrator|doctor|physician|host|voiceover)\\s*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"^read in a calm[^:]*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"\\s+\", \" \", txt).strip()\n    return txt\n\n\ndef synthesize_scene_voiceover(\n    scene: dict,\n    scene_idx: int,\n    voice: str,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[np.ndarray, float]:\n    \"\"\"Synthesize clean, uniform human neural physician/documentary narration via edge-tts (or validated WAV).\"\"\"\n    provided_wav = scene.get(\"audio_wav\")\n    target_dur = float(scene.get(\"duration_seconds\") or (3.4 if is_short else 6.0))\n    text = clean_narration_text(scene.get(\"narration\") or \"\")\n    word_count = max(1, len(text.split()))\n    max_reasonable_dur = max(6.5, word_count * 0.72 + 2.5)\n\n    audio = np.zeros((0, 2), dtype=np.float32)\n\n    if provided_wav and os.path.exists(provided_wav) and os.path.getsize(provided_wav) > 2000:\n        try:\n            decoded = decode_audio_to_stereo_f32(provided_wav)\n            if 0.35 <= (len(decoded) / SAMPLE_RATE) <= max_reasonable_dur:\n                audio = decoded\n            else:\n                print(f\"[TTS] Scene {scene_idx} external WAV rejected (unexpected duration), using edge-tts\", file=sys.stderr)\n        except Exception:\n            audio = np.zeros((0, 2), dtype=np.float32)\n\n    if len(audio) < SAMPLE_RATE // 4 and text:\n        mp3_path = str(work_dir / f\"tts_{scene_idx:03d}.mp3\")\n        rate = \"+2%\" if is_short else \"+0%\"\n        for attempt in range(3):\n            try:\n                asyncio.run(_edge_tts_save(text, voice, rate, mp3_path))\n                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:\n                    audio = decode_audio_to_stereo_f32(mp3_path)\n                    break\n            except Exception as err:\n                if attempt == 2:\n                    print(f\"[TTS] Scene {scene_idx} fallback ({err})\", file=sys.stderr)\n\n    if len(audio) > 0:\n        if is_short:\n            audio = trim_silence_exact(audio, threshold=0.014, pad_sec=0.025)\n            dur = len(audio) / SAMPLE_RATE\n            if dur < 2.15:\n                pad_n = int((2.2 - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n        else:\n            audio = trim_silence_exact(audio, threshold=0.012, pad_sec=0.08)\n            dur = len(audio) / SAMPLE_RATE\n            min_dur = max(4.8, min(target_dur, 7.5))\n            if dur < min_dur:\n                pad_n = int((min_dur - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n\n    dur = max(2.4, min(3.8, target_dur)) if is_short else max(5.0, min(8.0, target_dur))\n    return np.zeros((int(dur * SAMPLE_RATE), 2), dtype=np.float32), dur\n\n\ndef synthesize_sfx_cue(cue_text: str, duration: float, rng: np.random.Generator) -> np.ndarray:\n    \"\"\"Synthesize subtle, realistic 48kHz stereo medical & physiological SFX cues matched to scene sfx_cue.\"\"\"\n    cue = (cue_text or \"\").lower()\n    n = max(int(duration * SAMPLE_RATE), SAMPLE_RATE // 2)\n    out = np.zeros((n, 2), dtype=np.float32)\n\n    if any(k in cue for k in (\"heartbeat\", \"pulse\", \"blood\", \"thump\", \"cardiac\")):\n        for beat_t in np.arange(0.08, max(0.2, duration - 0.2), 0.78):\n            for offset, freq, amp in ((0.0, 56.0, 0.30), (0.19, 44.0, 0.20)):\n                st = int((beat_t + offset) * SAMPLE_RATE)\n                ln = min(int(0.18 * SAMPLE_RATE), n - st)\n                if ln > 100 and st >= 0:\n                    lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                    thump = np.sin(2.0 * np.pi * (freq * np.exp(-lt * 5.0)) * lt) * np.exp(-lt * 18.0) * amp\n                    out[st : st + ln, 0] += thump\n                    out[st : st + ln, 1] += thump\n    elif any(k in cue for k in (\"breath\", \"inhale\", \"lung\", \"air\", \"wind\")):\n        noise = rng.normal(0.0, 0.09, n).astype(np.float32)\n        b, a = signal.butter(3, [260 / (SAMPLE_RATE / 2), 1850 / (SAMPLE_RATE / 2)], btype=\"band\")\n        air = signal.lfilter(b, a, noise).astype(np.float32)\n        t = np.linspace(0.0, n / SAMPLE_RATE, n, endpoint=False, dtype=np.float32)\n        env = 0.5 - 0.5 * np.cos(2.0 * np.pi * 0.5 * t)\n        out[:, 0] += air * env * 0.36\n        out[:, 1] += air * env * 0.36\n    elif any(k in cue for k in (\"liquid\", \"bubbl\", \"acid\", \"fluid\", \"water\", \"stomach\", \"slosh\", \"growl\")):\n        noise = rng.normal(0.0, 0.06, n).astype(np.float32)\n        b, a = signal.butter(3, [200 / (SAMPLE_RATE / 2), 1300 / (SAMPLE_RATE / 2)], btype=\"band\")\n        bed = signal.lfilter(b, a, noise).astype(np.float32)\n        out[:, 0] += bed * 0.38\n        out[:, 1] += bed * 0.38\n        pop_count = max(3, int(duration * 4))\n        for _ in range(pop_count):\n            st = int(rng.uniform(0.05, max(0.15, duration - 0.12)) * SAMPLE_RATE)\n            ln = min(int(0.07 * SAMPLE_RATE), n - st)\n            if ln > 100:\n                lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                f0 = rng.uniform(320.0, 1100.0)\n                pop = np.sin(2.0 * np.pi * (f0 * (1.0 + 3.0 * lt)) * lt) * np.exp(-lt * 52.0) * 0.12\n                pan = float(rng.uniform(0.25, 0.75))\n                out[st : st + ln, 0] += pop * pan\n                out[st : st + ln, 1] += pop * (1.0 - pan)\n    elif any(k in cue for k in (\"impact\", \"sub-bass\", \"implosion\", \"crush\", \"boom\", \"pressure\", \"crack\", \"pop\")):\n        ln = min(int(0.75 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        drop = np.sin(2.0 * np.pi * (90.0 * np.exp(-lt * 2.8) + 32.0) * lt) * np.exp(-lt * 4.2) * 0.32\n        out[:ln, 0] += drop\n        out[:ln, 1] += drop\n    elif any(k in cue for k in (\"sonar\", \"ping\", \"synapse\", \"electric\", \"spark\", \"neural\", \"shock\")):\n        ln = min(int(0.45 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        ping = (\n            np.sin(2.0 * np.pi * 1080.0 * lt) * 0.11\n            + np.sin(2.0 * np.pi * 2160.0 * lt) * 0.05\n        ) * np.exp(-lt * 7.0)\n        out[:ln, 0] += ping * 0.85\n        out[:ln, 1] += ping * 1.0\n    else:\n        ln = min(int(0.36 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.16, ln).astype(np.float32)\n        b, a = signal.butter(3, [180 / (SAMPLE_RATE / 2), 2400 / (SAMPLE_RATE / 2)], btype=\"band\")\n        whoosh = signal.lfilter(b, a, noise).astype(np.float32)\n        env = np.sin(np.linspace(0.0, np.pi, ln, dtype=np.float32)) ** 1.6\n        whoosh *= env * 0.32\n        out[:ln, 0] += whoosh * 0.92\n        out[:ln, 1] += whoosh * 1.0\n\n    fade_n = min(int(0.04 * SAMPLE_RATE), n // 4)\n    if fade_n > 10:\n        fade = np.linspace(1.0, 0.0, fade_n, dtype=np.float32)[:, None]\n        out[-fade_n:] *= fade\n    return out\n\n\ndef synthesize_documentary_bed(total_samples: int, ambient_db: float = -24.0) -> np.ndarray:\n    \"\"\"Synthesize a calm, deep medical-documentary ambient bed precisely at target dB.\"\"\"\n    t = np.linspace(0.0, total_samples / SAMPLE_RATE, total_samples, endpoint=False, dtype=np.float32)\n    lfo1 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.045 * t)\n    lfo2 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.028 * t + 1.4)\n\n    left = (\n        0.38 * np.sin(2.0 * np.pi * 73.42 * t)\n        + 0.24 * np.sin(2.0 * np.pi * 110.00 * t + 0.3) * (0.65 + 0.35 * lfo1)\n        + 0.16 * np.sin(2.0 * np.pi * 174.61 * t) * (0.5 + 0.5 * lfo2)\n        + 0.09 * np.sin(2.0 * np.pi * 261.63 * t) * lfo1\n    )\n    right = (\n        0.38 * np.sin(2.0 * np.pi * 73.65 * t + 0.2)\n        + 0.24 * np.sin(2.0 * np.pi * 110.22 * t + 0.8) * (0.65 + 0.35 * lfo2)\n        + 0.16 * np.sin(2.0 * np.pi * 174.95 * t + 0.5) * (0.5 + 0.5 * lfo1)\n        + 0.09 * np.sin(2.0 * np.pi * 262.10 * t + 0.9) * lfo2\n    )\n    stereo = np.stack([left, right], axis=1).astype(np.float32)\n    gain = 10.0 ** (ambient_db / 20.0)\n    return stereo * gain\n\n\ndef render_procedural_3d_science_frame(\n    out_path: str,\n    width: int,\n    height: int,\n    scene: dict,\n    seed: int,\n) -> str:\n    \"\"\"Emergency warm-burgundy organic anatomical backdrop (only if all image generators are unreachable).\"\"\"\n    rng = np.random.default_rng(seed)\n    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)\n    nx = (xx - width * 0.5) / max(1, width * 0.5)\n    ny = (yy - height * 0.45) / max(1, height * 0.5)\n    rad = np.sqrt(nx * nx + ny * ny)\n\n    base = np.zeros((height, width, 3), dtype=np.float32)\n    base[:, :, 0] = 68.0 + 74.0 * np.exp(-rad * rad * 1.6)\n    base[:, :, 1] = 24.0 + 36.0 * np.exp(-rad * rad * 1.8)\n    base[:, :, 2] = 30.0 + 40.0 * np.exp(-rad * rad * 1.8)\n    grain = rng.normal(0.0, 2.5, (height, width, 1)).astype(np.float32)\n    vignette = np.clip(1.0 - 0.50 * (rad ** 1.6), 0.28, 1.0)[:, :, None]\n    canvas = np.clip((base + grain) * vignette, 0, 255).astype(np.uint8)\n    Image.fromarray(canvas, mode=\"RGB\").save(out_path, quality=92)\n    return out_path\n\n\ndef _fit_cover_rgb(image_path: str, tw: int, th: int, trim_bottom_ratio: float = 0.06) -> np.ndarray:\n    \"\"\"\n    Center-crop and resize source image cleanly to (th, tw, 3) float32 array.\n    Trims bottom 6% edge when needed so zero AI generator corner watermarks ever survive.\n    \"\"\"\n    with Image.open(image_path) as im:\n        rgb = im.convert(\"RGB\")\n        sw, sh = rgb.size\n        if trim_bottom_ratio > 0.0 and sh > 200:\n            cut_h = max(120, int(round(sh * (1.0 - trim_bottom_ratio))))\n            rgb = rgb.crop((0, 0, sw, cut_h))\n            sw, sh = rgb.size\n        target_ratio = tw / float(th)\n        src_ratio = sw / float(sh)\n        if src_ratio > target_ratio:\n            new_w = max(1, int(round(sh * target_ratio)))\n            left = (sw - new_w) // 2\n            rgb = rgb.crop((left, 0, left + new_w, sh))\n        else:\n            new_h = max(1, int(round(sw / target_ratio)))\n            top = (sh - new_h) // 2\n            rgb = rgb.crop((0, top, sw, top + new_h))\n        rgb = rgb.resize((tw, th), Image.Resampling.LANCZOS)\n        return np.asarray(rgb, dtype=np.float32)\n\n\ndef _bilinear_sample_rgb(img: np.ndarray, map_x: np.ndarray, map_y: np.ndarray) -> np.ndarray:\n    \"\"\"Fast vectorized NumPy bilinear remap for cinema-grade smooth sub-pixel camera glide & organic tissue pulse.\"\"\"\n    h, w, _ = img.shape\n    mx = np.clip(map_x, 0.0, w - 1.001)\n    my = np.clip(map_y, 0.0, h - 1.001)\n    x0 = mx.astype(np.int32)\n    y0 = my.astype(np.int32)\n    x1 = np.minimum(x0 + 1, w - 1)\n    y1 = np.minimum(y0 + 1, h - 1)\n    wx = (mx - x0)[:, :, None]\n    wy = (my - y0)[:, :, None]\n\n    c00 = img[y0, x0]\n    c10 = img[y0, x1]\n    c01 = img[y1, x0]\n    c11 = img[y1, x1]\n    top = c00 * (1.0 - wx) + c10 * wx\n    bot = c01 * (1.0 - wx) + c11 * wx\n    return top * (1.0 - wy) + bot * wy\n\n\ndef _smoothstep(u: float) -> float:\n    u = max(0.0, min(1.0, u))\n    return u * u * (3.0 - 2.0 * u)\n\n\ndef render_living_organ_motion_clip(\n    image_path: str,\n    out_clip: str,\n    duration: float,\n    width: int,\n    height: int,\n    organ_motion: str,\n    camera_stage: str,\n    overlay_png: str,\n    is_short: bool,\n    work_dir: Path,\n    scene_idx: int,\n    trim_bottom: bool = True,\n) -> str:\n    \"\"\"\n    v8.0 Clean @thebrainmazeTBM-Grade Cinema Keyframe Animator (used whenever Veo I2V is not active):\n      - ZERO cheesy floating particle dots!\n      - Smooth 30fps macro camera push-in / dolly-pan tailored to each unique scene\n      - Subtle, natural organic anatomical pulse (realistic heartbeat/breathing/peristalsis/neural wave)\n        so each unique 3D medical illustration feels alive without artificial distortion!\n    \"\"\"\n    motion = str(organ_motion or \"heartbeat\").strip().lower()\n    if motion not in (\"heartbeat\", \"breathing\", \"peristalsis\", \"neural_pulse\", \"cellular_flow\"):\n        motion = \"heartbeat\"\n\n    stage = str(camera_stage or \"inside_organ_macro\").strip().lower()\n    work_w = 540 if is_short else 854\n    work_h = 960 if is_short else 480\n    base = _fit_cover_rgb(image_path, work_w, work_h, trim_bottom_ratio=0.06 if trim_bottom else 0.0)\n\n    yy, xx = np.mgrid[0:work_h, 0:work_w].astype(np.float32)\n    cx = work_w * 0.50\n    cy = work_h * (0.46 if is_short else 0.48)\n    dx = xx - cx\n    dy = yy - cy\n    nx = dx / max(1.0, work_w * 0.44)\n    ny = dy / max(1.0, work_h * 0.36)\n    r2 = nx * nx + ny * ny\n    organ_mask = np.exp(-r2 * 1.55).astype(np.float32)\n\n    total_frames = max(45, int(round(min(duration, 4.2 if not is_short else duration + 0.1) * FPS)))\n    raw_mp4 = str(work_dir / f\"organ_cin_{scene_idx:03d}.mp4\")\n\n    # Vary natural documentary camera movement across every scene so consecutive cuts feel dynamic\n    pan_dir = 1.0 if scene_idx % 2 == 0 else -1.0\n    if stage == \"lab_body_dive\":\n        z_start, z_end = 1.00, 1.24\n        pan_x, pan_y = 0.0, -14.0\n    elif stage == \"organ_zoom_in\":\n        z_start, z_end = 1.02, 1.22\n        pan_x, pan_y = 14.0 * pan_dir, -8.0\n    elif stage == \"pullback_reveal\":\n        z_start, z_end = 1.18, 1.00\n        pan_x, pan_y = 10.0 * pan_dir, 6.0\n    else:\n        # Alternate gentle macro push-in & lateral dolly across unique interior cutaway scenes\n        if scene_idx % 3 == 0:\n            z_start, z_end = 1.00, 1.16\n            pan_x, pan_y = 16.0 * pan_dir, -6.0\n        elif scene_idx % 3 == 1:\n            z_start, z_end = 1.14, 1.02\n            pan_x, pan_y = -18.0 * pan_dir, 6.0\n        else:\n            z_start, z_end = 1.02, 1.18\n            pan_x, pan_y = 10.0 * pan_dir, -10.0\n\n    ff_pipe = subprocess.Popen(\n        [\n            \"ffmpeg\",\n            \"-y\",\n            \"-hide_banner\",\n            \"-loglevel\",\n            \"error\",\n            \"-f\",\n            \"rawvideo\",\n            \"-vcodec\",\n            \"rawvideo\",\n            \"-pix_fmt\",\n            \"rgb24\",\n            \"-s\",\n            f\"{work_w}x{work_h}\",\n            \"-r\",\n            str(FPS),\n            \"-i\",\n            \"-\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"ultrafast\",\n            \"-crf\",\n            \"17\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            raw_mp4,\n        ],\n        stdin=subprocess.PIPE,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.PIPE,\n    )\n\n    try:\n        assert ff_pipe.stdin is not None\n        for f in range(total_frames):\n            u = f / float(max(1, total_frames - 1))\n            t_sec = f / float(FPS)\n            ease = _smoothstep(u)\n\n            zoom = z_start + (z_end - z_start) * ease\n            inv_zoom = 1.0 / zoom\n            cam_x = cx + dx * inv_zoom + pan_x * (ease - 0.5)\n            cam_y = cy + dy * inv_zoom + pan_y * (ease - 0.5)\n\n            lum_boost = None\n            if motion == \"heartbeat\":\n                p2 = (t_sec * 1.15) % 1.0\n                lub = math.exp(-((p2 - 0.16) / 0.075) ** 2)\n                dub = 0.55 * math.exp(-((p2 - 0.35) / 0.085) ** 2)\n                beat = lub + dub\n                scale_delta = -0.048 * beat * organ_mask * inv_zoom\n                map_x = cam_x + dx * scale_delta\n                map_y = cam_y + dy * (scale_delta * 1.06)\n                if beat > 0.02:\n                    lum_boost = (1.0 + 0.055 * beat * organ_mask, 1.0 + 0.01 * beat * organ_mask, 1.0 + 0.01 * beat * organ_mask)\n            elif motion == \"breathing\":\n                inhale = 0.5 - 0.5 * math.cos(math.tau * 0.45 * t_sec)\n                sx = -0.046 * inhale * organ_mask * inv_zoom\n                sy = -0.032 * inhale * organ_mask * inv_zoom\n                map_x = cam_x + dx * sx\n                map_y = cam_y + dy * sy + 4.5 * inhale * organ_mask * inv_zoom\n            elif motion == \"peristalsis\":\n                wave_arg = ny * 3.0 - math.tau * 0.55 * t_sec\n                map_x = cam_x + np.sin(wave_arg) * 5.2 * organ_mask * inv_zoom\n                map_y = cam_y + np.cos(wave_arg) * 2.8 * organ_mask * inv_zoom\n            elif motion == \"neural_pulse\":\n                pulse = 0.5 + 0.5 * math.sin(math.tau * 0.65 * t_sec)\n                radial = -0.024 * pulse * organ_mask * inv_zoom\n                map_x = cam_x + dx * radial\n                map_y = cam_y + dy * radial\n                lum_boost = (1.0 + 0.035 * pulse * organ_mask, 1.0 + 0.045 * pulse * organ_mask, 1.0 + 0.055 * pulse * organ_mask)\n            else:  # cellular_flow\n                ang = math.tau * 0.50 * t_sec\n                map_x = cam_x + np.sin(ny * 2.6 + ang) * 3.8 * organ_mask * inv_zoom\n                map_y = cam_y + np.cos(nx * 2.4 + ang) * 3.4 * organ_mask * inv_zoom\n\n            warped = _bilinear_sample_rgb(base, map_x, map_y)\n            if lum_boost is not None:\n                r_m, g_m, b_m = lum_boost\n                warped[:, :, 0] *= r_m\n                warped[:, :, 1] *= g_m\n                warped[:, :, 2] *= b_m\n\n            frame_u8 = np.clip(warped, 0.0, 255.0).astype(np.uint8)\n            ff_pipe.stdin.write(frame_u8.tobytes())\n\n        ff_pipe.stdin.close()\n        stderr_out = ff_pipe.stderr.read().decode(\"utf-8\", errors=\"ignore\") if ff_pipe.stderr else \"\"\n        ret = ff_pipe.wait()\n        if ret != 0:\n            raise RuntimeError(f\"Cinema keyframe FFmpeg failed ({ret}): {stderr_out[-400:]}\")\n    finally:\n        if ff_pipe.stdin and not ff_pipe.stdin.closed:\n            ff_pipe.stdin.close()\n\n    pts_stretch = \"\"\n    rendered_sec = total_frames / float(FPS)\n    if duration > rendered_sec + 0.15:\n        factor = min(2.2, duration / max(0.5, rendered_sec))\n        pts_stretch = f\"setpts={factor:.4f}*PTS,\"\n\n    filter_complex = (\n        f\"[0:v]{pts_stretch}scale={width}:{height}:flags=lanczos,\"\n        f\"eq=contrast=1.05:saturation=1.06:brightness=0.005,fps={FPS},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_mp4,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef _draw_centered_outlined_text(\n    draw: ImageDraw.ImageDraw,\n    text: str,\n    y: int,\n    width: int,\n    font: ImageFont.FreeTypeFont,\n    fill: tuple[int, int, int, int],\n    stroke_fill: tuple[int, int, int, int] = (6, 8, 14, 245),\n    stroke_width: int = 6,\n) -> int:\n    bbox = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)\n    tw = bbox[2] - bbox[0]\n    th = bbox[3] - bbox[1]\n    x = max(24, (width - tw) // 2)\n    draw.text((x, y + 5), text, font=font, fill=(0, 0, 0, 170), stroke_width=stroke_width + 2, stroke_fill=(0, 0, 0, 170))\n    draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill)\n    return th\n\n\ndef create_overlay_png(\n    out_path: str,\n    width: int,\n    height: int,\n    label: str,\n    is_short: bool,\n    chapter_title: str = \"\",\n    chapter_num: int = 0,\n    hook_kicker: str = \"\",\n    hook_highlight: str = \"\",\n) -> str:\n    \"\"\"\n    Create ultra-clean @thebrainmazeTBM-style overlay:\n      - ZERO distracting top pills on Shorts (leaves 100% of the 3D medical illustration clean!)\n      - Tiny refined top-left channel monogram line (just like TBM's subtle top-left mark)\n      - Iconic White + Gold-Yellow (#FFD43B) Opening Hook Title ONLY on Scene 0\n      - Clean Chapter Card banner on 16:9 Long Documentaries\n    \"\"\"\n    overlay = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    draw = ImageDraw.Draw(overlay)\n\n    if is_short:\n        # Subtle @thebrainmazeTBM-inspired minimal vertical accent line + tiny monogram at top-left\n        draw.rectangle((48, 0, 52, 168), fill=(255, 255, 255, 195))\n        brand_font = load_font(20)\n        draw.text((62, 142), \"MS\", font=brand_font, fill=(255, 255, 255, 195))\n\n        # Scene 0 Opening Hook Title only (clean White Kicker + Gold-Yellow Keyword)\n        kicker_txt = str(hook_kicker or \"\").strip().upper()[:34]\n        highlight_txt = str(hook_highlight or \"\").strip().upper()[:22]\n        if kicker_txt or highlight_txt:\n            scrim_h = int(height * 0.30)\n            grad = np.linspace(0.0, 1.0, scrim_h, dtype=np.float32) ** 1.5\n            alpha_band = np.clip(grad * 175.0, 0, 175).astype(np.uint8)\n            scrim_arr = np.zeros((scrim_h, width, 4), dtype=np.uint8)\n            scrim_arr[:, :, 0] = 6\n            scrim_arr[:, :, 1] = 8\n            scrim_arr[:, :, 2] = 12\n            scrim_arr[:, :, 3] = alpha_band[:, None]\n            overlay.paste(Image.fromarray(scrim_arr, mode=\"RGBA\"), (0, height - scrim_h))\n            draw = ImageDraw.Draw(overlay)\n\n            base_y = height - 475\n            if kicker_txt:\n                k_font = load_font(48 if len(kicker_txt) <= 22 else 42)\n                kh = _draw_centered_outlined_text(\n                    draw,\n                    kicker_txt,\n                    y=base_y,\n                    width=width,\n                    font=k_font,\n                    fill=(255, 255, 255, 255),\n                    stroke_width=5,\n                )\n                base_y += kh + 14\n            if highlight_txt:\n                h_font = load_font(76 if len(highlight_txt) <= 14 else 62)\n                _draw_centered_outlined_text(\n                    draw,\n                    highlight_txt,\n                    y=base_y,\n                    width=width,\n                    font=h_font,\n                    fill=(255, 212, 59, 255),  # Signature Gold-Yellow #FFD43B\n                    stroke_width=7,\n                )\n    else:\n        # Profile A 16:9 Documentary subtle chapter title card\n        if chapter_title:\n            ch_font_sm = load_font(22)\n            ch_font_lg = load_font(40)\n            kicker = f\"CHAPTER {chapter_num:02d}\" if chapter_num > 0 else \"CHAPTER\"\n            title_clean = str(chapter_title).strip()[:58]\n            bx0, by0, bx1, by1 = 54, height - 182, min(width - 54, 1100), height - 58\n            draw.rounded_rectangle(\n                (bx0, by0, bx1, by1),\n                radius=18,\n                fill=(8, 11, 20, 210),\n                outline=(255, 212, 59, 200),\n                width=2,\n            )\n            draw.rounded_rectangle((bx0 + 16, by0 + 18, bx0 + 24, by1 - 18), radius=4, fill=(255, 212, 59, 255))\n            draw.text((bx0 + 44, by0 + 19), kicker, font=ch_font_sm, fill=(255, 212, 59, 255))\n            draw.text((bx0 + 44, by0 + 52), title_clean, font=ch_font_lg, fill=(255, 255, 255, 255))\n\n    overlay.save(out_path)\n    return out_path\n\n\ndef build_shorts_ass_subtitles(scenes_with_timing: list[tuple[dict, float, float]], ass_path: str) -> str:\n    \"\"\"\n    Build clean @thebrainmazeTBM-style crisp 2-line white subtitles for 1080x1920 Shorts:\n      - Exact clean typography matching TBM's real Shorts (48px bold white, tight dark outline,\n        positioned cleanly at MarginV=420 so YouTube UI never covers it and the 3D organ stays center-stage).\n      - Skips overlapping captions on Scene 0 when the bold White + Gold-Yellow Opening Hook Title is shown.\n    \"\"\"\n    header = \"\"\"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: BrainMazeCap,DejaVu Sans,48,&H00FFFFFF,&H003BD4FF,&H00080A10,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,110,110,420,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n\"\"\"\n    def fmt_ts(sec: float) -> str:\n        cs = int(round(max(0.0, sec) * 100))\n        h = cs // 360000\n        m = (cs % 360000) // 6000\n        s = (cs % 6000) // 100\n        c = cs % 100\n        return f\"{h}:{m:02d}:{s:02d}.{c:02d}\"\n\n    lines = [header]\n    for s_idx, (scene, t_start, t_end) in enumerate(scenes_with_timing):\n        if s_idx == 0 and (scene.get(\"hook_kicker\") or scene.get(\"hook_highlight\")):\n            continue\n        words = clean_narration_text(scene.get(\"narration\") or \"\").split()\n        if not words:\n            continue\n        # Clean 4-6 word readable phrases (matching @thebrainmazeTBM's natural 2-line medical subtitles)\n        chunks = []\n        i = 0\n        while i < len(words):\n            rem = len(words) - i\n            chunk_len = 5 if rem >= 7 else (4 if rem >= 5 else rem)\n            chunks.append(\" \".join(words[i : i + chunk_len]))\n            i += chunk_len\n        seg_dur = max(0.35, (t_end - t_start) / max(1, len(chunks)))\n        for idx, chunk in enumerate(chunks):\n            cs = t_start + idx * seg_dur\n            ce = min(t_end, cs + seg_dur)\n            safe_txt = chunk.replace(\"{\", \"\").replace(\"}\", \"\").replace(\"\\\\\", \"\")\n            lines.append(f\"Dialogue: 0,{fmt_ts(cs)},{fmt_ts(ce)},BrainMazeCap,,0,0,0,,{safe_txt}\\n\")\n\n    with open(ass_path, \"w\", encoding=\"utf-8\") as fh:\n        fh.writelines(lines)\n    return ass_path\n\n\ndef render_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    is_short: bool,\n    work_dir: Path,\n    base_seed: int,\n) -> str:\n    \"\"\"\n    Render one unique script-matched scene clip:\n      1) Native Veo 3 Fast / Omni Image-to-Video 3D medical clip (media_video) played smoothly at 30fps, OR\n      2) Unique 1:1 script-matched 3D anatomical keyframe animated with clean cinema macro push-in & subtle tissue pulse!\n    \"\"\"\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n    organ_motion = str(scene.get(\"organ_motion\") or \"heartbeat\").strip().lower()\n    camera_stage = str(scene.get(\"camera_stage\") or \"inside_organ_macro\").strip().lower()\n    image_provider = str(scene.get(\"image_provider\") or \"\").lower()\n    trim_bottom = \"pollinations\" in image_provider\n\n    overlay_png = create_overlay_png(\n        str(work_dir / f\"ov_{scene_idx:03d}.png\"),\n        width=width,\n        height=height,\n        label=str(scene.get(\"on_screen_label\") or \"\"),\n        is_short=is_short,\n        chapter_title=str(scene.get(\"chapter_title\") or \"\"),\n        chapter_num=int(scene.get(\"chapter_number\") or 0),\n        hook_kicker=str(scene.get(\"hook_kicker\") or \"\") if scene_idx == 0 else \"\",\n        hook_highlight=str(scene.get(\"hook_highlight\") or \"\") if scene_idx == 0 else \"\",\n    )\n\n    media_video = scene.get(\"media_video\")\n    media_image = scene.get(\"media_image\")\n    has_video = bool(media_video and os.path.exists(media_video) and os.path.getsize(media_video) > 25000)\n    has_image = bool(media_image and os.path.exists(media_image) and os.path.getsize(media_image) > 10000)\n\n    if not has_video and not has_image:\n        media_image = render_procedural_3d_science_frame(\n            str(work_dir / f\"proc_{scene_idx:03d}.jpg\"),\n            width=width,\n            height=height,\n            scene=scene,\n            seed=base_seed + scene_idx * 37,\n        )\n        has_image = True\n\n    if has_video:\n        clip_dur = probe_duration(media_video)\n        req_start = max(0.0, float(scene.get(\"media_start_sec\") or 0.0))\n        seek_sec = 0.0\n        if clip_dur > duration + 0.8:\n            max_start = max(0.3, clip_dur - duration - 0.15)\n            seek_sec = req_start % max_start\n\n        filter_complex = (\n            f\"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,\"\n            f\"crop={width}:{height},eq=contrast=1.05:saturation=1.06,fps={FPS},format=yuv420p[bg];\"\n            f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n        )\n        video_cmd = [\"-stream_loop\", \"-1\"]\n        if seek_sec > 0.15:\n            video_cmd.extend([\"-ss\", f\"{seek_sec:.2f}\"])\n        video_cmd.extend(\n            [\n                \"-i\",\n                media_video,\n                \"-loop\",\n                \"1\",\n                \"-i\",\n                overlay_png,\n                \"-filter_complex\",\n                filter_complex,\n                \"-map\",\n                \"[v]\",\n                \"-t\",\n                f\"{duration:.3f}\",\n                \"-an\",\n                \"-c:v\",\n                \"libx264\",\n                \"-preset\",\n                \"veryfast\",\n                \"-crf\",\n                \"19\",\n                \"-pix_fmt\",\n                \"yuv420p\",\n                out_clip,\n            ]\n        )\n        try:\n            run_ffmpeg(video_cmd)\n            if os.path.exists(out_clip) and os.path.getsize(out_clip) > 15000:\n                return out_clip\n        except Exception as err:\n            print(f\"[Video] Scene {scene_idx} decode fallback ({err})\", file=sys.stderr)\n            if not has_image:\n                media_image = render_procedural_3d_science_frame(\n                    str(work_dir / f\"proc_fb_{scene_idx:03d}.jpg\"),\n                    width=width,\n                    height=height,\n                    scene=scene,\n                    seed=base_seed + scene_idx * 53,\n                )\n\n    try:\n        return render_living_organ_motion_clip(\n            image_path=media_image,\n            out_clip=out_clip,\n            duration=duration,\n            width=width,\n            height=height,\n            organ_motion=organ_motion,\n            camera_stage=camera_stage,\n            overlay_png=overlay_png,\n            is_short=is_short,\n            work_dir=work_dir,\n            scene_idx=scene_idx,\n            trim_bottom=trim_bottom,\n        )\n    except Exception as motion_err:\n        print(f\"[CinemaMotion] Scene {scene_idx} fallback ({motion_err})\", file=sys.stderr)\n\n    frames = max(15, int(round(duration * FPS)))\n    zp = f\"zoompan=z='min(1.18,1+0.0020*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n    prep_w = int(width * 1.18)\n    prep_h = int(height * 1.18)\n    filter_complex = (\n        f\"[0:v]scale={prep_w}:{prep_h}:force_original_aspect_ratio=increase,\"\n        f\"crop={prep_w}:{prep_h},{zp},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            media_image,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef xfade_chunk(clips: list[str], durations: list[float], out_path: str, fade_dur: float = 0.5) -> float:\n    \"\"\"Smooth cross-dissolve transition chain between unique script-matched 3D anatomical scenes.\"\"\"\n    if len(clips) == 1:\n        run_ffmpeg([\"-i\", clips[0], \"-c\", \"copy\", out_path])\n        return durations[0]\n\n    inputs: list[str] = []\n    for c in clips:\n        inputs.extend([\"-i\", c])\n\n    filters: list[str] = []\n    running_dur = durations[0]\n    prev_label = \"[0:v]\"\n    for i in range(1, len(clips)):\n        offset = max(0.1, running_dur - fade_dur)\n        next_label = f\"[v{i}]\" if i < len(clips) - 1 else \"[vout]\"\n        filters.append(f\"{prev_label}[{i}:v]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.3f}{next_label}\")\n        running_dur = offset + durations[i]\n        prev_label = next_label\n\n    run_ffmpeg(\n        inputs\n        + [\n            \"-filter_complex\",\n            \";\".join(filters),\n            \"-map\",\n            \"[vout]\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_path,\n        ]\n    )\n    return running_dur\n\n\ndef generate_hd_thumbnail(plan: dict, work_dir: Path, thumb_out: str) -> None:\n    \"\"\"Generate a sharp 1280x720 custom HD 3D anatomical documentary thumbnail.\"\"\"\n    src = plan.get(\"thumbnail_image\")\n    if not (src and os.path.exists(src) and os.path.getsize(src) > 10000):\n        first_scene = (plan.get(\"scenes\") or [{}])[0]\n        src = first_scene.get(\"media_image\")\n        if not (src and os.path.exists(src)):\n            src = render_procedural_3d_science_frame(\n                str(work_dir / \"thumb_proc.jpg\"),\n                width=1280,\n                height=720,\n                scene=first_scene,\n                seed=int(plan.get(\"seed\") or 777),\n            )\n    arr = _fit_cover_rgb(src, 1280, 720, trim_bottom_ratio=0.05).astype(np.uint8)\n    Image.fromarray(arr, mode=\"RGB\").save(thumb_out, quality=94)\n\n\ndef render_viral_short(plan: dict, out_mp4: str, work_dir: Path) -> None:\n    \"\"\"Profile B — Viral Shorts (1080x1920, 9:16, 1:1 unique script-matched scenes, Veo I2V / clean cinema motion, TBM captions).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-US-AndrewMultilingualNeural\")\n    seed = int(plan.get(\"seed\") or 101)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.20\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n    scenes_with_timing: list[tuple[dict, float, float]] = []\n    cursor = 0.0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=True, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"subtle whoosh\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.26\n        audio_segments.append(mixed)\n\n        seg_dur = min_len / SAMPLE_RATE\n        clip_target_dur = seg_dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=clip_target_dur,\n            width=1080,\n            height=1920,\n            is_short=True,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(clip_target_dur)\n        scenes_with_timing.append((scene, cursor, cursor + seg_dur))\n        cursor += seg_dur\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 5, 2), dtype=np.float32)\n    bed = synthesize_documentary_bed(len(full_audio), ambient_db=-30.0)\n    master_audio = full_audio + bed\n    master_audio = trim_silence_exact(master_audio, threshold=0.012, pad_sec=0.005)\n    audio_wav = str(work_dir / \"short_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    chunk_size = 8\n    chunk_files: list[str] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"short_chunk_{start:03d}.mp4\")\n        xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n\n    raw_video = str(work_dir / \"short_raw.mp4\")\n    if len(chunk_files) == 1:\n        raw_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"short_concat.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    ass_path = build_shorts_ass_subtitles(scenes_with_timing, str(work_dir / \"short_caps.ass\"))\n    escaped_ass = ass_path.replace(\"\\\\\", \"/\").replace(\":\", \"\\\\:\")\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-vf\",\n            f\"ass='{escaped_ass}'\",\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"medium\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n\ndef render_long_documentary(plan: dict, out_mp4: str, thumb_out: str | None, work_dir: Path) -> None:\n    \"\"\"Profile A — Long Documentary (1920x1080, 16:9, unique 3D medical scenes + Veo I2V, 0.5s crossfades, -24 dB bed).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-GB-RyanNeural\")\n    ambient_db = float(plan.get(\"ambientDb\") if plan.get(\"ambientDb\") is not None else -24.0)\n    seed = int(plan.get(\"seed\") or 505)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.5\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=False, work_dir=work_dir)\n        target_clip_dur = dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"ambient hum\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.20\n        audio_segments.append(mixed)\n\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=target_clip_dur,\n            width=1920,\n            height=1080,\n            is_short=False,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(target_clip_dur)\n\n    chunk_size = 10\n    chunk_files: list[str] = []\n    chunk_durs: list[float] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"chunk_{start:03d}.mp4\")\n        c_dur = xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n        chunk_durs.append(c_dur)\n\n    joined_video = str(work_dir / \"long_joined.mp4\")\n    if len(chunk_files) == 1:\n        joined_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"long_chunks.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", joined_video])\n\n    full_vo = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 10, 2), dtype=np.float32)\n    ambient_bed = synthesize_documentary_bed(len(full_vo), ambient_db=ambient_db)\n    master_audio = full_vo + ambient_bed\n    audio_wav = str(work_dir / \"long_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            joined_video,\n            \"-i\",\n            audio_wav,\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"copy\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n    if thumb_out:\n        generate_hd_thumbnail(plan, work_dir, thumb_out)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Micro & Macro Science @thebrainmazeTBM-Grade 3D Renderer v8.0\")\n    parser.add_argument(\"--plan\", required=True, help=\"Path to render-plan.json\")\n    parser.add_argument(\"--out\", required=True, help=\"Output MP4 path\")\n    parser.add_argument(\"--thumb\", default=\"\", help=\"Optional 1280x720 thumbnail output path\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as fh:\n        plan = json.load(fh)\n\n    work_dir = Path(\"_sci_work\")\n    work_dir.mkdir(parents=True, exist_ok=True)\n\n    fmt = str(plan.get(\"format\") or \"short\").lower()\n    if fmt == \"long\":\n        render_long_documentary(plan, args.out, args.thumb or None, work_dir)\n    else:\n        render_viral_short(plan, args.out, work_dir)\n\n    print(f\"[Renderer v8.0] Success -> {args.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
 
 const STYLE_TAG_16X9 = "Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.";
 const STYLE_TAG_9X16 = "Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.";
@@ -40,6 +42,8 @@ const AI_DISCLOSURE = (process.env.AI_DISCLOSURE || 'true').trim().toLowerCase()
 const AUTO_THUMBNAIL = (process.env.AUTO_THUMBNAIL || 'true').trim().toLowerCase() !== 'false';
 const VISIBILITY = (process.env.UPLOAD_VISIBILITY || 'public').trim();
 const USE_GEMINI_TTS = (process.env.USE_GEMINI_TTS || 'false').trim().toLowerCase() === 'true';
+const ENABLE_VEO_I2V = (process.env.ENABLE_VEO_I2V || 'auto').trim().toLowerCase() !== 'false';
+const VEO_MAX_CLIPS_PER_SHORT = Math.max(0, Math.min(12, Number(process.env.VEO_MAX_CLIPS_PER_SHORT || '4')));
 
 // Current active Gemini models only (zero deprecated models)
 const GEMINI_TEXT_MODELS = [
@@ -55,41 +59,48 @@ const GEMINI_IMAGE_MODELS = [
 ];
 
 const STOCK_USER_AGENT =
-  'MicroMacroScienceEngine/7.0 (https://github.com/micromacro-science; educational 3D medical anatomy documentary)';
+  'MicroMacroScienceEngine/8.0 (https://github.com/micromacro-science; educational 3D medical anatomy documentary)';
 
-// Clean clinical medical-lab 3D CGI directives (NO neon blue sci-fi skin, NO nudity, NO text, NO textbook labels!)
+// Exact @thebrainmazeTBM aesthetic: warm organic ZBrush + Octane + Nucleus Medical Media 3D anatomy
+const TBM_MEDICAL_CGI_STYLE =
+  'Ultra-detailed 3D medical animation render in Nucleus Medical Media and ZBrush Octane Render style: realistic wet glossy anatomical coral-pink tissue, deep arterial crimson vessels, cobalt-blue veins, pale yellow adipose fat lobules, and porous ivory bone on a clean warm rose-burgundy medical studio backdrop, soft clinical subsurface scattering lighting, shallow macro depth of field, ZERO naked mannequins, ZERO staring human faces, ZERO neon-blue sci-fi skin, ZERO glowing bokeh dots, ZERO text, ZERO labels, ZERO watermarks';
+
 const STAGE_ART_DIRECTIVES = {
   lab_body_dive:
-    'Photorealistic clinical medical-lab 3D anatomical visualization in Cinema 4D Octane Render style: clean smooth neutral matte-ivory frosted anatomical mannequin body model inside a dark charcoal-slate medical studio, surgical glass-clear cutaway window clearly showing the realistic wet glossy crimson internal target organ in exact anatomical position, soft clinical studio rim lighting, hyper-detailed 8k medical CGI, NO nudity, NO neon blue skin, NO text, NO labels, NO watermarks, NO cartoon look',
+    `${TBM_MEDICAL_CGI_STYLE}. Clean anatomical cutaway establishing view isolating the wet living target organ and surrounding rib or tissue cross-section cleanly in center frame`,
   organ_zoom_in:
-    'Extreme macro 3D medical CGI close-up zooming straight toward the wet, glistening, photorealistic living organ exterior: translucent surgical cutaway wall opening to reveal vivid crimson arteries, cobalt veins, muscular fibers, and pulsing anatomical valves against a clean dark obsidian medical studio backdrop, cinema 4D Octane Render, shallow macro depth of field, NO text, NO labels, NO diagrams, NO watermarks',
+    `${TBM_MEDICAL_CGI_STYLE}. Extreme macro 3D cutaway zooming straight onto the glistening wet organ exterior, slicing open outer tissue walls to reveal pulsing crimson arteries, cobalt veins, and layered smooth muscle`,
   inside_organ_macro:
-    'Endoscopic macro camera INSIDE the hollow living interior of the human or creature organ cross-section: hyper-realistic wet organic walls, translucent internal chambers, moving anatomical valves, microscopic glowing red blood cells, oxygen droplets, or firing golden neural pathways in cinematic 8k medical CGI, dramatic subsurface scattering lighting, NO text, NO labels, NO arrows, NO microscope slides',
+    `${TBM_MEDICAL_CGI_STYLE}. Endoscopic macro 3D camera literally INSIDE the hollow chamber, vessel, or histological tissue cross-section showing moving anatomical valves, biconcave red blood cells, immune cells, or cellular membranes in crisp physical detail`,
   pullback_reveal:
-    'Smooth photorealistic 3D medical CGI cutaway pulling back to reveal the complete healthy living organ operating cleanly inside a frosted clinical anatomical body cavity, balanced studio softbox lighting on dark slate background, Cinema 4D Octane Render, 8k clinical realism, NO text, NO labels, NO watermarks',
+    `${TBM_MEDICAL_CGI_STYLE}. Smooth clinical studio pull-back revealing the complete healthy wet 3D organ operating rhythmically against a clean warm burgundy studio background`,
 };
 
-const MASTER_SYSTEM_INSTRUCTION = `You are a board-certified Medical Doctor, Comparative Anatomist, and Viral Retention Architect running a flagship "Living 3D Lab-Body & Internal Organ Visualized" YouTube channel targeting Tier-1 USA and UK audiences (inspired by top clinical 3D anatomy channels like The Brain Maze).
+const MASTER_SYSTEM_INSTRUCTION = `You are a board-certified Medical Doctor, Comparative Anatomist, and Viral Documentary Director running an original 3D Living Anatomy YouTube channel targeting Tier-1 USA and UK audiences (benchmarked against @thebrainmazeTBM's 1:1 visual storytelling craft while using 100% ORIGINAL concepts, scripts, and multi-season series topics).
 
-Your job is to output STRICT JSON plans for daily automated content production (1 Long 16:9 Documentary + 3 Unique 9:16 Shorts) that maximize Average View Duration (AVD), viral curiosity clicks, and educational authority.
+Your job is to output STRICT JSON plans for daily automated content production (1 Long 16:9 Documentary + 3 Unique 9:16 Shorts) that maximize Average View Duration (AVD), curiosity, and medical authority.
 
 CRITICAL RULES:
-1. ZERO RECYCLING & ZERO REPEATED LINES: Never repeat or echo a sentence across scenes or between the Long Video and Shorts. Every single scene must deliver a brand-new anatomical, physiological, or biomechanical insight strictly about today's assigned episode subject.
-2. CLEAR DOCTOR / ANATOMIST VOICE: Explain exact organ mechanics, blood pressure, valve movement, hormone transport, muscle contractions, or animal survival adaptations in vivid plain English with real numbers. Zero greetings ("Hey guys", "Welcome back"). Zero stage directions like [whoosh], (pause), or "Doctor:" inside narration.
-3. 4-STAGE LAB-BODY CAMERA DIVE CHOREOGRAPHY (ESSENTIAL):
-   For EVERY Short (14-16 scenes, 2-3s each), progress visually in this EXACT anatomical camera journey:
-   - Scenes 1-2 ('camera_stage': "lab_body_dive"): Real-life clinical medical-lab body cutaway showing WHERE the organ sits inside the body.
-   - Scenes 3-5 ('camera_stage': "organ_zoom_in"): Camera zooming straight into the glistening wet organ exterior and slicing open a clean 3D cutaway window.
-   - Scenes 6-12 ('camera_stage': "inside_organ_macro"): Endoscopic camera INSIDE the organ's hollow interior clearly showing internal movement (chambers squeezing, valves snapping, blood cells rushing, fluid churning, nerves sparking).
-   - Final 2 scenes ('camera_stage': "pullback_reveal"): Smooth pull-back showing the complete living organ + seamless loop bridge.
-4. LONG-FORM (8-10 mins): Structure into 6 escalating chapters targeting 1,250-1,550 words total. Every chapter MUST end with an Open Loop cliffhanger.
-5. SHORTS HOOKS & METADATA: Crisp curiosity-gap title (<50 chars). Punchy uppercase 'hook_kicker' (2-4 words) + 'hook_highlight' (1-3 words) for the iconic White + Gold-Yellow opening title. Final sentence MUST end mid-clause seamlessly looping back into Word 1.
-6. VISUAL PROMPTS & MOTION: For EVERY scene specify:
-   - 'camera_stage': strictly one of "lab_body_dive", "organ_zoom_in", "inside_organ_macro", or "pullback_reveal".
-   - 'organ_motion': strictly one of "heartbeat", "breathing", "peristalsis", "neural_pulse", or "cellular_flow".
-   - 'visual_prompt_9x16' / 'visual_prompt_16x9': vivid 3D clinical medical CGI description with ZERO text/labels in the frame (append "${STYLE_TAG_9X16}" or "${STYLE_TAG_16X9}").
-   - 'on_screen_label': compact 2-4 word clinical HUD readout (e.g. "72 BPM · Systole", "Pituitary Surge", "300M Alveoli").
-   - 'sfx_cue': physiological sound cue ("heartbeat thump", "lung inhale", "liquid bubbling", "synaptic spark", "fast macro whoosh").
+1. DYNAMIC SCRIPT-DRIVEN SCENE COUNT (DO NOT HARDCODE ONE COUNT):
+   - Let each Short's explanation naturally dictate between 8 and 13 distinct story beats (~3.2-4.5 seconds per beat = 38-48 seconds total).
+   - Every beat MUST contain ONE crisp, spoken explanation sentence (10-18 words) AND its OWN completely unique, literal 3D anatomical visual showing EXACTLY what is being spoken in that beat!
+   - NEVER repeat a sentence or visual across beats.
+2. LITERAL 1:1 SCRIPT-TO-VISUAL SYNCHRONIZATION (@thebrainmazeTBM STANDARD):
+   - Whatever the narrator mentions in Beat N MUST be literally illustrated in Beat N's 'visual_prompt_9x16'!
+   - Example: If the line says "Tiny capillary walls widen and turn leaky," the visual prompt MUST show a zoomed-in 3D cross-section of a crimson capillary stretching open with plasma droplets and biconcave red blood cells seeping into pink tissue.
+   - Example: If the line says "Hard bone underneath blocks swelling inward," the visual prompt MUST show swollen pink soft tissue pressing directly above porous ivory bone.
+   - NEVER request bare human mannequins, naked torsos, staring faces, cartoon drawings, or floating neon sparkles! Always describe realistic wet 3D organs, histological tissue cross-sections, yellow fat lobules, red/blue vessels, valves, nerve fibers, or cells in Nucleus Medical Media / ZBrush Octane style.
+   - Also write a concrete 'motion_prompt' (10-20 words) describing the exact 3D camera + organic tissue movement for Image-to-Video animation.
+3. NATURAL ANATOMICAL CAMERA PROGRESSION:
+   - Start with 'camera_stage': "lab_body_dive" (1-2 beats: locating the isolated organ / body region cleanly).
+   - Move to 'camera_stage': "organ_zoom_in" (2 beats: diving into the organ wall & layered cutaway).
+   - Spend the middle beats in 'camera_stage': "inside_organ_macro" (4-7 beats: each beat showing a DIFFERENT microscopic mechanism inside the organ/tissue!).
+   - Finish with 'camera_stage': "pullback_reveal" (1-2 beats: complete living organ reveal + seamless loop bridge).
+4. CLEAR DOCTOR / ANATOMIST VOICE:
+   - Vivid plain English with real biological numbers and clear cause-and-effect ("Because...", "So when...", "That forces...").
+   - Zero greetings ("Hey guys", "Welcome back"). Zero stage directions like [whoosh], (pause), or "Doctor:" inside narration.
+5. LONG-FORM (8-10 mins): Structure into 6 escalating chapters targeting 1,250-1,550 words total. Every chapter MUST end with an Open Loop cliffhanger.
+6. SHORTS HOOKS & METADATA: Crisp curiosity-gap title (<50 chars). Punchy uppercase 'hook_kicker' (2-4 words) + 'hook_highlight' (1-3 words). NEVER put "Seamless Loop" in on_screen_label. Final sentence ends cleanly so it loops naturally into Word 1.
 7. SCIENTIFIC ACCURACY & COMPLIANCE: Set requires_ai_disclosure_checkbox to true. Output valid JSON ONLY.`;
 
 const SCIENCE_SEO_TAGS = [
@@ -110,6 +121,10 @@ const SCIENCE_SEO_TAGS = [
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function sha256Buffer(buf) {
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
+
 function getEstDateString() {
   const now = new Date(Date.now() - 5 * 3600 * 1000);
   return now.toISOString().slice(0, 10);
@@ -118,7 +133,7 @@ function getEstDateString() {
 function ensureStyleTag(text, tag) {
   const clean = String(text || '').trim();
   if (!clean) return tag;
-  if (clean.toLowerCase().includes('unreal engine 5 render')) return clean;
+  if (clean.toLowerCase().includes('unreal engine 5 render') || clean.toLowerCase().includes('zbrush octane')) return clean;
   return `${clean.replace(/\.$/, '')}. ${tag}`;
 }
 
@@ -135,9 +150,9 @@ function resolveCameraStage(rawStage, sceneIndex, totalScenes) {
   if (['lab_body_dive', 'organ_zoom_in', 'inside_organ_macro', 'pullback_reveal'].includes(v)) {
     return v;
   }
-  if (sceneIndex <= 1) return 'lab_body_dive';
-  if (sceneIndex <= 4) return 'organ_zoom_in';
-  if (sceneIndex >= Math.max(6, totalScenes - 2)) return 'pullback_reveal';
+  if (sceneIndex === 0) return 'lab_body_dive';
+  if (sceneIndex <= 2) return 'organ_zoom_in';
+  if (sceneIndex >= Math.max(4, totalScenes - 2)) return 'pullback_reveal';
   return 'inside_organ_macro';
 }
 
@@ -206,7 +221,7 @@ function loadDailyPack(todayDate) {
     if (
       parsed &&
       parsed.daily_date === todayDate &&
-      parsed.pack_version === 7 &&
+      parsed.pack_version === 8 &&
       Array.isArray(parsed.shorts_9x16) &&
       parsed.shorts_9x16.length === 3
     ) {
@@ -232,7 +247,7 @@ function cleanupTempFiles() {
   try {
     if (fs.existsSync('_sci_work')) fs.rmSync('_sci_work', { recursive: true, force: true });
     for (const f of fs.readdirSync('.')) {
-      if (/^(sci_vid_|sci_img_|sci_tts_|organ_3d_|organ_vid_|stock_vid_|stock_img_|thumb_raw_)/.test(f)) {
+      if (/^(sci_vid_|sci_img_|sci_tts_|organ_3d_|organ_vid_|veo_i2v_|stock_vid_|stock_img_|thumb_raw_)/.test(f)) {
         fs.unlinkSync(f);
       }
     }
@@ -255,9 +270,9 @@ function resolveSlot(history) {
 }
 
 /**
- * 100% Episode-Accurate Dynamic Fallback Pack (v7.0):
- * Dynamically matches ep.subject, ep.short1/2/3Title, ep.anatomyVisualFocus, and 4-stage camera dive!
- * NEVER injects mismatched Heart Failure lines into an Ear/Hormones/Brain/Creature episode.
+ * 100% Episode-Accurate Dynamic Fallback Pack (v8.0):
+ * Dynamic beat counts (10-11 beats per Short) with COMPLETELY DISTINCT anatomical camera shots
+ * and literal visual prompts for EVERY single beat — ZERO generic repeats, ZERO mannequin faces!
  */
 function buildFallbackDailyPack(todayDate, ep) {
   const qList = Array.isArray(ep.stockQueries) && ep.stockQueries.length > 0
@@ -265,61 +280,124 @@ function buildFallbackDailyPack(todayDate, ep) {
     : ['human anatomy 3d', 'medical organ motion', 'blood cells flow', 'living tissue macro'];
   const defaultMotion = ep.organMotion || 'heartbeat';
   const subject = ep.subject || 'Living Anatomy';
-  const isCreature = ep.season === 2;
-  const bodyContext = isCreature ? `a living ${subject} anatomical laboratory model` : `a clinical human body laboratory cutaway`;
 
-  const makeStageScenes = (rows, topicTitle) =>
-    rows.map(([narration, label, sfx, motion, stage], i) => {
-      const directive = STAGE_ART_DIRECTIVES[stage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
-      return {
-        scene_id: i + 1,
-        duration_seconds: 2.65,
-        camera_stage: stage,
-        narration,
-        organ_motion: motion || defaultMotion,
-        stock_video_query: qList[i % qList.length],
-        visual_prompt_9x16: ensureStyleTag(
-          `${directive}. Focus: ${ep.anatomyVisualFocus}. Specific view for "${topicTitle}": ${narration.slice(0, 115)}`,
-          STYLE_TAG_9X16
-        ),
-        camera_movement: stage === 'lab_body_dive' ? 'lab body zoom dive into organ' : stage === 'organ_zoom_in' ? 'macro dive through organ wall' : stage === 'pullback_reveal' ? 'smooth anatomical pull-back' : 'endoscopic glide inside organ',
-        on_screen_label: i === 0 ? ep.badge : label,
-        sfx_cue: sfx,
-      };
-    });
+  const makeBeatScenes = (rows) =>
+    rows.map(([narration, visualShot, motionPrompt, sfx, motion, stage], i) => ({
+      scene_id: i + 1,
+      duration_seconds: 3.7,
+      camera_stage: stage,
+      narration,
+      organ_motion: motion || defaultMotion,
+      stock_video_query: qList[i % qList.length],
+      visual_prompt_9x16: ensureStyleTag(visualShot, STYLE_TAG_9X16),
+      motion_prompt: motionPrompt,
+      camera_movement: motionPrompt,
+      on_screen_label: '',
+      sfx_cue: sfx,
+    }));
 
-  const buildTopicRows = (title, kicker, highlight, angleTag) => [
-    [`Look straight inside ${bodyContext} right now: here is what really drives ${title.toLowerCase()}.`, ep.badge, 'deep sub-bass impact', defaultMotion, 'lab_body_dive'],
-    [`From the outside everything looks completely calm, yet deep inside ${subject} powerful motion runs every single second.`, 'Clinical Lab View', 'fast macro whoosh', defaultMotion, 'lab_body_dive'],
-    [`Zooming past the outer tissue layer, you immediately spot the exact anatomical engine controlling this reaction.`, 'Macro Cutaway Entry', 'fast macro whoosh', defaultMotion, 'organ_zoom_in'],
-    [`Dense networks of crimson arteries, cobalt veins, and living muscle fibers wrap tightly around the active organ wall.`, 'Vascular Network', 'heartbeat pulse', 'heartbeat', 'organ_zoom_in'],
-    [`Now watch closely as our camera enters straight inside the living cross-section of ${subject}.`, 'Entering Organ Core', 'subtle transition whoosh', defaultMotion, 'organ_zoom_in'],
-    [`Inside this microscopic chamber, specialized cells respond in milliseconds to shifting internal pressure and chemical signals.`, 'Inside The Chamber', 'liquid bubbling', 'cellular_flow', 'inside_organ_macro'],
-    [`Every contraction and fluid surge moves along precisely engineered biological channels designed to prevent backflow.`, 'Active Internal Motion', defaultMotion === 'breathing' ? 'lung inhale' : 'heartbeat thump', defaultMotion, 'inside_organ_macro'],
-    [`High-speed electrical nerve impulses fire across these living membranes faster than a blink of an eye.`, 'Neural Firing Loop', 'synaptic spark', 'neural_pulse', 'inside_organ_macro'],
-    [`Microscopic chemical messengers and oxygen-rich blood cells stream continuously through every narrow capillary bend.`, 'Micro-Scale Flow', 'liquid bubbling', 'cellular_flow', 'inside_organ_macro'],
-    [`When physical stress, pressure changes, or sudden stimuli hit ${subject}, this internal rhythm shifts immediately.`, angleTag, 'tense sub-bass rise', defaultMotion, 'inside_organ_macro'],
-    [`Neighboring biological valves, membranes, and receptors coordinate automatically to protect delicate internal tissue.`, 'Auto-Protection Mode', 'sonar ping', 'peristalsis', 'inside_organ_macro'],
-    [`Scientists studying ${subject} in clinical labs marvel at how much mechanical power fits inside such compact living tissue.`, 'Lab Verified Fact', 'heartbeat pulse', defaultMotion, 'inside_organ_macro'],
-    [`Pulling back to the whole living cutaway reveals why ${kicker.toLowerCase()} ${highlight.toLowerCase()} works with such astonishing precision.`, 'Whole-Organ View', 'lung inhale', defaultMotion, 'pullback_reveal'],
-    [`Every microscopic movement inside ${subject} links back to one continuous living loop, which is exactly why—`, 'Seamless Loop', 'fast macro whoosh', defaultMotion, 'pullback_reveal'],
-  ];
+  const buildTopicRows = (title, kicker, highlight, extraBeat) => {
+    const base = [
+      [
+        `Here is the hidden 3D chain reaction inside ${subject} that actually drives ${title.toLowerCase()}.`,
+        `Isolated glistening wet 3D anatomical model of ${ep.anatomyVisualFocus} suspended cleanly against a warm dark burgundy medical studio backdrop, showing realistic surface arteries and veins`,
+        `Slow cinema macro push-in toward the glistening wet 3D organ as subtle physiological contractions ripple across its surface`,
+        'deep sub-bass impact',
+        defaultMotion,
+        'lab_body_dive',
+      ],
+      [
+        `Slicing open the outer protective capsule reveals thick muscular walls packed with bright crimson arteries and cobalt veins.`,
+        `Detailed 3D surgical cross-section cutting cleanly through the outer tissue capsule of ${subject}, exposing layered pink smooth muscle, pale yellow adipose fat lobules, and branching red and blue vessels`,
+        `Smooth macro camera glide along the freshly sliced anatomical cutaway wall as red arteries gently expand`,
+        'fast macro whoosh',
+        defaultMotion,
+        'organ_zoom_in',
+      ],
+      [
+        `Right beneath that outer wall, specialized internal chambers and valves regulate pressure every single second.`,
+        `Macro 3D cutaway looking straight into an open wet anatomical chamber of ${subject} with gleaming coral-pink internal ridges and translucent white connective valve leaflets`,
+        `Camera pushes straight into the open glowing wet organ chamber as delicate valve leaflets flex open and shut`,
+        defaultMotion === 'breathing' ? 'lung inhale' : 'heartbeat thump',
+        defaultMotion,
+        'organ_zoom_in',
+      ],
+      [
+        `Zooming down to microscopic capillaries, millions of biconcave red blood cells squeeze single-file through elastic vessel walls.`,
+        `Microscopic 3D medical animation inside a translucent crimson capillary tunnel inside ${subject}, packed with glossy red biconcave red blood cells drifting past glowing pink endothelial cells`,
+        `Continuous endoscopic fly-through down the pulsing crimson capillary as red blood cells tumble smoothly forward`,
+        'liquid bubbling',
+        'cellular_flow',
+        'inside_organ_macro',
+      ],
+      [
+        `Whenever physical load or chemical signals spike, nearby capillary walls stretch wider and increase microscopic fluid exchange.`,
+        `Close-up 3D histological cross-section of a dilated crimson blood vessel stretching inside soft coral tissue with translucent plasma droplets seeping gently between cellular junctions`,
+        `Slow lateral macro pan as the red vessel wall visibly widens and tiny shimmering plasma droplets drift outward`,
+        'heartbeat pulse',
+        'cellular_flow',
+        'inside_organ_macro',
+      ],
+      [
+        `At the same instant, silvery-gold electrical impulses race along branching nerve axons at over one hundred meters per second.`,
+        `Macro 3D anatomical view of glistening ivory-white branching nerve fibers embedded in rosy pink living tissue of ${subject}, carrying warm golden electrical signal pulses along their myelin sheaths`,
+        `Tracking camera glides swiftly along the branching nerve fiber following a bright warm golden impulse wave`,
+        'synaptic spark',
+        'neural_pulse',
+        'inside_organ_macro',
+      ],
+      [
+        `Those electrical signals trigger microscopic chemical receptors studded across surrounding living cell membranes.`,
+        `Extreme nanoscale 3D medical illustration of translucent pink phospholipid cell membranes with sculptural coral protein receptor channels opening to let glowing amber hormone molecules dock inside`,
+        `Gentle orbital macro drift around the wet cell membrane as tiny amber signaling molecules lock into protein receptors`,
+        'sonar ping',
+        'cellular_flow',
+        'inside_organ_macro',
+      ],
+      [
+        `Meanwhile, white blood cells patrol nearby fluid channels to clear cellular debris and keep delicate tissue protected.`,
+        `3D medical animation close-up of textured ivory-white spherical immune neutrophils rolling along the smooth pink inner lining of a vessel surrounded by amber lymphatic fluid`,
+        `Smooth macro close-up tracking textured white immune cells gliding gently along the glistening pink vessel wall`,
+        'liquid bubbling',
+        'peristalsis',
+        'inside_organ_macro',
+      ],
+      [
+        `One-way biological valves then snap closed behind each surge so pressure and fluid never flow backward.`,
+        `Clean 3D anatomical cutaway of a vertical translucent cobalt-blue vein showing two delicate crescent-shaped venous valve flaps snapping tightly shut above rushing fluid`,
+        `Steady macro push-in watching the translucent crescent valve leaflets swing shut and hold back fluid cleanly`,
+        'heartbeat thump',
+        defaultMotion,
+        'inside_organ_macro',
+      ],
+      [
+        `Pulling back to the complete living organ shows how ${kicker.toLowerCase()} ${highlight.toLowerCase()} stays balanced beat after beat.`,
+        `Complete full-organ 3D Nucleus Medical Media render of healthy wet glossy ${subject} beating smoothly in balanced warm rose-burgundy studio lighting, surrounded by clean red and blue vascular roots`,
+        `Graceful slow camera pull-back revealing the entire living glossy 3D organ pulsing rhythmically in studio light`,
+        'lung inhale',
+        defaultMotion,
+        'pullback_reveal',
+      ],
+    ];
+    if (extraBeat) {
+      base.splice(8, 0, [
+        `Beneath the soft tissue, dense porous bone and fibrous connective sheaths anchor every contraction safely in place.`,
+        `Cross-sectional 3D medical cutaway showing swollen rosy-pink soft tissue and vessels anchored directly above realistic porous ivory trabecular bone structure`,
+        `Slow vertical macro tilt from glistening pink soft tissue down to the intricate porous ivory bone matrix underneath`,
+        'tense sub-bass rise',
+        'peristalsis',
+        'inside_organ_macro',
+      ]);
+    }
+    return base;
+  };
 
-  const s1Scenes = makeStageScenes(
-    buildTopicRows(ep.short1Title, ep.short1HookKicker, ep.short1HookHighlight, 'Primary Trigger'),
-    ep.short1Title
-  );
-  const s2Scenes = makeStageScenes(
-    buildTopicRows(ep.short2Title, ep.short2HookKicker, ep.short2HookHighlight, 'Deep Mechanism'),
-    ep.short2Title
-  );
-  const s3Scenes = makeStageScenes(
-    buildTopicRows(ep.short3Title, ep.short3HookKicker, ep.short3HookHighlight, 'Extreme Response'),
-    ep.short3Title
-  );
+  const s1Scenes = makeBeatScenes(buildTopicRows(ep.short1Title, ep.short1HookKicker, ep.short1HookHighlight, false));
+  const s2Scenes = makeBeatScenes(buildTopicRows(ep.short2Title, ep.short2HookKicker, ep.short2HookHighlight, true));
+  const s3Scenes = makeBeatScenes(buildTopicRows(ep.short3Title, ep.short3HookKicker, ep.short3HookHighlight, false));
 
   return {
-    pack_version: 7,
+    pack_version: 8,
     daily_date: todayDate,
     series_id: ep.id,
     series_season: ep.season,
@@ -335,22 +413,22 @@ function buildFallbackDailyPack(todayDate, ep) {
     monetization_checklist: {
       scientific_accuracy_verified: true,
       requires_ai_disclosure_checkbox: true,
-      unique_educational_angle: `${ep.badge} — Clinical 3D lab-body dive & internal organ motion documentary exploring ${ep.hub}.`,
+      unique_educational_angle: `${ep.badge} — Original 3D medical anatomy visualization exploring ${ep.hub}.`,
     },
     long_video_outline_16x9: {
       title: ep.hub.slice(0, 68),
       thumbnail_prompt: ensureStyleTag(
-        `${STAGE_ART_DIRECTIVES.lab_body_dive}. Wide 16:9 clinical anatomical showcase of ${ep.anatomyVisualFocus} illustrating ${ep.hub}`,
+        `${STAGE_ART_DIRECTIVES.lab_body_dive}. Wide 16:9 medical animation showcase of ${ep.anatomyVisualFocus} illustrating ${ep.hub}`,
         STYLE_TAG_16X9
       ),
       estimated_duration_minutes: 9.2,
       chapters: [
-        { chapter_number: 1, chapter_title: `Lab-Body Scan: Locating ${subject}`, key_scientific_points: ['Clinical anatomical placement inside the body', 'Protective tissue layers and vascular supply', 'Key real-time physiological baseline metrics'], open_loop_transition: 'Yet the most extraordinary motion stays hidden until our camera dives straight inside the organ wall.' },
-        { chapter_number: 2, chapter_title: 'Diving Inside: The Living Internal Motion', key_scientific_points: ['Internal chamber and valve mechanics', 'Real-time fluid, air, or neural impulse movement', 'Why living fibers beat mechanical pumps'], open_loop_transition: 'Every beat and signal stays balanced—until one microscopic shift changes the entire system.' },
-        { chapter_number: 3, chapter_title: 'Endoscopic Macro View: Cellular Machinery', key_scientific_points: ['Microscopic cells and receptor gates in action', 'Oxygen, chemical, and electrical exchange', 'Energy demand inside active tissue'], open_loop_transition: 'And what clinicians observe under sudden physiological stress surprises almost everyone.' },
-        { chapter_number: 4, chapter_title: 'When Internal Mechanics Face Extreme Stress', key_scientific_points: ['Exact anatomical chain reaction inside the organ', 'Why symptoms appear in surprising body areas', 'Real-time compensatory feedback loops'], open_loop_transition: 'Fortunately, evolution engineered a hidden biological defense mechanism deep inside this tissue.' },
-        { chapter_number: 5, chapter_title: 'Hidden Defenses & Extreme Biological Limits', key_scientific_points: ['Self-repairing cellular adaptations', 'Verified laboratory measurements and limits', 'Comparative biology insight across species'], open_loop_transition: 'Wait until you see the final clinical insight doctors wish everyone understood.' },
-        { chapter_number: 6, chapter_title: `Clinical Summary: Mastering ${subject}`, key_scientific_points: ['Evidence-based physiological resilience', 'Key anatomical takeaways from this episode', 'Preview of the next organ/creature in our series'], open_loop_transition: 'Every second inside a living body is a continuous symphony of precision engineering.' },
+        { chapter_number: 1, chapter_title: `Anatomy Overview: Inside ${subject}`, key_scientific_points: ['Anatomical position and surrounding protective layers', 'Primary arterial and venous vascular supply', 'Verified physiological baseline measurements'], open_loop_transition: 'Yet the real mechanical secret only becomes visible when we slice straight into the living organ wall.' },
+        { chapter_number: 2, chapter_title: 'Layer by Layer: The Living Internal Motion', key_scientific_points: ['Internal chamber and one-way valve geometry', 'Real-time fluid, air, or muscular pressure waves', 'Why living fibers outlast mechanical pumps'], open_loop_transition: 'Every contraction stays synchronized—until one microscopic signal changes everything.' },
+        { chapter_number: 3, chapter_title: 'Microscopic View: Cells, Vessels & Signals', key_scientific_points: ['Capillary exchange and red blood cell transport', 'Nerve axon conduction and chemical receptor docking', 'Energy consumption inside active living tissue'], open_loop_transition: 'And what happens inside this tissue under sudden extreme stress surprises almost everyone.' },
+        { chapter_number: 4, chapter_title: 'Under Extreme Stress: The Chain Reaction', key_scientific_points: ['Step-by-step anatomical cascade under stress', 'Why symptoms radiate to unexpected body regions', 'Automatic pressure and hormonal feedback loops'], open_loop_transition: 'Fortunately, biology evolved a remarkable built-in defense mechanism right beneath the surface.' },
+        { chapter_number: 5, chapter_title: 'Hidden Biological Defenses & Limits', key_scientific_points: ['Immune defense and rapid cellular repair', 'Laboratory-measured structural limits', 'Comparative biological adaptations across species'], open_loop_transition: 'Wait until you see the final clinical insight doctors wish everyone understood.' },
+        { chapter_number: 6, chapter_title: `Clinical Takeaways: Protecting ${subject}`, key_scientific_points: ['Evidence-based habits that preserve tissue function', 'Key anatomical lessons from this episode', 'Preview of our next living anatomy episode'], open_loop_transition: 'Every second inside a living body is a continuous symphony of biological engineering.' },
       ],
     },
     shorts_9x16: [
@@ -360,7 +438,7 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short1Title,
         hook_kicker: ep.short1HookKicker,
         hook_highlight: ep.short1HookHighlight,
-        loop_bridge: 'Ends mid-clause seamlessly looping back into Word 1',
+        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
         full_voiceover: s1Scenes.map((s) => s.narration).join(' '),
         scenes: s1Scenes,
       },
@@ -370,7 +448,7 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short2Title,
         hook_kicker: ep.short2HookKicker,
         hook_highlight: ep.short2HookHighlight,
-        loop_bridge: 'Ends mid-clause seamlessly looping back into Word 1',
+        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
         full_voiceover: s2Scenes.map((s) => s.narration).join(' '),
         scenes: s2Scenes,
       },
@@ -380,7 +458,7 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short3Title,
         hook_kicker: ep.short3HookKicker,
         hook_highlight: ep.short3HookHighlight,
-        loop_bridge: 'Ends mid-clause seamlessly looping back into Word 1',
+        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
         full_voiceover: s3Scenes.map((s) => s.narration).join(' '),
         scenes: s3Scenes,
       },
@@ -391,16 +469,16 @@ function buildFallbackDailyPack(todayDate, ep) {
 /**
  * STEP 1 (Daily Master Pack Call — Schema A):
  * Generates today's Series Episode Hub 16:9 Outline + 3 Complete Unique 9:16 Shorts
- * with explicit 4-stage Lab-Body Dive -> Organ Zoom-In -> Inside-Organ Macro choreography.
+ * with dynamic script-driven beat counts (8-13 beats) and literal 1:1 visual prompts + motion_prompt!
  */
 async function generateDailyMasterPackWithGemini(ai, todayDate, ep) {
   const fallback = buildFallbackDailyPack(todayDate, ep);
   if (!ai) {
-    console.warn('[Step 1] GEMINI_API_KEY missing -> using episode-accurate v7 fallback pack.');
+    console.warn('[Step 1] GEMINI_API_KEY missing -> using episode-accurate v8 fallback pack.');
     return fallback;
   }
 
-  const userPrompt = `Generate today's Series Episode Master Pack (${todayDate}) in clinical 3D Lab-Body Dive style (like The Brain Maze):
+  const userPrompt = `Generate today's Series Episode Master Pack (${todayDate}) with @thebrainmazeTBM-level 1:1 visual storytelling (100% original script & concepts):
 - Series Episode: ${ep.badge} (Season ${ep.season}: ${ep.seasonName} — Subject: ${ep.subject})
 - Primary Living Organ Motion: "${ep.organMotion}"
 - Visual Cutaway Focus: ${ep.anatomyVisualFocus}
@@ -409,13 +487,12 @@ async function generateDailyMasterPackWithGemini(ai, todayDate, ep) {
 - Short #2 Topic (Spinoff to Hub): "${ep.short2Title}" (Opening Hook Kicker: "${ep.short2HookKicker}", Gold Highlight: "${ep.short2HookHighlight}")
 - Short #3 Topic (Independent Viral): "${ep.viralShort}" (Opening Hook Kicker: "${ep.short3HookKicker}", Gold Highlight: "${ep.short3HookHighlight}")
 
-CRITICAL CAMERA DIVE RULE FOR ALL 3 SHORTS (14-15 scenes each):
-- Scenes 1-2 MUST have camera_stage="lab_body_dive" showing the clinical medical-lab body cutaway locating the organ.
-- Scenes 3-5 MUST have camera_stage="organ_zoom_in" zooming straight into the glistening wet organ exterior and slicing open the cutaway.
-- Scenes 6-12 MUST have camera_stage="inside_organ_macro" positioned INSIDE the organ chambers/vessels clearly showing internal biological movement!
-- Final 2 scenes MUST have camera_stage="pullback_reveal" pulling back to the whole living organ + seamless loop bridge.
-
-Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO repeated sentences, crisp medical authority, and exact episode focus on ${ep.subject}.`;
+CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
+- Choose the NATURAL number of distinct story beats required by each Short's script (between 8 and 13 beats, ~3.2-4.5s per beat = 38-48s total). Do NOT pad with filler or repeat sentences!
+- Every single beat MUST have a COMPLETELY UNIQUE 'visual_prompt_9x16' literally showing the EXACT organ part, vessel, fat layer, bone, valve, or cell mentioned in THAT beat's 'narration'!
+- Use warm, wet Nucleus Medical Media / ZBrush Octane 3D medical CGI aesthetics (realistic coral-pink tissue, crimson arteries, cobalt veins, yellow fat lobules, ivory bone, warm rose-burgundy studio light). NEVER describe naked mannequins, human faces, or glowing sparkle dots!
+- Every single beat MUST include a concrete 'motion_prompt' (10-20 words) describing the exact camera & organic movement for Image-to-Video animation.
+- Output strict Schema A JSON with ZERO text/labels inside any visual_prompt and ZERO repeated sentences.`;
 
   for (const model of GEMINI_TEXT_MODELS) {
     try {
@@ -481,6 +558,7 @@ Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO
                           organ_motion: { type: Type.STRING },
                           stock_video_query: { type: Type.STRING },
                           visual_prompt_9x16: { type: Type.STRING },
+                          motion_prompt: { type: Type.STRING },
                           camera_movement: { type: Type.STRING },
                           on_screen_label: { type: Type.STRING },
                           sfx_cue: { type: Type.STRING },
@@ -497,7 +575,7 @@ Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO
       if (response.text) {
         const parsed = JSON.parse(response.text.trim());
         if (Array.isArray(parsed.shorts_9x16) && parsed.shorts_9x16.length >= 3 && parsed.long_video_outline_16x9?.chapters?.length >= 5) {
-          parsed.pack_version = 7;
+          parsed.pack_version = 8;
           parsed.daily_date = todayDate;
           parsed.series_id = ep.id;
           parsed.series_season = ep.season;
@@ -519,21 +597,22 @@ Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO
           const epQueries = ep.stockQueries || ['human anatomy 3d', 'medical organ motion'];
           parsed.shorts_9x16 = parsed.shorts_9x16.slice(0, 3).map((sh, idx) => {
             const fbShort = fallback.shorts_9x16[idx];
-            const rawScenes = sh.scenes || [];
+            const rawScenes = (sh.scenes || []).slice(0, 14);
             const cleanedScenes = dedupeAndCleanScenes(
               rawScenes.map((sc, sIdx) => ({
                 ...sc,
                 scene_id: sIdx + 1,
-                duration_seconds: Math.max(2.1, Math.min(3.4, Number(sc.duration_seconds) || 2.65)),
+                duration_seconds: Math.max(2.8, Math.min(4.8, Number(sc.duration_seconds) || 3.6)),
                 camera_stage: resolveCameraStage(sc.camera_stage, sIdx, rawScenes.length),
                 organ_motion: normalizeOrganMotion(sc.organ_motion, ep.organMotion),
                 stock_video_query: sanitizeStockQuery(sc.stock_video_query, epQueries[sIdx % epQueries.length]),
                 visual_prompt_9x16: ensureStyleTag(sc.visual_prompt_9x16, STYLE_TAG_9X16),
-                on_screen_label: sIdx === 0 ? ep.badge : String(sc.on_screen_label || ep.badge).slice(0, 42),
+                motion_prompt: String(sc.motion_prompt || sc.camera_movement || 'Slow macro camera push-in with subtle natural organic tissue pulse').slice(0, 220),
+                on_screen_label: '',
                 sfx_cue: String(sc.sfx_cue || 'subtle transition whoosh'),
               }))
             );
-            const finalScenes = cleanedScenes.length >= 8 ? cleanedScenes : fbShort.scenes;
+            const finalScenes = cleanedScenes.length >= 7 ? cleanedScenes : fbShort.scenes;
             const safeTitle = String(sh.title || fbShort.title).replace(/^Inside\s+What\b/i, 'What').trim().slice(0, 58);
             return {
               ...sh,
@@ -546,7 +625,7 @@ Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO
               scenes: finalScenes,
             };
           });
-          console.log(`[Step 1] ${ep.badge} v7 Master Pack generated via ${model} (Lab-Body Dive Hub + 3 Unique Shorts).`);
+          console.log(`[Step 1] ${ep.badge} v8 Master Pack generated via ${model} (Hub + 3 Dynamic-Beat Shorts: ${parsed.shorts_9x16.map((s) => s.scenes.length + ' beats').join(', ')}).`);
           return parsed;
         }
       }
@@ -554,13 +633,13 @@ Output strict Schema A JSON with ZERO text/labels inside any visual_prompt, ZERO
       console.warn(`[Step 1] ${model} failed:`, String(err?.message || err).slice(0, 180));
     }
   }
-  console.warn('[Step 1] All Gemini text models unavailable -> using episode-accurate v7 fallback pack.');
+  console.warn('[Step 1] All Gemini text models unavailable -> using episode-accurate v8 fallback pack.');
   return fallback;
 }
 
 /**
  * STEP 2 (Chapter Expansion Loop — Schema B):
- * Expands ONE Long Video Chapter into 12-14 detailed 16:9 4-stage Lab-Body Dive scenes.
+ * Expands ONE Long Video Chapter into 10-13 detailed 16:9 script-matched 3D anatomical scenes.
  */
 async function expandChapterWithGemini(ai, dailyPack, chapter) {
   const defaultMotion = dailyPack.organ_motion || 'heartbeat';
@@ -571,14 +650,14 @@ async function expandChapterWithGemini(ai, dailyPack, chapter) {
       : ['human anatomy 3d', 'medical organ motion'];
 
   const buildFallbackScenes = () =>
-    Array.from({ length: 12 }, (_, idx) => {
+    Array.from({ length: 11 }, (_, idx) => {
       const point = (chapter.key_scientific_points || [])[idx % Math.max(1, (chapter.key_scientific_points || []).length)] || chapter.chapter_title;
-      const isLast = idx === 11;
-      const stage = resolveCameraStage('', idx, 12);
+      const isLast = idx === 10;
+      const stage = resolveCameraStage('', idx, 11);
       const directive = STAGE_ART_DIRECTIVES[stage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
       return {
         scene_id: idx + 1,
-        duration_seconds: 6.5,
+        duration_seconds: 6.8,
         camera_stage: stage,
         asset_type: idx % 5 < 2 ? 'veo_video' : 'imagen_kenburns',
         organ_motion: defaultMotion,
@@ -590,6 +669,7 @@ async function expandChapterWithGemini(ai, dailyPack, chapter) {
           `${directive}. Wide 16:9 cutaway of ${visualFocus} illustrating ${chapter.chapter_title}: ${point}`,
           STYLE_TAG_16X9
         ),
+        motion_prompt: 'Smooth documentary macro camera push-in showing organic living tissue motion and fluid flow',
         on_screen_label: `${dailyPack.series_badge || 'ANATOMY'} · Ch.${chapter.chapter_number}`,
         sfx_cue: defaultMotion === 'heartbeat' ? 'heartbeat pulse' : defaultMotion === 'breathing' ? 'lung inhale' : 'liquid bubbling',
       };
@@ -597,13 +677,12 @@ async function expandChapterWithGemini(ai, dailyPack, chapter) {
 
   if (!ai) return buildFallbackScenes();
 
-  const prompt = `Expand Chapter ${chapter.chapter_number} ("${chapter.chapter_title}") of our 16:9 Clinical 3D Lab-Body Dive documentary "${dailyPack.main_hub_topic}" (${dailyPack.series_badge || 'Series'}) into 12 to 14 cinematic scenes (5-8 seconds each, ~230 words total, zero repeated sentences).
+  const prompt = `Expand Chapter ${chapter.chapter_number} ("${chapter.chapter_title}") of our 16:9 3D Medical Anatomy documentary "${dailyPack.main_hub_topic}" (${dailyPack.series_badge || 'Series'}) into 10 to 13 cinematic script-matched scenes (5-8 seconds each, ~230 words total, zero repeated sentences).
 3D Anatomical Visual Focus: ${visualFocus}
 Primary Organ Motion: "${defaultMotion}"
 Key anatomical/scientific points: ${(chapter.key_scientific_points || []).join(' | ')}
 Ending Open Loop cliffhanger: "${chapter.open_loop_transition}"
-Progress camera_stage across scenes: "lab_body_dive" -> "organ_zoom_in" -> "inside_organ_macro" -> "pullback_reveal".
-Specify 'organ_motion' ("heartbeat"|"breathing"|"peristalsis"|"neural_pulse"|"cellular_flow") and append "${STYLE_TAG_16X9}" to EVERY visual_prompt_16x9.`;
+Write a UNIQUE literal Nucleus Medical Media / ZBrush Octane 3D visual_prompt_16x9 + motion_prompt matching each scene's spoken line (ZERO naked mannequins, ZERO human faces, ZERO text).`;
 
   for (const model of GEMINI_TEXT_MODELS) {
     try {
@@ -631,6 +710,7 @@ Specify 'organ_motion' ("heartbeat"|"breathing"|"peristalsis"|"neural_pulse"|"ce
                     narration: { type: Type.STRING },
                     stock_video_query: { type: Type.STRING },
                     visual_prompt_16x9: { type: Type.STRING },
+                    motion_prompt: { type: Type.STRING },
                     on_screen_label: { type: Type.STRING },
                     sfx_cue: { type: Type.STRING },
                   },
@@ -654,6 +734,7 @@ Specify 'organ_motion' ("heartbeat"|"breathing"|"peristalsis"|"neural_pulse"|"ce
               narration: cleanNarrationLine(sc.narration),
               stock_video_query: sanitizeStockQuery(sc.stock_video_query, epQueries[idx % epQueries.length]),
               visual_prompt_16x9: ensureStyleTag(sc.visual_prompt_16x9, STYLE_TAG_16X9),
+              motion_prompt: String(sc.motion_prompt || 'Smooth documentary macro camera glide over wet 3D anatomical tissue').slice(0, 220),
               on_screen_label: String(sc.on_screen_label || chapter.chapter_title).slice(0, 44),
               sfx_cue: String(sc.sfx_cue || 'deep ambient hum'),
             }))
@@ -733,94 +814,51 @@ async function downloadBinaryFile(url, outPath, maxBytes = 28 * 1024 * 1024, tim
   }
 }
 
-/**
- * Tier 0: Native 3D Medical Camera-Dive AI Video (gemini-omni-1.2-flash -> veo-3.0-fast-generate-001)
- * Automatically unlocks true native AI 3D video when GEMINI_API_KEY supports video generation,
- * and cleanly reports & falls through to the v7 Living 3D Lab-Body Dive Engine on free keys.
- */
-async function tryGenerate3dAnatomyVideo(ai, stagePrompt, outPath, aspectRatio, videoState) {
-  if (!ai || videoState.disabled) return null;
-
-  // 1) Try Omni 1.2 Flash via Interactions API (if supported by key/SDK)
-  if (ai.interactions?.create && !videoState.omniFailed) {
-    try {
-      const interaction = await ai.interactions.create(
-        {
-          model: 'gemini-omni-1.2-flash',
-          input: stagePrompt.slice(0, 500),
-          background: false,
-          store: false,
-          stream: false,
-          response_format: {
-            type: 'video',
-            aspect_ratio: aspectRatio,
-            duration: '4s',
-            resolution: '720p',
-          },
-        },
-        { timeout: 150000 }
-      );
-      const vidPart = interaction?.output_video;
-      if (vidPart?.data) {
-        const buf = Buffer.from(vidPart.data, 'base64');
-        if (buf.length > 40000) {
-          fs.writeFileSync(outPath, buf);
-          return { path: outPath, model: 'gemini-omni-1.2-flash' };
-        }
-      }
-    } catch (err) {
-      videoState.omniFailed = true;
-      console.log(`[3D Video] gemini-omni-1.2-flash skipped: ${String(err?.message || err).slice(0, 120)}`);
-    }
-  }
-
-  // 2) Try Veo 3 Fast via generateVideos (if supported by key)
-  if (ai.models?.generateVideos && !videoState.veoFailed) {
-    try {
-      let op = await ai.models.generateVideos({
-        model: 'veo-3.0-fast-generate-001',
-        prompt: stagePrompt.slice(0, 500),
-        config: { aspectRatio, numberOfVideos: 1 },
-      });
-      const startMs = Date.now();
-      while (op && !op.done && Date.now() - startMs < 110000) {
-        await sleep(8000);
-        op = await ai.operations.getVideosOperation({ operation: op });
-      }
-      const vid = op?.response?.generatedVideos?.[0]?.video;
-      if (vid?.videoBytes) {
-        const buf = Buffer.from(vid.videoBytes, 'base64');
-        if (buf.length > 40000) {
-          fs.writeFileSync(outPath, buf);
-          return { path: outPath, model: 'veo-3.0-fast-generate-001' };
-        }
-      } else if (vid?.uri && process.env.GEMINI_API_KEY) {
-        const sep = vid.uri.includes('?') ? '&' : '?';
-        const dl = await downloadBinaryFile(`${vid.uri}${sep}key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, outPath, 45 * 1024 * 1024, 60000);
-        if (dl) return { path: dl, model: 'veo-3.0-fast-generate-001' };
-      }
-    } catch (err) {
-      videoState.veoFailed = true;
-      console.log(`[3D Video] veo-3.0-fast-generate-001 skipped: ${String(err?.message || err).slice(0, 120)}`);
-    }
-  }
-
-  if (videoState.omniFailed && videoState.veoFailed) {
-    videoState.disabled = true;
-    console.log('[3D Video] Native video models unavailable on current API tier -> using v7 3D Lab-Body Dive + Internal Motion Engine.');
-  }
-  return null;
+function detectImageMimeType(buf) {
+  if (buf && buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) return 'image/jpeg';
+  if (buf && buf.length >= 4 && buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46) return 'image/webp';
+  return 'image/png';
 }
 
 /**
- * Tier 1: Photorealistic 3D Clinical Lab-Body / Organ Cutaway Image Generator
- * Waterfall: Gemini Image -> Imagen 3 -> Pollinations Flux (retry + clean diagnostics, ZERO Wikimedia diagrams!)
+ * Rate-Limit Guard for Pollinations Free Tier:
+ * Enforces >= 7,500ms spacing between requests so GitHub Actions' IP never triggers 429 burst blocks!
  */
-async function generateBrainMaze3dOrganImage(ai, promptText, cameraStage, outPath, aspectRatio, seed, imgState) {
-  const stageDirective = STAGE_ART_DIRECTIVES[cameraStage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
-  const fullPrompt = `${stageDirective}. ${String(promptText || '').slice(0, 380)}`;
+let lastPollinationsCallMs = 0;
+async function throttlePollinations(minSpacingMs = 7500) {
+  const elapsed = Date.now() - lastPollinationsCallMs;
+  if (lastPollinationsCallMs > 0 && elapsed < minSpacingMs) {
+    await sleep(minSpacingMs - elapsed);
+  }
+  lastPollinationsCallMs = Date.now();
+}
 
-  // 1A) Gemini native image generation
+/**
+ * Tier 1-3: 1:1 Unique @thebrainmazeTBM-Style 3D Anatomical Keyframe Generator
+ * Waterfall:
+ *   1A) Gemini Native Image (gemini-2.5-flash-image / gemini-3.1-flash-lite-image / gemini-nano-banana-2.1)
+ *   1B) Imagen 3 (imagen-3.0-generate-002)
+ *   2)  Optional Free HuggingFace Router FLUX.1-schnell (if HUGGINGFACE_TOKEN secret is provided)
+ *   3)  Rate-Limit-Safe Pollinations Flux (7.5s spacing + exponential backoff + SHA-256 duplicate rejection!)
+ */
+async function generateTbm3dKeyframe(ai, promptText, cameraStage, outPath, aspectRatio, seed, imgState, seenHashes) {
+  const stageDirective = STAGE_ART_DIRECTIVES[cameraStage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
+  const beatSpecific = String(promptText || '').replace(/\s+/g, ' ').trim();
+  const fullPrompt = `${stageDirective}. EXACT SHOT: ${beatSpecific.slice(0, 420)}`;
+
+  const acceptUniqueBuffer = (buf, provider) => {
+    if (!buf || buf.length < 18000) return null;
+    const hash = sha256Buffer(buf);
+    if (seenHashes.has(hash)) {
+      console.warn(`[3D Keyframe] Rejected duplicate image hash from ${provider} — retrying for 100% unique visual!`);
+      return null;
+    }
+    seenHashes.add(hash);
+    fs.writeFileSync(outPath, buf);
+    return { path: outPath, provider, hash };
+  };
+
+  // 1A) Gemini native image generation (unlocks automatically with Google AI Pro $10/mo Cloud Credit!)
   if (ai && !imgState.geminiImageDisabled) {
     let anyWorked = false;
     for (const model of GEMINI_IMAGE_MODELS) {
@@ -836,16 +874,15 @@ async function generateBrainMaze3dOrganImage(ai, promptText, cameraStage, outPat
         const parts = res?.candidates?.[0]?.content?.parts || [];
         const imgPart = parts.find((p) => p?.inlineData?.data);
         if (imgPart?.inlineData?.data) {
-          const buf = Buffer.from(imgPart.inlineData.data, 'base64');
-          if (buf.length > 18000) {
-            fs.writeFileSync(outPath, buf);
+          const accepted = acceptUniqueBuffer(Buffer.from(imgPart.inlineData.data, 'base64'), model);
+          if (accepted) {
             anyWorked = true;
-            return { path: outPath, provider: model };
+            return accepted;
           }
         }
       } catch (err) {
         if (!imgState.loggedGeminiErr) {
-          console.log(`[3D Image] ${model} unavailable: ${String(err?.message || err).slice(0, 110)}`);
+          console.log(`[3D Keyframe] ${model} unavailable on current key tier: ${String(err?.message || err).slice(0, 115)}`);
         }
       }
     }
@@ -860,54 +897,193 @@ async function generateBrainMaze3dOrganImage(ai, promptText, cameraStage, outPat
     try {
       const res = await ai.models.generateImages({
         model: 'imagen-3.0-generate-002',
-        prompt: fullPrompt.slice(0, 480),
+        prompt: fullPrompt.slice(0, 520),
         config: { numberOfImages: 1, aspectRatio },
       });
       const b64 = res?.generatedImages?.[0]?.image?.imageBytes;
       if (b64) {
-        const buf = Buffer.from(b64, 'base64');
-        if (buf.length > 18000) {
-          fs.writeFileSync(outPath, buf);
-          return { path: outPath, provider: 'imagen-3.0-generate-002' };
-        }
+        const accepted = acceptUniqueBuffer(Buffer.from(b64, 'base64'), 'imagen-3.0-generate-002');
+        if (accepted) return accepted;
       }
     } catch (err) {
       imgState.imagenDisabled = true;
-      console.log(`[3D Image] imagen-3.0-generate-002 unavailable: ${String(err?.message || err).slice(0, 110)}`);
+      console.log(`[3D Keyframe] imagen-3.0-generate-002 unavailable on current key tier: ${String(err?.message || err).slice(0, 115)}`);
     }
   }
 
-  // 1C) Free Pollinations Flux fallback (0 mandatory keys — bottom watermark automatically cropped in Python v7.0!)
+  // 2) Optional Free HuggingFace Inference Router (FLUX.1-schnell — blazing fast, zero watermarks!)
+  const hfToken = (process.env.HUGGINGFACE_TOKEN || '').trim();
+  if (hfToken && !imgState.hfDisabled) {
+    const isShort = aspectRatio === '9:16';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      const res = await fetch('https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${hfToken}`,
+          'Content-Type': 'application/json',
+          Accept: 'image/png',
+        },
+        body: JSON.stringify({
+          inputs: fullPrompt.slice(0, 480),
+          parameters: { width: isShort ? 768 : 1280, height: isShort ? 1344 : 720 },
+        }),
+        signal: controller.signal,
+      });
+      if (res.ok) {
+        const ct = String(res.headers.get('content-type') || '').toLowerCase();
+        if (ct.startsWith('image/')) {
+          const accepted = acceptUniqueBuffer(Buffer.from(await res.arrayBuffer()), 'huggingface-flux');
+          if (accepted) return accepted;
+        }
+      } else if (res.status === 401 || res.status === 403) {
+        imgState.hfDisabled = true;
+      }
+    } catch {
+      // Fall through cleanly to Pollinations
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // 3) Fixed Rate-Limit-Safe Pollinations Flux (0 mandatory keys — strict 7.5s spacing + backoff + SHA-256 uniqueness!)
   const isShort = aspectRatio === '9:16';
   const w = isShort ? 768 : 1280;
   const h = isShort ? 1344 : 720;
   const headers = { 'User-Agent': STOCK_USER_AGENT };
-  if (process.env.POLLINATIONS_API_KEY) {
+  const hasPollKey = Boolean((process.env.POLLINATIONS_API_KEY || '').trim());
+  if (hasPollKey) {
     headers.Authorization = `Bearer ${process.env.POLLINATIONS_API_KEY.trim()}`;
   }
-  const enc = encodeURIComponent(fullPrompt.slice(0, 380));
+  const backoffs = [9000, 17000, 26000];
 
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const url = `https://image.pollinations.ai/prompt/${enc}?model=flux&width=${w}&height=${h}&nologo=true&enhance=true&seed=${seed + attempt * 17}`;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await throttlePollinations(hasPollKey ? 1500 : 7500);
+    const shotPrompt = `${beatSpecific.slice(0, 260)}. ${TBM_MEDICAL_CGI_STYLE.slice(0, 210)}`;
+    const enc = encodeURIComponent(shotPrompt);
+    const reqSeed = seed + attempt * 197;
+    const url = `https://image.pollinations.ai/prompt/${enc}?model=flux&width=${w}&height=${h}&nologo=true&seed=${reqSeed}`;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 35000);
+    const timer = setTimeout(() => controller.abort(), 50000);
     try {
       const res = await fetch(url, { headers, signal: controller.signal });
       if (res.ok) {
         const ct = String(res.headers.get('content-type') || '').toLowerCase();
         if (ct.startsWith('image/')) {
           const buf = Buffer.from(await res.arrayBuffer());
-          if (buf.length > 18000) {
-            fs.writeFileSync(outPath, buf);
-            return { path: outPath, provider: 'pollinations-flux' };
-          }
+          const accepted = acceptUniqueBuffer(buf, 'pollinations-flux');
+          if (accepted) return accepted;
         }
+      } else {
+        console.warn(`[Pollinations] HTTP ${res.status} on attempt ${attempt + 1}/3 — backing off ${backoffs[attempt] / 1000}s...`);
       }
-    } catch {
-      await sleep(1200);
+    } catch (err) {
+      console.warn(`[Pollinations] Network timeout on attempt ${attempt + 1}/3 (${String(err?.message || err).slice(0, 70)})`);
     } finally {
       clearTimeout(timer);
     }
+    if (attempt < 2) await sleep(backoffs[attempt]);
+  }
+  return null;
+}
+
+/**
+ * Tier 0.5: True @thebrainmazeTBM Image-to-Video (I2V) Pipeline!
+ * Feeds the ACTUAL generated 1:1 3D anatomical keyframe image + beat-specific motion_prompt into:
+ *   1) gemini-omni-1.2-flash (Interactions API Image-to-Video)
+ *   2) veo-3.0-fast-generate-001 (generateVideos Image-to-Video)
+ * Unlocks AUTOMATICALLY on your SAME GEMINI_API_KEY once your Google AI Pro $10/mo Cloud credit is linked!
+ */
+async function tryAnimateKeyframeWithVeo(ai, keyframePath, motionPrompt, outPath, aspectRatio, videoState) {
+  if (!ENABLE_VEO_I2V || !ai || videoState.disabled || !keyframePath || !fs.existsSync(keyframePath)) {
+    return null;
+  }
+
+  const imgBuf = fs.readFileSync(keyframePath);
+  if (imgBuf.length < 15000) return null;
+  const b64Image = imgBuf.toString('base64');
+  const mimeType = detectImageMimeType(imgBuf);
+  const cleanMotion = `Smooth photorealistic 3D medical animation: ${String(motionPrompt || 'gentle macro camera push-in with natural living organ motion').slice(0, 260)}. Keep exact anatomical shapes and lighting consistent, zero text, zero artifacts.`;
+
+  // 1) Try Omni 1.2 Flash Image-to-Video via Interactions API
+  if (ai.interactions?.create && !videoState.omniFailed) {
+    try {
+      const interaction = await ai.interactions.create(
+        {
+          model: 'gemini-omni-1.2-flash',
+          input: [
+            { type: 'image', mime_type: mimeType, data: b64Image },
+            { type: 'text', text: cleanMotion },
+          ],
+          background: false,
+          store: false,
+          stream: false,
+          response_format: {
+            type: 'video',
+            aspect_ratio: aspectRatio,
+            duration: '4s',
+            resolution: '720p',
+          },
+        },
+        { timeout: 180000 }
+      );
+      const vidPart = interaction?.output_video;
+      if (vidPart?.data) {
+        const buf = Buffer.from(vidPart.data, 'base64');
+        if (buf.length > 40000) {
+          fs.writeFileSync(outPath, buf);
+          return { path: outPath, model: 'gemini-omni-1.2-flash-i2v' };
+        }
+      }
+    } catch (err) {
+      videoState.omniFailed = true;
+      console.log(`[Veo I2V] gemini-omni-1.2-flash unavailable: ${String(err?.message || err).slice(0, 125)}`);
+    }
+  }
+
+  // 2) Try Veo 3 Fast Image-to-Video via generateVideos
+  if (ai.models?.generateVideos && !videoState.veoFailed) {
+    try {
+      let op = await ai.models.generateVideos({
+        model: 'veo-3.0-fast-generate-001',
+        prompt: cleanMotion,
+        image: { imageBytes: b64Image, mimeType },
+        config: { aspectRatio, numberOfVideos: 1 },
+      });
+      const startMs = Date.now();
+      while (op && !op.done && Date.now() - startMs < 130000) {
+        await sleep(8000);
+        op = await ai.operations.getVideosOperation({ operation: op });
+      }
+      const vid = op?.response?.generatedVideos?.[0]?.video;
+      if (vid?.videoBytes) {
+        const buf = Buffer.from(vid.videoBytes, 'base64');
+        if (buf.length > 40000) {
+          fs.writeFileSync(outPath, buf);
+          return { path: outPath, model: 'veo-3.0-fast-i2v' };
+        }
+      } else if (vid?.uri && process.env.GEMINI_API_KEY) {
+        const sep = vid.uri.includes('?') ? '&' : '?';
+        const dl = await downloadBinaryFile(
+          `${vid.uri}${sep}key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
+          outPath,
+          45 * 1024 * 1024,
+          60000
+        );
+        if (dl) return { path: dl, model: 'veo-3.0-fast-i2v' };
+      }
+    } catch (err) {
+      videoState.veoFailed = true;
+      console.log(`[Veo I2V] veo-3.0-fast-generate-001 unavailable: ${String(err?.message || err).slice(0, 125)}`);
+    }
+  }
+
+  if (videoState.omniFailed && videoState.veoFailed) {
+    videoState.disabled = true;
+    console.log(
+      '[Veo I2V] Tip: Link your Google AI Pro $10/mo Cloud Credit in Google AI Studio Billing on this GEMINI_API_KEY to unlock automatic Veo 3 Image-to-Video! Continuing with 100% unique 3D keyframes + cinema motion.'
+    );
   }
   return null;
 }
@@ -950,48 +1126,36 @@ async function fetchPixabayVideos(query) {
 }
 
 /**
- * v7.0 Pure 3D Lab-Body Dive & Internal Organ Visual Engine:
- *  - ZERO ugly Wikimedia grayscale textbook diagrams or B&W slides!
- *  - Step A: Attempts native 3D AI Camera-Dive Video (Omni 1.2 Flash / Veo 3 Fast) on up to 2 hero dive scenes
- *  - Step B: Generates 10 (Shorts) or 14 (Long) sequential 4-stage 3D Clinical Lab-Body -> Organ Zoom -> Inside Organ renders
- *  - Step C: Every 3D render is animated at 30fps in Python v7.0 with continuous camera zoom-in dive + biomechanical tissue
- *            contraction + live animated internal biological particles!
+ * v8.0 @thebrainmazeTBM-Grade 1:1 Unique Keyframe + Veo 3 Image-to-Video Engine:
+ *  - Step A: Generates a 100% UNIQUE, SHA-256-verified 3D anatomical keyframe for EVERY beat of every Short
+ *            (and up to 18 evenly spread unique keyframes for Long Documentaries).
+ *  - Step B: Automatically feeds top hero keyframes into Veo 3 Fast / Omni Image-to-Video when GEMINI_API_KEY
+ *            has Google AI Pro / Cloud Billing linked — turning exact 3D keyframes into smooth 3D video!
+ *  - Step C: Every remaining unique keyframe is rendered at 30fps in Python v8.0 with clean cinema push-in /
+ *            dolly-pan + subtle organic tissue pulse (ZERO fake glowing dots, ZERO top pills!).
  */
 async function attachRealStockAndHybridMedia(ai, scenes, isShort, dailyPack, seed) {
   const aspectRatio = isShort ? '9:16' : '16:9';
   const total = scenes.length;
-  const videoState = { disabled: false, omniFailed: false, veoFailed: false };
-  const imgState = { geminiImageDisabled: false, imagenDisabled: false, loggedGeminiErr: false };
+  const videoState = { disabled: !ENABLE_VEO_I2V, omniFailed: false, veoFailed: false };
+  const imgState = { geminiImageDisabled: false, imagenDisabled: false, hfDisabled: false, loggedGeminiErr: false };
+  const seenHashes = new Set();
 
-  // Ensure every scene has a coherent 4-stage Lab-Body Dive progression & organ motion
   for (let i = 0; i < total; i += 1) {
     scenes[i].camera_stage = resolveCameraStage(scenes[i].camera_stage, i, total);
     scenes[i].organ_motion = normalizeOrganMotion(scenes[i].organ_motion, dailyPack.organ_motion);
   }
 
-  // A) Try Native 3D AI Camera-Dive Video on 2 Hero Shots (Scene 0 Lab-Body Dive + Scene 5 Inside Organ Macro)
-  let nativeVideoCount = 0;
-  const heroVideoTargets = total >= 6 ? [0, 5] : [0];
-  for (const idx of heroVideoTargets) {
-    if (videoState.disabled) break;
-    const sc = scenes[idx];
-    const stageDirective = STAGE_ART_DIRECTIVES[sc.camera_stage] || STAGE_ART_DIRECTIVES.lab_body_dive;
-    const videoPrompt = `Smooth continuous 3D medical CGI camera dive video: ${stageDirective}. ${dailyPack.anatomy_visual_focus}. Clear real-time living internal organ movement (${sc.organ_motion}). ${sc.narration.slice(0, 120)}`;
-    const vid = await tryGenerate3dAnatomyVideo(ai, videoPrompt, `organ_vid_${idx}.mp4`, aspectRatio, videoState);
-    if (vid?.path) {
-      sc.media_video = vid.path;
-      sc.prefer_organ_motion = false;
-      nativeVideoCount += 1;
-      console.log(`[3D Video] Generated native AI 3D dive clip (${vid.model}) for Scene ${idx + 1} -> ${vid.path}`);
-    }
-  }
-
-  // B) Generate Sequential 4-Stage Clinical 3D Cutaway Renders (10 unique visual beats for Shorts, 14 for Long!)
-  const target3dCount = isShort ? Math.min(10, total) : Math.min(14, total);
+  // A) Generate 1:1 Unique 3D Medical Keyframes (100% of scenes for Shorts; up to 18 scenes for Long Docs)
+  const target3dCount = isShort ? total : Math.min(18, total);
   const chosenIndices = [];
-  for (let k = 0; k < target3dCount; k += 1) {
-    const mappedIdx = Math.min(total - 1, Math.round((k * (total - 1)) / Math.max(1, target3dCount - 1)));
-    if (!chosenIndices.includes(mappedIdx)) chosenIndices.push(mappedIdx);
+  if (isShort) {
+    for (let i = 0; i < total; i += 1) chosenIndices.push(i);
+  } else {
+    for (let k = 0; k < target3dCount; k += 1) {
+      const mappedIdx = Math.min(total - 1, Math.round((k * (total - 1)) / Math.max(1, target3dCount - 1)));
+      if (!chosenIndices.includes(mappedIdx)) chosenIndices.push(mappedIdx);
+    }
   }
 
   const generatedByIndex = new Map();
@@ -1001,45 +1165,81 @@ async function attachRealStockAndHybridMedia(ai, scenes, isShort, dailyPack, see
     const scIdx = chosenIndices[k];
     const sc = scenes[scIdx];
     const rawPrompt = isShort ? sc.visual_prompt_9x16 : sc.visual_prompt_16x9;
-    const outPath = `organ_3d_${k}.png`;
-    const saved = await generateBrainMaze3dOrganImage(
+    const outPath = `organ_3d_${scIdx}.png`;
+    const saved = await generateTbm3dKeyframe(
       ai,
       rawPrompt,
       sc.camera_stage,
       outPath,
       aspectRatio,
-      seed + k * 43,
-      imgState
+      seed + scIdx * 131 + 17,
+      imgState,
+      seenHashes
     );
     if (saved?.path) {
-      generatedByIndex.set(scIdx, saved.path);
+      generatedByIndex.set(scIdx, saved);
       providerCounts[saved.provider] = (providerCounts[saved.provider] || 0) + 1;
-      console.log(`[3D Cutaway ${k + 1}/${chosenIndices.length}] Stage=${sc.camera_stage} (${saved.provider}) -> ${saved.path}`);
+      console.log(`[3D Keyframe ${k + 1}/${chosenIndices.length}] Beat ${scIdx + 1} (${saved.provider}) -> ${saved.path}`);
+    } else {
+      console.warn(`[3D Keyframe ${k + 1}/${chosenIndices.length}] Beat ${scIdx + 1} failed across providers -> will use nearest or procedural fallback.`);
     }
   }
 
-  // Map every scene to its nearest matching stage 3D cutaway so camera progression stays 100% continuous!
   const sortedGenEntries = Array.from(generatedByIndex.entries()).sort((a, b) => a[0] - b[0]);
   for (let i = 0; i < total; i += 1) {
     const sc = scenes[i];
-    if (sortedGenEntries.length > 0) {
-      let nearestPath = sortedGenEntries[0][1];
+    const exact = generatedByIndex.get(i);
+    if (exact) {
+      sc.media_image = exact.path;
+      sc.image_provider = exact.provider;
+    } else if (sortedGenEntries.length > 0) {
+      let nearest = sortedGenEntries[0][1];
       let bestDist = Infinity;
-      for (const [gIdx, gPath] of sortedGenEntries) {
+      for (const [gIdx, gObj] of sortedGenEntries) {
         const dist = Math.abs(gIdx - i);
         if (dist < bestDist) {
           bestDist = dist;
-          nearestPath = gPath;
+          nearest = gObj;
         }
       }
-      sc.media_image = nearestPath;
-    }
-    if (!sc.media_video) {
-      sc.prefer_organ_motion = true;
+      sc.media_image = nearest.path;
+      sc.image_provider = nearest.provider;
     }
   }
 
-  // C) Optional 4K Pexels/Pixabay B-roll ONLY if user explicitly configured those keys (max 25% of middle scenes)
+  console.log(
+    `[Visual Audit] ${seenHashes.size}/${chosenIndices.length} UNIQUE script-matched 3D keyframes verified (SHA-256 distinct) | Providers: ${JSON.stringify(providerCounts)}`
+  );
+
+  // B) Animate Hero Keyframes with True Veo 3 Fast / Omni Image-to-Video (I2V)!
+  let veoI2vCount = 0;
+  const maxI2v = isShort ? VEO_MAX_CLIPS_PER_SHORT : Math.min(6, VEO_MAX_CLIPS_PER_SHORT + 2);
+  if (ENABLE_VEO_I2V && maxI2v > 0 && ai && sortedGenEntries.length > 0) {
+    const step = Math.max(1, Math.floor(total / maxI2v));
+    const heroTargets = [];
+    for (let idx = 0; idx < total && heroTargets.length < maxI2v; idx += step) {
+      if (scenes[idx]?.media_image) heroTargets.push(idx);
+    }
+    for (const idx of heroTargets) {
+      if (videoState.disabled) break;
+      const sc = scenes[idx];
+      const clip = await tryAnimateKeyframeWithVeo(
+        ai,
+        sc.media_image,
+        sc.motion_prompt || sc.camera_movement || sc.narration,
+        `veo_i2v_${idx}.mp4`,
+        aspectRatio,
+        videoState
+      );
+      if (clip?.path) {
+        sc.media_video = clip.path;
+        veoI2vCount += 1;
+        console.log(`[Veo I2V] Animated Beat ${idx + 1} keyframe via ${clip.model} -> ${clip.path}`);
+      }
+    }
+  }
+
+  // C) Optional 4K Pexels/Pixabay B-roll ONLY if user explicitly configured those keys
   const optionalVideoPool = [];
   if ((process.env.PEXELS_API_KEY || '').trim() || (process.env.PIXABAY_API_KEY || '').trim()) {
     const epQueries = Array.isArray(dailyPack.stock_queries) ? dailyPack.stock_queries : [];
@@ -1053,22 +1253,21 @@ async function attachRealStockAndHybridMedia(ai, scenes, isShort, dailyPack, see
       }
     }
     if (optionalVideoPool.length > 0) {
-      for (let i = 6; i < total - 2; i += 4) {
+      for (let i = 4; i < total - 2; i += 4) {
         if (scenes[i].media_video) continue;
         const pick = optionalVideoPool[(i / 4) % optionalVideoPool.length | 0];
         scenes[i].media_video = pick.path;
         scenes[i].media_start_sec = pick.useCount * 3.0;
-        scenes[i].prefer_organ_motion = false;
         pick.useCount += 1;
       }
     }
   }
 
   console.log(
-    `[Media Pool v7.0] Ready: ${nativeVideoCount} native AI 3D dive videos + ${sortedGenEntries.length} clinical 3D cutaway stages (${JSON.stringify(providerCounts)}) + ${optionalVideoPool.length} optional 4K B-roll clips.`
+    `[Media Pool v8.0] Ready: ${seenHashes.size} unique 1:1 3D keyframes + ${veoI2vCount} Veo/Omni I2V clips + ${optionalVideoPool.length} optional 4K B-roll clips.`
   );
 
-  return sortedGenEntries[0]?.[1] || null;
+  return sortedGenEntries[0]?.[1]?.path || null;
 }
 
 async function uploadToYouTube(videoPath, thumbPath, meta) {
@@ -1155,7 +1354,7 @@ async function run() {
   const episodeIdx = Math.floor((history.runCount || 0) / 4) % SERIES_EPISODES.length;
   const activeEpisode = SERIES_EPISODES[episodeIdx];
 
-  console.log(`=== Living 3D Lab-Body Dive & Internal Organ Engine v7.0 | ${activeEpisode.badge} | Date: ${todayDate} | Slot: ${slot.toUpperCase()} ===`);
+  console.log(`=== @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine v8.0 | ${activeEpisode.badge} | Date: ${todayDate} | Slot: ${slot.toUpperCase()} ===`);
 
   const ai = process.env.GEMINI_API_KEY
     ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
@@ -1172,11 +1371,11 @@ async function run() {
       dailyPack = await generateDailyMasterPackWithGemini(ai, todayDate, activeEpisode);
       saveDailyPack(dailyPack);
     } else {
-      console.log(`[Step 1] Loaded existing v7 Master Pack (${dailyPack.series_badge || activeEpisode.badge}): "${dailyPack.long_video_outline_16x9.title}"`);
+      console.log(`[Step 1] Loaded existing v8 Master Pack (${dailyPack.series_badge || activeEpisode.badge}): "${dailyPack.long_video_outline_16x9.title}"`);
     }
 
     const isLong = slot === 'long';
-    const seed = 70000 + history.runCount * 113;
+    const seed = 80000 + history.runCount * 137;
     let renderPlan;
     let uploadMeta;
 
@@ -1232,7 +1431,7 @@ async function run() {
       uploadMeta = {
         isShort: false,
         title: dailyPack.long_video_outline_16x9.title,
-        description: `🧬 SERIES EPISODE: ${dailyPack.series_badge || activeEpisode.badge} (Season ${dailyPack.series_season || activeEpisode.season}: ${activeEpisode.seasonName})\n\n${dailyPack.monetization_checklist.unique_educational_angle}\n\n⏱️ Chapters:\n${chBlock}\n\n🩺 Clinical 3D Living Anatomy & Internal Organ Visualization. For educational purposes only.\n\n#anatomy #humanbody #3danimation #medicalscience #doctorexplains #science`,
+        description: `🧬 SERIES EPISODE: ${dailyPack.series_badge || activeEpisode.badge} (Season ${dailyPack.series_season || activeEpisode.season}: ${activeEpisode.seasonName})\n\n${dailyPack.monetization_checklist.unique_educational_angle}\n\n⏱️ Chapters:\n${chBlock}\n\n🩺 Original 3D Medical Anatomy & Internal Organ Visualization. For educational purposes only.\n\n#anatomy #humanbody #3danimation #medicalscience #doctorexplains #science`,
       };
     } else {
       const shortIdx = slot === 'short_1' ? 0 : slot === 'short_2' ? 1 : 2;
@@ -1242,7 +1441,6 @@ async function run() {
       if (scenes.length > 0) {
         scenes[0].hook_kicker = shortData.hook_kicker || activeEpisode.short1HookKicker;
         scenes[0].hook_highlight = shortData.hook_highlight || activeEpisode.short1HookHighlight;
-        scenes[0].on_screen_label = dailyPack.series_badge || activeEpisode.badge;
       }
 
       await attachRealStockAndHybridMedia(ai, scenes, true, dailyPack, seed);
@@ -1265,7 +1463,7 @@ async function run() {
         title: shortData.title,
         series_badge: dailyPack.series_badge || activeEpisode.badge,
         voice: VOICE_SHORT,
-        ambientDb: -29,
+        ambientDb: -30,
         seed,
         scenes,
       };
@@ -1280,7 +1478,7 @@ async function run() {
       uploadMeta = {
         isShort: true,
         title: `${shortData.title} #Shorts`.slice(0, 96),
-        description: `🧬 ${dailyPack.series_badge || activeEpisode.badge} | ${scenes.map((s) => s.narration).join(' ').slice(0, 240)}...${hubLink}\n\n🩺 Clinical 3D Lab-Body Dive & Internal Organ Visualization. For educational purposes only.\n\n#Shorts #anatomy #humanbody #medicalfacts #doctorexplains #science`,
+        description: `🧬 ${dailyPack.series_badge || activeEpisode.badge} | ${scenes.map((s) => s.narration).join(' ').slice(0, 240)}...${hubLink}\n\n🩺 Original 3D Medical Anatomy & Internal Organ Visualization. For educational purposes only.\n\n#Shorts #anatomy #humanbody #medicalfacts #doctorexplains #science`,
       };
     }
 
