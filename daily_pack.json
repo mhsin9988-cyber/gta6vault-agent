@@ -1,76 +1,79 @@
 {
+  "pack_version": 5,
   "daily_date": "2026-12-03",
-  "main_hub_topic": "What Actually Happens Inside Your Body During 24 Hours Without Sleep",
-  "independent_viral_topic": "What Happens If You Fall Into the Mariana Trench Without a Submarine",
+  "domain": "human-biology",
+  "short3_domain": "microscopic-worlds",
+  "main_hub_topic": "Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach",
+  "independent_viral_topic": "What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "Original 3D micro/macro visualization of What Actually Happens Inside Your Body During 24 Hours Without Sleep with zero recycled sentences or clips."
+    "unique_educational_angle": "Doctor-perspective clinical and real-footage explanation of Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach with zero recycled sentences."
   },
   "long_video_outline_16x9": {
-    "title": "What Actually Happens Inside Your Body During 24 Hours Without S",
-    "thumbnail_prompt": "Dramatic split-frame 3D scientific macro visualization of What Actually Happens Inside Your Body During 24 Hours Without Sleep, glowing microscopic detail against dark rim-lit cosmos. Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.",
+    "title": "Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stoma",
+    "thumbnail_prompt": "Real-life high-contrast medical & scientific documentary thumbnail visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach, dramatic clinical lighting. Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.",
     "estimated_duration_minutes": 9.2,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The First Micro-Second Trigger",
+        "chapter_title": "The Clinical Baseline & First Warning Signs",
         "key_scientific_points": [
-          "Initial physical threshold",
-          "Cellular cascade onset",
-          "Immediate telemetry metrics"
+          "Measured physiological threshold",
+          "Real-time scan & lab indicators",
+          "Initial cellular cascade"
         ],
-        "open_loop_transition": "Yet the real danger does not begin on the surface—it begins inside the microscopic core."
+        "open_loop_transition": "Yet the most dramatic changes never show up on the surface—they erupt inside your cells."
       },
       {
         "chapter_number": 2,
-        "chapter_title": "Inside the Cellular Battlefield",
+        "chapter_title": "Under the 1,000x Microscope",
         "key_scientific_points": [
-          "100,000x magnification mechanics",
-          "Protein & membrane deformation",
-          "Biochemical defense response"
+          "Live microscopic cell behavior",
+          "Protein & membrane stress response",
+          "Biochemical defense cascade"
         ],
-        "open_loop_transition": "Just when your body thinks it has stabilized the crisis, an invisible chemical surge flips the switch."
+        "open_loop_transition": "Just when your body tries to compensate, an invisible chemical surge flips the switch."
       },
       {
         "chapter_number": 3,
-        "chapter_title": "The Hidden Chemical Cascade",
+        "chapter_title": "The Hidden Hormonal & Vascular Surge",
         "key_scientific_points": [
-          "Hormonal and molecular shifts",
-          "Fluid dynamics under stress",
-          "Energy depletion curve"
+          "Bloodstream & cardiovascular strain",
+          "Fluid dynamics under clinical stress",
+          "Cellular energy depletion"
         ],
-        "open_loop_transition": "And what happens to the central control network next defies everyday intuition."
+        "open_loop_transition": "And what clinicians observe inside the central control network next changes everything."
       },
       {
         "chapter_number": 4,
-        "chapter_title": "Critical Threshold & System Strain",
+        "chapter_title": "Peak Stress & System Breakdown",
         "key_scientific_points": [
-          "Peak physical limit numbers",
-          "Micro-scale structural failure",
+          "Critical physiological limits",
+          "Micro-scale structural fatigue",
           "Emergency biological bypass"
         ],
-        "open_loop_transition": "Only one astonishing evolutionary safeguard stands between survival and total collapse."
+        "open_loop_transition": "Only one remarkable built-in defense stands between crisis and permanent damage."
       },
       {
         "chapter_number": 5,
-        "chapter_title": "The Microscopic Survival Shield",
+        "chapter_title": "Your Body Built-In Repair Mechanism",
         "key_scientific_points": [
-          "Molecular repair mechanism",
-          "Adaptive physics at nanometer scale",
-          "Verified lab observations"
+          "Molecular cleanup & regeneration",
+          "Verified clinical trial evidence",
+          "Protective cellular adaptations"
         ],
-        "open_loop_transition": "Wait until you see what happens in the final stage when the entire system resets."
+        "open_loop_transition": "Wait until you see what happens in the final phase when full recovery kicks in."
       },
       {
         "chapter_number": 6,
-        "chapter_title": "Recovery, Reset & Macro Impact",
+        "chapter_title": "Doctor Protocol: Recovery & Takeaway",
         "key_scientific_points": [
-          "Full biological restoration",
-          "Long-term structural resilience",
-          "Key scientific takeaway"
+          "Evidence-based recovery timeline",
+          "Long-term organ resilience",
+          "Actionable clinical summary"
         ],
-        "open_loop_transition": "Science proves the smallest invisible scales control everything we experience."
+        "open_loop_transition": "Real medical science proves the smallest invisible mechanisms control everything we feel."
       }
     ]
   },
@@ -78,143 +81,158 @@
     {
       "short_number": 1,
       "type": "spinoff_linked_to_long",
-      "title": "Inside What Actually Happens Inside Your Body",
-      "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1 (\"Right now...\")",
-      "full_voiceover": "Right now your brain literally begins eating tiny pieces of its own wiring. Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive. Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris. Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead. At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons. Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside. Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication. Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls. Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat. Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night. Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel. Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open. Every single organ enters silent emergency conservation mode waiting for one deep REM cycle. Even a single night of total sleep loss leaves measurable microscopic scars on neural speed. And if you push past twenty-four straight hours without closing your eyes—",
+      "title": "Doctor Explains: Why Stomach Acid Never Burns You",
+      "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
+      "full_voiceover": "As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own wiring. On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive. During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses. When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections. Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways. Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake. By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit. Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress. At the exact same time, blood flow to your logical prefrontal cortex drops measurably. Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pressure. Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy. Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex. Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode. Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits. Yet push past twenty-four hours without closing your eyes and—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "Right now your brain literally begins eating tiny pieces of its own wiring.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Right now your brain literally begins eating tiny pieces of its own wiring., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "24 Hours Awake",
+          "narration": "As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own wiring.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own w. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Clinical Alert · 24h",
           "sfx_cue": "sharp synaptic spark"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "100,000x Magnification",
+          "narration": "On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive.",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Astrocytes Active",
           "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Deep Sleep Phase",
+          "narration": "During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Deep Sleep Repair",
           "sfx_cue": "soft liquid hum"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Synaptic Phagocytosis",
-          "sfx_cue": "micro crunch pulse"
+          "narration": "When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections.",
+          "stock_video_query": "cell division mitosis",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Synaptic Pruning",
+          "sfx_cue": "subtle transition whoosh"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Amyloid Spike +42%",
+          "narration": "Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Beta-Amyloid +42%",
           "sfx_cue": "tense sub-bass rise"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Glymphatic Flow: Offline",
+          "narration": "Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Glymphatic Rinse: Off",
           "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit.",
+          "stock_video_query": "hospital surgery",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
           "on_screen_label": "0.05% BAC Equivalent",
           "sfx_cue": "heavy heartbeat thump"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Cortisol +38%",
-          "sfx_cue": "cardiac pulse"
-        },
-        {
-          "scene_id": 9,
-          "duration_seconds": 2.7,
-          "narration": "Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
           "on_screen_label": "Amygdala +60% Active",
           "sfx_cue": "deep sub-bass impact"
         },
         {
+          "scene_id": 9,
+          "duration_seconds": 2.7,
+          "narration": "At the exact same time, blood flow to your logical prefrontal cortex drops measurably.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: At the exact same time, blood flow to your logical prefrontal cortex drops measurably. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Prefrontal Drop",
+          "sfx_cue": "fast whoosh"
+        },
+        {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "NK Immune Cells -70%",
-          "sfx_cue": "urgent sonar ping"
+          "narration": "Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pressure.",
+          "stock_video_query": "heart beating anatomy",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pr. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Cortisol +38%",
+          "sfx_cue": "cardiac pulse"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "36.4°C Core Dip",
-          "sfx_cue": "fast whoosh"
+          "narration": "Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Glucose Dip -14%",
+          "sfx_cue": "subtle transition whoosh"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
+          "narration": "Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
           "on_screen_label": "3-Second Microsleep",
           "sfx_cue": "electric static cut"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Every single organ enters silent emergency conservation mode waiting for one deep REM cycle.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Every single organ enters silent emergency conservation mode waiting for one deep REM cycle., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Emergency Mode",
+          "narration": "Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode.",
+          "stock_video_query": "heart beating anatomy",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Sympathetic Surge",
           "sfx_cue": "double heartbeat"
         },
         {
           "scene_id": 14,
           "duration_seconds": 2.7,
-          "narration": "Even a single night of total sleep loss leaves measurable microscopic scars on neural speed.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: Even a single night of total sleep loss leaves measurable microscopic scars on neural speed., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Neural Latency +310ms",
+          "narration": "Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits.",
+          "stock_video_query": "hospital surgery",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Recovery Window",
           "sfx_cue": "crisp transition whoosh"
         },
         {
           "scene_id": 15,
           "duration_seconds": 2.7,
-          "narration": "And if you push past twenty-four straight hours without closing your eyes—",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep: And if you push past twenty-four straight hours without closing your eyes—, bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Seamless Loop Bridge",
+          "narration": "Yet push past twenty-four hours without closing your eyes and—",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Yet push past twenty-four hours without closing your eyes and—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Seamless Loop",
           "sfx_cue": "fast whoosh"
         }
       ]
@@ -222,143 +240,148 @@
     {
       "short_number": 2,
       "type": "spinoff_linked_to_long",
-      "title": "Hidden Fact: What Actually Happens Inside Your",
-      "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1 (\"At this exact second...\")",
-      "full_voiceover": "At this exact second your brain literally begins eating tiny pieces of its own wiring. Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive. Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris. Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead. At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons. Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside. Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication. Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls. Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat. Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night. Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel. Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open. Every single organ enters silent emergency conservation mode waiting for one deep REM cycle. Even a single night of total sleep loss leaves measurable microscopic scars on neural speed. And if you push past twenty-four straight hours without closing your eyes—",
+      "title": "How Your Gut Rebuilds Its Lining Every 3 Days",
+      "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
+      "full_voiceover": "Look under a live microscope after one sleepless night and your immune army drops by seventy percent. Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells. In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overnight. Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins. Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly. Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream. Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress. Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely. Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep. Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep. Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss. Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved. Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength. Because every single time you trade deep sleep for late-night scrolling—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "At this exact second your brain literally begins eating tiny pieces of its own wiring.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: At this exact second your brain literally begins eating tiny pieces of its own wiring., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "24 Hours Awake",
-          "sfx_cue": "sharp synaptic spark"
+          "narration": "Look under a live microscope after one sleepless night and your immune army drops by seventy percent.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Look under a live microscope after one sleepless night and your immune army drops by seventy percent. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "NK Cells -70%",
+          "sfx_cue": "urgent sonar ping"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Inside your prefrontal cortex, microscopic cleaner cells called astrocytes switch into overdrive., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "100,000x Magnification",
+          "narration": "Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells.",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "1,000x Live Blood",
           "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Normally during deep sleep, these star-shaped cells gently prune away worn-out cellular debris., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Deep Sleep Phase",
-          "sfx_cue": "soft liquid hum"
+          "narration": "In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overnight.",
+          "stock_video_query": "hospital surgery",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overni. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "4-Hour Sleep Study",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Without sleep, they stay hyperactive and start chewing through healthy synaptic connections instead., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Synaptic Phagocytosis",
-          "sfx_cue": "micro crunch pulse"
+          "narration": "Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins.",
+          "stock_video_query": "cell division mitosis",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "T-Cell Integrins",
+          "sfx_cue": "subtle transition whoosh"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: At the same time, toxic beta-amyloid proteins flood the dark spaces between your firing neurons., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Amyloid Spike +42%",
-          "sfx_cue": "tense sub-bass rise"
+          "narration": "Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Target Lock Active",
+          "sfx_cue": "crisp sonar ping"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Your cerebrospinal fluid wash cycle shuts down completely, leaving metabolic waste trapped inside., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Glymphatic Flow: Offline",
-          "sfx_cue": "liquid bubbling"
+          "narration": "Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream.",
+          "stock_video_query": "heart beating anatomy",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Adrenaline Block",
+          "sfx_cue": "tense sub-bass rise"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Just eighteen hours awake drops your reaction speed to the exact level of legal intoxication., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "0.05% BAC Equivalent",
-          "sfx_cue": "heavy heartbeat thump"
+          "narration": "Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "IL-6 Inflammation",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Inside your bloodstream, stress hormone cortisol surges rapidly, narrowing delicate arterial walls., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Cortisol +38%",
-          "sfx_cue": "cardiac pulse"
+          "narration": "Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely.",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Neutrophil Spike",
+          "sfx_cue": "fast whoosh"
         },
         {
           "scene_id": 9,
           "duration_seconds": 2.7,
-          "narration": "Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Your amygdala—the brain fear center—becomes sixty percent more reactive to every tiny threat., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Amygdala +60% Active",
-          "sfx_cue": "deep sub-bass impact"
+          "narration": "Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep.",
+          "stock_video_query": "hospital surgery",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Antibody Drop -50%",
+          "sfx_cue": "heavy heartbeat thump"
         },
         {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Meanwhile, your natural killer immune cells plummet by nearly seventy percent in a single night., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "NK Immune Cells -70%",
-          "sfx_cue": "urgent sonar ping"
+          "narration": "Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep.",
+          "stock_video_query": "cell division mitosis",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Repair Hormone Low",
+          "sfx_cue": "subtle transition whoosh"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Your body temperature dips while glucose metabolism slows, leaving every cell starving for clean fuel., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "36.4°C Core Dip",
-          "sfx_cue": "fast whoosh"
+          "narration": "Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Gut Barrier Stress",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Microsleeps lasting three seconds hijack your visual cortex even while your eyes remain wide open., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "3-Second Microsleep",
-          "sfx_cue": "electric static cut"
+          "narration": "Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved.",
+          "stock_video_query": "hospital surgery",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Clinical Takeaway",
+          "sfx_cue": "soft ambient chime"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Every single organ enters silent emergency conservation mode waiting for one deep REM cycle.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Every single organ enters silent emergency conservation mode waiting for one deep REM cycle., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Emergency Mode",
-          "sfx_cue": "double heartbeat"
+          "narration": "Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength.",
+          "stock_video_query": "heart beating anatomy",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "7–9 Hours Optimal",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 14,
           "duration_seconds": 2.7,
-          "narration": "Even a single night of total sleep loss leaves measurable microscopic scars on neural speed.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: Even a single night of total sleep loss leaves measurable microscopic scars on neural speed., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Neural Latency +310ms",
-          "sfx_cue": "crisp transition whoosh"
-        },
-        {
-          "scene_id": 15,
-          "duration_seconds": 2.7,
-          "narration": "And if you push past twenty-four straight hours without closing your eyes—",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Actually Happens Inside Your Body During 24 Hours Without Sleep cellular immunity: And if you push past twenty-four straight hours without closing your eyes—, bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Seamless Loop Bridge",
+          "narration": "Because every single time you trade deep sleep for late-night scrolling—",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Because every single time you trade deep sleep for late-night scrolling—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Seamless Loop",
           "sfx_cue": "fast whoosh"
         }
       ]
@@ -366,143 +389,158 @@
     {
       "short_number": 3,
       "type": "independent_viral",
-      "title": "What Happens If You Fall Into the Mariana Trench",
-      "loop_bridge": "Ends mid-clause (\"...that—\") looping into Word 1 (\"In one second...\")",
-      "full_voiceover": "In one second your lungs collapse to the size of two golf balls in less than one second. At the bottom of the Mariana Trench, crushing water pressure hits 1,086 atmospheres. That feels like balancing fifty fully loaded jumbo jets directly onto your chest. Sunlight completely vanishes past one thousand meters, plunging you into permanent zero-light blackness. Water temperature drops to a freezing one degree Celsius, yet never freezes solid under this weight. Within milliseconds, every air pocket inside your sinuses and inner ears violently implodes inward. Yet surprisingly, your bones and solid muscles do not shatter like glass at all. Because human tissue is mostly incompressible liquid water, your skeleton stays weirdly intact. Instead, extreme pressure forces cell membranes to freeze into rigid waxy crystals. Your nerve signals slow down and stall as ion channels jam shut across every neuron. Meanwhile, eerie translucent snailfish glide effortlessly right beside you at eight thousand meters. Their cells are packed with a special molecule called TMAO that keeps proteins flexing under immense weight. Without that single microscopic chemical shield, mammalian proteins fold inside out instantly. Down here, physics rewrites every single rule of life we take for granted on land. Because eleven kilometers down, the ocean weighs so impossibly much that—",
+      "title": "1 Drop of Ocean Water at 1,000x Microscope",
+      "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
+      "full_voiceover": "In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls. Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres. Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage. Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness. Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming. Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds. Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass. Because human organs are mostly incompressible liquid water, your skeletal frame stays intact. The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax. Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously. Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilometers. Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely. Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity. Down here, ocean physics rewrites every single rule of biology we trust on dry land. Because eleven kilometers underwater, the sea weighs so impossibly much that—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "In one second your lungs collapse to the size of two golf balls in less than one second.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: In one second your lungs collapse to the size of two golf balls in less than one second., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls.",
+          "stock_video_query": "deep ocean ROV",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
           "on_screen_label": "Depth: 10,984 Meters",
           "sfx_cue": "deep sub-bass implosion"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "At the bottom of the Mariana Trench, crushing water pressure hits 1,086 atmospheres.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: At the bottom of the Mariana Trench, crushing water pressure hits 1,086 atmospheres., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
+          "narration": "Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres.",
+          "stock_video_query": "mariana trench",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
           "on_screen_label": "1,086 Atmospheres",
           "sfx_cue": "heavy metallic pressure groan"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "That feels like balancing fifty fully loaded jumbo jets directly onto your chest.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: That feels like balancing fifty fully loaded jumbo jets directly onto your chest., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage.",
+          "stock_video_query": "deep ocean ROV",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
           "on_screen_label": "16,000 PSI Pressure",
           "sfx_cue": "sharp hydraulic crush"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "Sunlight completely vanishes past one thousand meters, plunging you into permanent zero-light blackness.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Sunlight completely vanishes past one thousand meters, plunging you into permanent zero-light blackness., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
+          "narration": "Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness.",
+          "stock_video_query": "jellyfish underwater",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of jellyfish underwater visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
           "on_screen_label": "0% Sunlight Zone",
           "sfx_cue": "low abyssal sonar ping"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "Water temperature drops to a freezing one degree Celsius, yet never freezes solid under this weight.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Water temperature drops to a freezing one degree Celsius, yet never freezes solid under this weight., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "1°C Liquid Water",
+          "narration": "Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming.",
+          "stock_video_query": "deep ocean ROV",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "1°C Liquid Abyss",
           "sfx_cue": "cold hydro whoosh"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Within milliseconds, every air pocket inside your sinuses and inner ears violently implodes inward.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Within milliseconds, every air pocket inside your sinuses and inner ears violently implodes inward., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Air Cavities: 0 mL",
+          "narration": "Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds.",
+          "stock_video_query": "mariana trench",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Air Pockets: 0 mL",
           "sfx_cue": "crisp pressure crack"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "Yet surprisingly, your bones and solid muscles do not shatter like glass at all.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Yet surprisingly, your bones and solid muscles do not shatter like glass at all., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass.",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
           "on_screen_label": "70% Water Tissue",
           "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Because human tissue is mostly incompressible liquid water, your skeleton stays weirdly intact.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Because human tissue is mostly incompressible liquid water, your skeleton stays weirdly intact., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
+          "narration": "Because human organs are mostly incompressible liquid water, your skeletal frame stays intact.",
+          "stock_video_query": "deep ocean ROV",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Because human organs are mostly incompressible liquid water, your skeletal frame stays intact. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
           "on_screen_label": "Incompressible Fluid",
           "sfx_cue": "liquid pulse"
         },
         {
           "scene_id": 9,
           "duration_seconds": 2.7,
-          "narration": "Instead, extreme pressure forces cell membranes to freeze into rigid waxy crystals.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Instead, extreme pressure forces cell membranes to freeze into rigid waxy crystals., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Cell Membrane Rigidity",
+          "narration": "The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax.",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Membrane Freeze",
           "sfx_cue": "crystalline chime"
         },
         {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Your nerve signals slow down and stall as ion channels jam shut across every neuron.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Your nerve signals slow down and stall as ion channels jam shut across every neuron., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Synapse Velocity: 0 m/s",
+          "narration": "Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously.",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Synapse Velocity: 0",
           "sfx_cue": "electric spark fade"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Meanwhile, eerie translucent snailfish glide effortlessly right beside you at eight thousand meters.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Meanwhile, eerie translucent snailfish glide effortlessly right beside you at eight thousand meters., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
+          "narration": "Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilometers.",
+          "stock_video_query": "jellyfish underwater",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of jellyfish underwater visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilomete. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
           "on_screen_label": "8,000m Extremophiles",
           "sfx_cue": "ethereal underwater whoosh"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Their cells are packed with a special molecule called TMAO that keeps proteins flexing under immense weight.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Their cells are packed with a special molecule called TMAO that keeps proteins flexing under immense weight., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "TMAO Stabilizer",
+          "narration": "Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely.",
+          "stock_video_query": "deep sea coral",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep sea coral visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "TMAO Protein Shield",
           "sfx_cue": "molecular glow chime"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Without that single microscopic chemical shield, mammalian proteins fold inside out instantly.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Without that single microscopic chemical shield, mammalian proteins fold inside out instantly., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Protein Denaturation",
+          "narration": "Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity.",
+          "stock_video_query": "cell division mitosis",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Protein Collapse",
           "sfx_cue": "tense sub-bass swell"
         },
         {
           "scene_id": 14,
           "duration_seconds": 2.7,
-          "narration": "Down here, physics rewrites every single rule of life we take for granted on land.",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Down here, physics rewrites every single rule of life we take for granted on land., bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "orbital microscopic sweep",
-          "on_screen_label": "Extreme Abyssal Physics",
+          "narration": "Down here, ocean physics rewrites every single rule of biology we trust on dry land.",
+          "stock_video_query": "deep ocean ROV",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Down here, ocean physics rewrites every single rule of biology we trust on dry land. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "documentary tracking shot",
+          "on_screen_label": "Abyssal Physics",
           "sfx_cue": "deep sonar pulse"
         },
         {
           "scene_id": 15,
           "duration_seconds": 2.7,
-          "narration": "Because eleven kilometers down, the ocean weighs so impossibly much that—",
-          "visual_prompt_9x16": "Extreme microscopic 3D scientific camera diving through What Happens If You Fall Into the Mariana Trench Without a Submarine: Because eleven kilometers down, the ocean weighs so impossibly much that—, bioluminescent cellular and volumetric fluid detail. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "rapid macro push-in",
-          "on_screen_label": "Seamless Loop Bridge",
+          "narration": "Because eleven kilometers underwater, the sea weighs so impossibly much that—",
+          "stock_video_query": "mariana trench",
+          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Because eleven kilometers underwater, the sea weighs so impossibly much that—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "clinical close-up push-in",
+          "on_screen_label": "Seamless Loop",
           "sfx_cue": "fast whoosh"
         }
       ]
