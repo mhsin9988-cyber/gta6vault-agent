@@ -56,13 +56,17 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run Living 3D Lab-Body Dive & Internal Organ Engine (v7.0)
+      - name: Run @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine (v8.0)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          # Strictly OPTIONAL free keys (v7.0 works 100% with ONLY your 4 existing secrets!)
+          # Automatic Veo 3 / Omni Image-to-Video (unlocks automatically when Google AI Pro $10/mo Cloud Credit is linked to GEMINI_API_KEY!)
+          ENABLE_VEO_I2V: 'auto'
+          VEO_MAX_CLIPS_PER_SHORT: '4'
+          # Strictly OPTIONAL free keys (v8.0 works 100% with ONLY your 4 existing secrets!)
+          HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
