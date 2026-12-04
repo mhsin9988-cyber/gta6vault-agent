@@ -1,79 +1,91 @@
 {
-  "pack_version": 5,
-  "daily_date": "2026-12-03",
+  "pack_version": 6,
+  "daily_date": "2026-12-04",
+  "series_id": "s1-e12",
+  "series_season": 1,
+  "series_episode": 12,
+  "series_badge": "S1·E12 · EAR & HORMONES",
+  "organ_motion": "neural_pulse",
+  "anatomy_visual_focus": "photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland",
+  "stock_queries": [
+    "inner ear cochlea",
+    "human brain MRI",
+    "blood cells microscope",
+    "live cell imaging"
+  ],
   "domain": "human-biology",
-  "short3_domain": "microscopic-worlds",
-  "main_hub_topic": "Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach",
-  "independent_viral_topic": "What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope",
+  "short3_domain": "human-biology",
+  "main_hub_topic": "Inside Your Inner Ear & Glands: How Balance Works & Hormones Control Mood",
+  "independent_viral_topic": "Inside Your Middle Ear: How the Eustachian Tube Equalizes Cabin Pressure When Your Ears Pop",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "Doctor-perspective clinical and real-footage explanation of Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach with zero recycled sentences."
+    "unique_educational_angle": "S1·E12 · EAR & HORMONES — Living 3D anatomical cutaway & clinical documentary exploring Inside Your Inner Ear & Glands: How Balance Works & Hormones Control Mood with zero recycled scripts."
   },
   "long_video_outline_16x9": {
-    "title": "Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stoma",
-    "thumbnail_prompt": "Real-life high-contrast medical & scientific documentary thumbnail visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach, dramatic clinical lighting. Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.",
+    "title": "Inside Your Inner Ear & Glands: How Balance Works & Hormones Control",
+    "thumbnail_prompt": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Wide 16:9 hero anatomical showcase of photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland illustrating Inside Your Inner Ear & Glands: How Balance Works & Hormones Control Mood. Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.",
     "estimated_duration_minutes": 9.2,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The Clinical Baseline & First Warning Signs",
+        "chapter_title": "Inside Inner Ear & Endocrine Hormones: The Living Architecture",
         "key_scientific_points": [
-          "Measured physiological threshold",
-          "Real-time scan & lab indicators",
-          "Initial cellular cascade"
+          "Translucent 3D anatomical structure",
+          "Real-time physiological motion mechanics",
+          "Key pressure and flow metrics"
         ],
-        "open_loop_transition": "Yet the most dramatic changes never show up on the surface—they erupt inside your cells."
+        "open_loop_transition": "Yet the most surprising mechanism stays completely hidden until we zoom inside the living tissue."
       },
       {
         "chapter_number": 2,
-        "chapter_title": "Under the 1,000x Microscope",
+        "chapter_title": "How the Motion Actually Works Every Second",
         "key_scientific_points": [
-          "Live microscopic cell behavior",
-          "Protein & membrane stress response",
-          "Biochemical defense cascade"
+          "Biomechanical contraction and expansion cycle",
+          "Microscopic valves, membranes, and fibers",
+          "Energy demand inside active cells"
         ],
-        "open_loop_transition": "Just when your body tries to compensate, an invisible chemical surge flips the switch."
+        "open_loop_transition": "Everything runs in seamless harmony—until one microscopic trigger shifts the balance."
       },
       {
         "chapter_number": 3,
-        "chapter_title": "The Hidden Hormonal & Vascular Surge",
+        "chapter_title": "Under the 1,000x Microscope",
         "key_scientific_points": [
-          "Bloodstream & cardiovascular strain",
-          "Fluid dynamics under clinical stress",
-          "Cellular energy depletion"
+          "Cellular fuel and oxygen exchange",
+          "Real-time vascular and neural signaling",
+          "Chemical cascade under physical load"
         ],
-        "open_loop_transition": "And what clinicians observe inside the central control network next changes everything."
+        "open_loop_transition": "And what clinicians discover when this system faces sudden stress changes everything."
       },
       {
         "chapter_number": 4,
-        "chapter_title": "Peak Stress & System Breakdown",
+        "chapter_title": "What Happens When Things Go Wrong",
         "key_scientific_points": [
-          "Critical physiological limits",
-          "Micro-scale structural fatigue",
-          "Emergency biological bypass"
+          "Exact anatomical cause of viral symptoms",
+          "Chain reaction across neighboring organs",
+          "Why warning signs appear far from the source"
         ],
-        "open_loop_transition": "Only one remarkable built-in defense stands between crisis and permanent damage."
+        "open_loop_transition": "Fortunately, evolution built an extraordinary biological backup system to keep you alive."
       },
       {
         "chapter_number": 5,
-        "chapter_title": "Your Body Built-In Repair Mechanism",
+        "chapter_title": "Hidden Defenses & Extreme Adaptation",
         "key_scientific_points": [
-          "Molecular cleanup & regeneration",
-          "Verified clinical trial evidence",
-          "Protective cellular adaptations"
+          "Self-repairing cellular defense",
+          "Extreme performance thresholds verified by science",
+          "Surprising comparative biology insight"
         ],
-        "open_loop_transition": "Wait until you see what happens in the final phase when full recovery kicks in."
+        "open_loop_transition": "Wait until you see the final clinical takeaway doctors wish everyone understood."
       },
       {
         "chapter_number": 6,
-        "chapter_title": "Doctor Protocol: Recovery & Takeaway",
+        "chapter_title": "Series Wrap-Up: Protecting & Understanding Inner Ear & Endocrine Hormones",
         "key_scientific_points": [
-          "Evidence-based recovery timeline",
-          "Long-term organ resilience",
-          "Actionable clinical summary"
+          "Evidence-based physiological resilience",
+          "Key takeaways from this series episode",
+          "Preview of the next organ/creature in the series"
         ],
-        "open_loop_transition": "Real medical science proves the smallest invisible mechanisms control everything we feel."
+        "open_loop_transition": "Every single second inside a living body is a masterpiece of natural engineering."
       }
     ]
   },
@@ -81,467 +93,473 @@
     {
       "short_number": 1,
       "type": "spinoff_linked_to_long",
-      "title": "Doctor Explains: Why Stomach Acid Never Burns You",
+      "title": "What Do Your Hormones Actually Control Every Minute",
+      "hook_kicker": "WHAT DO YOUR",
+      "hook_highlight": "HORMONES DO",
       "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
-      "full_voiceover": "As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own wiring. On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive. During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses. When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections. Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways. Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake. By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit. Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress. At the exact same time, blood flow to your logical prefrontal cortex drops measurably. Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pressure. Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy. Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex. Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode. Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits. Yet push past twenty-four hours without closing your eyes and—",
+      "full_voiceover": "Look inside your chest right now: when Inner Ear & Endocrine Hormones loses pumping pressure, fluid backs up straight down into your ankles. Every single minute, your heart normally pushes five full liters of oxygenated blood through sixty thousand miles of vessels. On the right side of the heart, deoxygenated blood arrives from your legs against the constant pull of gravity. Tiny one-way valves inside your leg veins snap shut between every beat so blood cannot slide back downward. When the heart muscle weakens, its chambers cannot empty completely before the next heartbeat arrives. Pressure rapidly backs up upstream through the vena cava like traffic jamming miles behind a closed highway. Because gravity pulls hardest on your lowest capillaries, fluid is physically squeezed out through microscopic vessel walls. Clear interstitial fluid pools into the soft tissue around your ankles and feet, causing classic pitting edema. Meanwhile, your kidneys detect weaker forward blood flow and mistakenly believe you are severely dehydrated. They respond by locking onto extra sodium and water, adding even more fluid volume into already strained veins. Pressing a thumb gently over the swollen ankle leaves a dimple for several seconds because trapped fluid slowly shifts aside. Elevating your legs above heart level gives gravity a break and helps lymph channels drain pooled fluid overnight. Doctors always check ankle swelling early because your feet often announce a heart pressure problem months before chest pain. Every tissue in your body is connected by one pressurized hydraulic loop, which explains why—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own wiring.",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: As a doctor, here is what happens when you stay awake twenty-four hours: your brain starts consuming its own w. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Clinical Alert · 24h",
-          "sfx_cue": "sharp synaptic spark"
+          "narration": "Look inside your chest right now: when Inner Ear & Endocrine Hormones loses pumping pressure, fluid backs up straight down into your ankles.",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Look inside your chest right now: when Inner Ear & Endocrine Hormones loses pumping pressure, fluid. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "S1·E12 · EAR & HORMONES",
+          "sfx_cue": "heavy heartbeat thump"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive.",
-          "stock_video_query": "live cell imaging",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: On high-resolution brain scans, microscopic cleanup cells called astrocytes switch into emergency overdrive. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Astrocytes Active",
-          "sfx_cue": "fast macro whoosh"
+          "narration": "Every single minute, your heart normally pushes five full liters of oxygenated blood through sixty thousand miles of vessels.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Every single minute, your heart normally pushes five full liters of oxygenated blood through sixty t. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "5 Liters / Minute",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses.",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: During healthy deep sleep, these star-shaped cells gently clear worn-out protein debris between synapses. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Deep Sleep Repair",
-          "sfx_cue": "soft liquid hum"
+          "narration": "On the right side of the heart, deoxygenated blood arrives from your legs against the constant pull of gravity.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: On the right side of the heart, deoxygenated blood arrives from your legs against the constant pull. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Venous Return",
+          "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections.",
-          "stock_video_query": "cell division mitosis",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: When you pull an all-nighter, astrocytes stay hyperactive and start phagocytosing healthy synaptic connections. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Synaptic Pruning",
-          "sfx_cue": "subtle transition whoosh"
+          "narration": "Tiny one-way valves inside your leg veins snap shut between every beat so blood cannot slide back downward.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Tiny one-way valves inside your leg veins snap shut between every beat so blood cannot slide back do. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "One-Way Valves",
+          "sfx_cue": "subtle click whoosh"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways.",
+          "narration": "When the heart muscle weakens, its chambers cannot empty completely before the next heartbeat arrives.",
+          "organ_motion": "heartbeat",
           "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Meanwhile, sticky beta-amyloid metabolic waste accumulates rapidly across your frontal lobe pathways. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Beta-Amyloid +42%",
-          "sfx_cue": "tense sub-bass rise"
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: When the heart muscle weakens, its chambers cannot empty completely before the next heartbeat arrive. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Chamber Backup",
+          "sfx_cue": "double heartbeat"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake.",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your glymphatic wash cycle—the brain cerebrospinal fluid rinse—cannot flush waste while you stay awake. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Glymphatic Rinse: Off",
-          "sfx_cue": "liquid bubbling"
+          "narration": "Pressure rapidly backs up upstream through the vena cava like traffic jamming miles behind a closed highway.",
+          "organ_motion": "peristalsis",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Pressure rapidly backs up upstream through the vena cava like traffic jamming miles behind a closed. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Venous Pressure Up",
+          "sfx_cue": "tense sub-bass rise"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit.",
-          "stock_video_query": "hospital surgery",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: By hour eighteen, your clinical reaction time matches a driver at the legal alcohol limit. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "0.05% BAC Equivalent",
-          "sfx_cue": "heavy heartbeat thump"
+          "narration": "Because gravity pulls hardest on your lowest capillaries, fluid is physically squeezed out through microscopic vessel walls.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Because gravity pulls hardest on your lowest capillaries, fluid is physically squeezed out through m. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Capillary Leak",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress.",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Functional MRI reveals your amygdala—the threat center—fires sixty percent harder at everyday stress. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Amygdala +60% Active",
-          "sfx_cue": "deep sub-bass impact"
+          "narration": "Clear interstitial fluid pools into the soft tissue around your ankles and feet, causing classic pitting edema.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Clear interstitial fluid pools into the soft tissue around your ankles and feet, causing classic pit. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Pitting Edema",
+          "sfx_cue": "soft fluid slosh"
         },
         {
           "scene_id": 9,
           "duration_seconds": 2.7,
-          "narration": "At the exact same time, blood flow to your logical prefrontal cortex drops measurably.",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: At the exact same time, blood flow to your logical prefrontal cortex drops measurably. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Prefrontal Drop",
-          "sfx_cue": "fast whoosh"
+          "narration": "Meanwhile, your kidneys detect weaker forward blood flow and mistakenly believe you are severely dehydrated.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Meanwhile, your kidneys detect weaker forward blood flow and mistakenly believe you are severely deh. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Kidney Signal",
+          "sfx_cue": "sonar ping"
         },
         {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pressure.",
-          "stock_video_query": "heart beating anatomy",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Inside your vessels, stress hormone cortisol surges, constricting delicate arterial walls and raising blood pr. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Cortisol +38%",
-          "sfx_cue": "cardiac pulse"
+          "narration": "They respond by locking onto extra sodium and water, adding even more fluid volume into already strained veins.",
+          "organ_motion": "peristalsis",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: They respond by locking onto extra sodium and water, adding even more fluid volume into already stra. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Sodium Retention",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy.",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Glucose uptake slows down, leaving hardworking neurons starved for clean cellular energy. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Glucose Dip -14%",
-          "sfx_cue": "subtle transition whoosh"
+          "narration": "Pressing a thumb gently over the swollen ankle leaves a dimple for several seconds because trapped fluid slowly shifts aside.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Pressing a thumb gently over the swollen ankle leaves a dimple for several seconds because trapped f. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Clinical Dimple Sign",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex.",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Even with your eyes wide open, three-second microsleeps silently hijack your visual cortex. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "3-Second Microsleep",
-          "sfx_cue": "electric static cut"
+          "narration": "Elevating your legs above heart level gives gravity a break and helps lymph channels drain pooled fluid overnight.",
+          "organ_motion": "breathing",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Elevating your legs above heart level gives gravity a break and helps lymph channels drain pooled fl. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Gravity Drainage",
+          "sfx_cue": "crisp transition whoosh"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode.",
-          "stock_video_query": "heart beating anatomy",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your heart rate variability narrows as your nervous system locks into fight-or-flight emergency mode. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Sympathetic Surge",
+          "narration": "Doctors always check ankle swelling early because your feet often announce a heart pressure problem months before chest pain.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Doctors always check ankle swelling early because your feet often announce a heart pressure problem. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Early Clinical Clue",
           "sfx_cue": "double heartbeat"
         },
         {
           "scene_id": 14,
           "duration_seconds": 2.7,
-          "narration": "Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits.",
-          "stock_video_query": "hospital surgery",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Fortunately, one full recovery night restores glymphatic clearing and calms overactive neural circuits. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Recovery Window",
-          "sfx_cue": "crisp transition whoosh"
-        },
-        {
-          "scene_id": 15,
-          "duration_seconds": 2.7,
-          "narration": "Yet push past twenty-four hours without closing your eyes and—",
-          "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Yet push past twenty-four hours without closing your eyes and—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
+          "narration": "Every tissue in your body is connected by one pressurized hydraulic loop, which explains why—",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for What Do Your Hormones Actually Control Every Minute: Every tissue in your body is connected by one pressurized hydraulic loop, which explains why—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
           "on_screen_label": "Seamless Loop",
-          "sfx_cue": "fast whoosh"
+          "sfx_cue": "fast macro whoosh"
         }
       ]
     },
     {
       "short_number": 2,
       "type": "spinoff_linked_to_long",
-      "title": "How Your Gut Rebuilds Its Lining Every 3 Days",
+      "title": "Why Spinning Around Tricks Your Inner Ear Fluid",
+      "hook_kicker": "WHY SPINNING",
+      "hook_highlight": "MAKES YOU DIZZY",
       "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
-      "full_voiceover": "Look under a live microscope after one sleepless night and your immune army drops by seventy percent. Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells. In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overnight. Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins. Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly. Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream. Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress. Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely. Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep. Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep. Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss. Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved. Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength. Because every single time you trade deep sleep for late-night scrolling—",
+      "full_voiceover": "Inside Inner Ear & Endocrine Hormones, specialized living cells fire continuously without taking a single rest break for eighty years. If you sprinted nonstop with your leg muscles, lactic acid would force them to lock up within minutes. Yet cardiac and vital organ tissue is engineered differently right down to its microscopic power plants. Nearly thirty-five percent of every heart muscle cell is packed solid with oxygen-burning mitochondria. Normal leg muscle cells contain less than two percent mitochondria by volume, which is why they tire quickly. Your organ receives a dedicated high-pressure coronary blood pipeline feeding fresh oxygen during every brief relaxation phase. Even your electrical pacemaker node generates its own rhythmic spark without waiting for conscious commands from your brain. Electrical waves sweep across four coordinated chambers in under two hundred milliseconds per contraction. Between each beat, the muscle relaxes for half a second—collecting nearly forty years of micro-rest across a lifetime. Calcium ions flood in to tighten every fiber, then pump back out instantly so the chamber refills smoothly. Over a single year, this living pump beats thirty-five million times and lifts enough fluid to fill an Olympic pool. No mechanical pump ever built by engineers has matched that self-repairing endurance without maintenance. And the moment you understand how this cellular engine stays powered, you realize—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "Look under a live microscope after one sleepless night and your immune army drops by seventy percent.",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Look under a live microscope after one sleepless night and your immune army drops by seventy percent. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "NK Cells -70%",
-          "sfx_cue": "urgent sonar ping"
+          "narration": "Inside Inner Ear & Endocrine Hormones, specialized living cells fire continuously without taking a single rest break for eighty years.",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Inside Inner Ear & Endocrine Hormones, specialized living cells fire continuously without taking a s. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "S1·E12 · EAR & HORMONES",
+          "sfx_cue": "heartbeat thump"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells.",
-          "stock_video_query": "live cell imaging",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Natural killer cells are your bloodstream frontline assassins that hunt down virus-infected and mutated cells. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "1,000x Live Blood",
+          "narration": "If you sprinted nonstop with your leg muscles, lactic acid would force them to lock up within minutes.",
+          "organ_motion": "peristalsis",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: If you sprinted nonstop with your leg muscles, lactic acid would force them to lock up within minute. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Skeletal Fatigue",
           "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overnight.",
-          "stock_video_query": "hospital surgery",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: In clinical lab studies, restricting healthy adults to four hours of sleep slashes killer-cell activity overni. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "4-Hour Sleep Study",
-          "sfx_cue": "heartbeat pulse"
+          "narration": "Yet cardiac and vital organ tissue is engineered differently right down to its microscopic power plants.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Yet cardiac and vital organ tissue is engineered differently right down to its microscopic power pla. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Microscopic Design",
+          "sfx_cue": "synaptic spark"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins.",
-          "stock_video_query": "cell division mitosis",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Normally during slow-wave sleep, your lymph nodes coordinate T-cell adhesion proteins called integrins. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "T-Cell Integrins",
-          "sfx_cue": "subtle transition whoosh"
+          "narration": "Nearly thirty-five percent of every heart muscle cell is packed solid with oxygen-burning mitochondria.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Nearly thirty-five percent of every heart muscle cell is packed solid with oxygen-burning mitochondr. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "35% Mitochondria",
+          "sfx_cue": "soft liquid hum"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly.",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Those sticky surface receptors let white blood cells latch onto rogue targets and destroy them cleanly. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Target Lock Active",
+          "narration": "Normal leg muscle cells contain less than two percent mitochondria by volume, which is why they tire quickly.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Normal leg muscle cells contain less than two percent mitochondria by volume, which is why they tire. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "17x Energy Density",
           "sfx_cue": "crisp sonar ping"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream.",
-          "stock_video_query": "heart beating anatomy",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Without deep sleep, circulating adrenaline blocks integrin activation across your entire bloodstream. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Adrenaline Block",
-          "sfx_cue": "tense sub-bass rise"
+          "narration": "Your organ receives a dedicated high-pressure coronary blood pipeline feeding fresh oxygen during every brief relaxation phase.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Your organ receives a dedicated high-pressure coronary blood pipeline feeding fresh oxygen during ev. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Coronary Supply",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress.",
+          "narration": "Even your electrical pacemaker node generates its own rhythmic spark without waiting for conscious commands from your brain.",
+          "organ_motion": "neural_pulse",
           "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Simultaneously, inflammatory cytokines like IL-6 climb sharply, triggering hidden low-grade tissue stress. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "IL-6 Inflammation",
-          "sfx_cue": "liquid bubbling"
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Even your electrical pacemaker node generates its own rhythmic spark without waiting for conscious c. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "SA Node · 72 BPM",
+          "sfx_cue": "electric spark"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely.",
-          "stock_video_query": "live cell imaging",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your bone marrow releases immature neutrophils faster than your vessels can regulate them safely. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Neutrophil Spike",
-          "sfx_cue": "fast whoosh"
+          "narration": "Electrical waves sweep across four coordinated chambers in under two hundred milliseconds per contraction.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Electrical waves sweep across four coordinated chambers in under two hundred milliseconds per contra. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "200ms Wave",
+          "sfx_cue": "double heartbeat"
         },
         {
           "scene_id": 9,
           "duration_seconds": 2.7,
-          "narration": "Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep.",
-          "stock_video_query": "hospital surgery",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Clinicians also measure a weaker antibody response if you get vaccinated right after poor sleep. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Antibody Drop -50%",
-          "sfx_cue": "heavy heartbeat thump"
+          "narration": "Between each beat, the muscle relaxes for half a second—collecting nearly forty years of micro-rest across a lifetime.",
+          "organ_motion": "breathing",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Between each beat, the muscle relaxes for half a second—collecting nearly forty years of micro-rest. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Micro-Rest Cycle",
+          "sfx_cue": "lung inhale"
         },
         {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep.",
-          "stock_video_query": "cell division mitosis",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Even minor skin cuts heal measurably slower because growth hormone peaks primarily during deep sleep. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Repair Hormone Low",
-          "sfx_cue": "subtle transition whoosh"
+          "narration": "Calcium ions flood in to tighten every fiber, then pump back out instantly so the chamber refills smoothly.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Calcium ions flood in to tighten every fiber, then pump back out instantly so the chamber refills sm. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Calcium Pump",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss.",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Your gut microbiome shifts too, increasing intestinal permeability within forty-eight hours of sleep loss. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Gut Barrier Stress",
-          "sfx_cue": "liquid bubbling"
+          "narration": "Over a single year, this living pump beats thirty-five million times and lifts enough fluid to fill an Olympic pool.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: Over a single year, this living pump beats thirty-five million times and lifts enough fluid to fill. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "35 Million Beats/Yr",
+          "sfx_cue": "sub-bass impact"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved.",
-          "stock_video_query": "hospital surgery",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of hospital surgery visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Doctors call sleep the cheapest, most powerful immune therapy humans have ever evolved. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Clinical Takeaway",
-          "sfx_cue": "soft ambient chime"
+          "narration": "No mechanical pump ever built by engineers has matched that self-repairing endurance without maintenance.",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: No mechanical pump ever built by engineers has matched that self-repairing endurance without mainten. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Biological Marvel",
+          "sfx_cue": "crisp transition whoosh"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength.",
-          "stock_video_query": "heart beating anatomy",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of heart beating anatomy visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Seven to nine hours of consistent dark rest lets your T-cells reload and patrol at full strength. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "7–9 Hours Optimal",
-          "sfx_cue": "heartbeat pulse"
-        },
-        {
-          "scene_id": 14,
-          "duration_seconds": 2.7,
-          "narration": "Because every single time you trade deep sleep for late-night scrolling—",
-          "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing Doctor Explains: Why Stomach Acid Melts Metal But Not Your Stomach: Because every single time you trade deep sleep for late-night scrolling—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
+          "narration": "And the moment you understand how this cellular engine stays powered, you realize—",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Spinning Around Tricks Your Inner Ear Fluid: And the moment you understand how this cellular engine stays powered, you realize—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
           "on_screen_label": "Seamless Loop",
-          "sfx_cue": "fast whoosh"
+          "sfx_cue": "fast macro whoosh"
         }
       ]
     },
     {
       "short_number": 3,
       "type": "independent_viral",
-      "title": "1 Drop of Ocean Water at 1,000x Microscope",
+      "title": "Why Your Ears Pop Inside an Airplane Cabin",
+      "hook_kicker": "WHY YOUR EARS",
+      "hook_highlight": "POP ON FLIGHTS",
       "loop_bridge": "Ends mid-clause seamlessly looping back into Word 1",
-      "full_voiceover": "In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls. Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres. Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage. Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness. Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming. Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds. Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass. Because human organs are mostly incompressible liquid water, your skeletal frame stays intact. The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax. Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously. Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilometers. Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely. Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity. Down here, ocean physics rewrites every single rule of biology we trust on dry land. Because eleven kilometers underwater, the sea weighs so impossibly much that—",
+      "full_voiceover": "What happens in the first sixty seconds inside Inner Ear & Endocrine Hormones when a critical vessel suddenly narrows? Beneath the smooth inner lining of an artery, fatty plaque can silently build up over decades without pain. If that thin fibrous cap ruptures, circulating platelets mistake the tear for an open wound immediately. Within seconds, sticky fibrin threads weave a dense red clot right across the narrow channel. Downstream living cells instantly lose their fresh stream of red blood cells carrying dissolved oxygen. In under twenty seconds, starved tissue switches from clean aerobic fuel to emergency anaerobic metabolism. Acidic metabolic byproducts accumulate inside muscle fibers, triggering distress receptors along sensory nerves. Your brain translates those internal signals into pressure radiating toward the chest, jaw, or left arm. Emergency doctors emphasize time equals muscle because restoring flow quickly saves millions of living cells. Modern micro-catheters can thread through a wrist artery and open a blocked vessel with a tiny mesh stent. The instant crimson blood rushes back through the open lumen, oxygen levels rebound across the tissue. Keeping vessel walls flexible with movement, sleep, and hydration protects this microscopic highway every day. Because deep inside your chest, every single beat depends on keeping that tiny vessel wide open—",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 2.7,
-          "narration": "In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls.",
-          "stock_video_query": "deep ocean ROV",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: In less than one second at the Mariana Trench floor, crushing water collapses human lungs to two golf balls. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Depth: 10,984 Meters",
-          "sfx_cue": "deep sub-bass implosion"
+          "narration": "What happens in the first sixty seconds inside Inner Ear & Endocrine Hormones when a critical vessel suddenly narrows?",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: What happens in the first sixty seconds inside Inner Ear & Endocrine Hormones when a critical vessel. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "S1·E12 · EAR & HORMONES",
+          "sfx_cue": "deep sub-bass impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 2.7,
-          "narration": "Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres.",
-          "stock_video_query": "mariana trench",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Nearly eleven kilometers beneath the Pacific, hydrostatic pressure hits one thousand eighty-six atmospheres. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "1,086 Atmospheres",
-          "sfx_cue": "heavy metallic pressure groan"
+          "narration": "Beneath the smooth inner lining of an artery, fatty plaque can silently build up over decades without pain.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Beneath the smooth inner lining of an artery, fatty plaque can silently build up over decades withou. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Silent Plaque Layer",
+          "sfx_cue": "fast macro whoosh"
         },
         {
           "scene_id": 3,
           "duration_seconds": 2.7,
-          "narration": "Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage.",
-          "stock_video_query": "deep ocean ROV",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Physicists equate that force to stacking fifty fully loaded jumbo jets directly onto your ribcage. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "16,000 PSI Pressure",
-          "sfx_cue": "sharp hydraulic crush"
+          "narration": "If that thin fibrous cap ruptures, circulating platelets mistake the tear for an open wound immediately.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: If that thin fibrous cap ruptures, circulating platelets mistake the tear for an open wound immediat. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Platelet Alarm",
+          "sfx_cue": "urgent sonar ping"
         },
         {
           "scene_id": 4,
           "duration_seconds": 2.7,
-          "narration": "Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness.",
-          "stock_video_query": "jellyfish underwater",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of jellyfish underwater visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Every photon of sunlight vanishes past one thousand meters, leaving permanent pitch-black darkness. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "0% Sunlight Zone",
-          "sfx_cue": "low abyssal sonar ping"
+          "narration": "Within seconds, sticky fibrin threads weave a dense red clot right across the narrow channel.",
+          "organ_motion": "cellular_flow",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Within seconds, sticky fibrin threads weave a dense red clot right across the narrow channel. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Fibrin Clot Forms",
+          "sfx_cue": "liquid bubbling"
         },
         {
           "scene_id": 5,
           "duration_seconds": 2.7,
-          "narration": "Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming.",
-          "stock_video_query": "deep ocean ROV",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Water chills to one degree Celsius, yet immense pressure prevents ice crystals from forming. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "1°C Liquid Abyss",
-          "sfx_cue": "cold hydro whoosh"
+          "narration": "Downstream living cells instantly lose their fresh stream of red blood cells carrying dissolved oxygen.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Downstream living cells instantly lose their fresh stream of red blood cells carrying dissolved oxyg. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Oxygen Cut Off",
+          "sfx_cue": "heavy heartbeat thump"
         },
         {
           "scene_id": 6,
           "duration_seconds": 2.7,
-          "narration": "Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds.",
-          "stock_video_query": "mariana trench",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Every gas-filled cavity—your lungs, sinuses, and middle ears—implodes inward within milliseconds. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Air Pockets: 0 mL",
-          "sfx_cue": "crisp pressure crack"
+          "narration": "In under twenty seconds, starved tissue switches from clean aerobic fuel to emergency anaerobic metabolism.",
+          "organ_motion": "peristalsis",
+          "stock_video_query": "human brain MRI",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: In under twenty seconds, starved tissue switches from clean aerobic fuel to emergency anaerobic meta. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Anaerobic Shift",
+          "sfx_cue": "tense sub-bass rise"
         },
         {
           "scene_id": 7,
           "duration_seconds": 2.7,
-          "narration": "Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass.",
+          "narration": "Acidic metabolic byproducts accumulate inside muscle fibers, triggering distress receptors along sensory nerves.",
+          "organ_motion": "neural_pulse",
           "stock_video_query": "blood cells microscope",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of blood cells microscope visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Yet surprisingly, medical physics shows your bones and solid muscles do not shatter like glass. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "70% Water Tissue",
-          "sfx_cue": "fast macro whoosh"
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Acidic metabolic byproducts accumulate inside muscle fibers, triggering distress receptors along sen. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Nerve Distress Signal",
+          "sfx_cue": "electric spark"
         },
         {
           "scene_id": 8,
           "duration_seconds": 2.7,
-          "narration": "Because human organs are mostly incompressible liquid water, your skeletal frame stays intact.",
-          "stock_video_query": "deep ocean ROV",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Because human organs are mostly incompressible liquid water, your skeletal frame stays intact. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Incompressible Fluid",
-          "sfx_cue": "liquid pulse"
+          "narration": "Your brain translates those internal signals into pressure radiating toward the chest, jaw, or left arm.",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "live cell imaging",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Your brain translates those internal signals into pressure radiating toward the chest, jaw, or left. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Referred Nerve Path",
+          "sfx_cue": "synaptic spark"
         },
         {
           "scene_id": 9,
           "duration_seconds": 2.7,
-          "narration": "The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax.",
-          "stock_video_query": "live cell imaging",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of live cell imaging visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: The fatal blow happens at the cellular scale: extreme pressure freezes flexible cell membranes into rigid wax. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Membrane Freeze",
-          "sfx_cue": "crystalline chime"
+          "narration": "Emergency doctors emphasize time equals muscle because restoring flow quickly saves millions of living cells.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Emergency doctors emphasize time equals muscle because restoring flow quickly saves millions of livi. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Golden Hour Window",
+          "sfx_cue": "double heartbeat"
         },
         {
           "scene_id": 10,
           "duration_seconds": 2.7,
-          "narration": "Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously.",
+          "narration": "Modern micro-catheters can thread through a wrist artery and open a blocked vessel with a tiny mesh stent.",
+          "organ_motion": "cellular_flow",
           "stock_video_query": "human brain MRI",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of human brain MRI visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Voltage-gated ion channels jam shut across every neuron, halting nerve impulses instantaneously. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Synapse Velocity: 0",
-          "sfx_cue": "electric spark fade"
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Modern micro-catheters can thread through a wrist artery and open a blocked vessel with a tiny mesh. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Micro Stent Relief",
+          "sfx_cue": "crisp transition whoosh"
         },
         {
           "scene_id": 11,
           "duration_seconds": 2.7,
-          "narration": "Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilometers.",
-          "stock_video_query": "jellyfish underwater",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of jellyfish underwater visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Yet astonishingly, translucent Mariana snailfish glide effortlessly right beside ROV cameras at eight kilomete. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "8,000m Extremophiles",
-          "sfx_cue": "ethereal underwater whoosh"
+          "narration": "The instant crimson blood rushes back through the open lumen, oxygen levels rebound across the tissue.",
+          "organ_motion": "breathing",
+          "stock_video_query": "blood cells microscope",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: The instant crimson blood rushes back through the open lumen, oxygen levels rebound across the tissu. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
+          "on_screen_label": "Perfusion Restored",
+          "sfx_cue": "lung inhale"
         },
         {
           "scene_id": 12,
           "duration_seconds": 2.7,
-          "narration": "Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely.",
-          "stock_video_query": "deep sea coral",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep sea coral visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Biologists discovered their cells pack a chemical stabilizer called TMAO that keeps proteins bending freely. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "TMAO Protein Shield",
-          "sfx_cue": "molecular glow chime"
+          "narration": "Keeping vessel walls flexible with movement, sleep, and hydration protects this microscopic highway every day.",
+          "organ_motion": "heartbeat",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Keeping vessel walls flexible with movement, sleep, and hydration protects this microscopic highway. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "translucent cutaway pan",
+          "on_screen_label": "Vascular Health",
+          "sfx_cue": "heartbeat pulse"
         },
         {
           "scene_id": 13,
           "duration_seconds": 2.7,
-          "narration": "Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity.",
-          "stock_video_query": "cell division mitosis",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of cell division mitosis visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Without that tiny molecular shield, mammalian enzymes fold inside out under abyssal gravity. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
-          "on_screen_label": "Protein Collapse",
-          "sfx_cue": "tense sub-bass swell"
-        },
-        {
-          "scene_id": 14,
-          "duration_seconds": 2.7,
-          "narration": "Down here, ocean physics rewrites every single rule of biology we trust on dry land.",
-          "stock_video_query": "deep ocean ROV",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of deep ocean ROV visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Down here, ocean physics rewrites every single rule of biology we trust on dry land. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "documentary tracking shot",
-          "on_screen_label": "Abyssal Physics",
-          "sfx_cue": "deep sonar pulse"
-        },
-        {
-          "scene_id": 15,
-          "duration_seconds": 2.7,
-          "narration": "Because eleven kilometers underwater, the sea weighs so impossibly much that—",
-          "stock_video_query": "mariana trench",
-          "visual_prompt_9x16": "Real-life clinical documentary shot of mariana trench visualizing What Actually Lives Inside a Single Drop of Ocean Water Under a Microscope: Because eleven kilometers underwater, the sea weighs so impossibly much that—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
-          "camera_movement": "clinical close-up push-in",
+          "narration": "Because deep inside your chest, every single beat depends on keeping that tiny vessel wide open—",
+          "organ_motion": "neural_pulse",
+          "stock_video_query": "inner ear cochlea",
+          "visual_prompt_9x16": "Ultra-photorealistic 3D medical anatomy cutaway render in the style of high-end clinical CGI visualization, translucent glass-like body silhouette revealing glossy wet lifelike internal organs, visible red arteries and blue veins, soft rim lighting against a deep dark crimson-obsidian studio background, dramatic macro depth of field, zero text, zero watermarks, zero labels, zero cartoon look. Translucent anatomical cutaway visualizing photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland for Why Your Ears Pop Inside an Airplane Cabin: Because deep inside your chest, every single beat depends on keeping that tiny vessel wide open—. Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.",
+          "camera_movement": "macro organ push-in",
           "on_screen_label": "Seamless Loop",
-          "sfx_cue": "fast whoosh"
+          "sfx_cue": "fast macro whoosh"
         }
       ]
     }
