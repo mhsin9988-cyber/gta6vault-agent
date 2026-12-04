@@ -1,34 +1,36 @@
-name: ClipPulse 24/7 Free ASMR Studio (3 Shorts + 1 Long/Day)
+name: Micro & Macro Science Visualized — 24/7 Hub & Spoke YouTube Engine
 
 on:
   schedule:
-    - cron: '5 16 * * *' # 11:05 (America/New_York (EST, UTC-5)) — Short #1 (75s 9:16)
-    - cron: '5 20 * * *' # 15:05 (America/New_York (EST, UTC-5)) — Short #2 (75s 9:16)
-    - cron: '5 0 * * *' # 19:05 (America/New_York (EST, UTC-5)) — Short #3 (75s 9:16)
-    - cron: '5 2 * * *' # 21:05 (America/New_York (EST, UTC-5)) — Long Video (9m 16:9 Mid-Roll Monetizable)
+    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Spinoff Teaser -> Link to Hub Long Video)
+    - cron: '0 19 * * *' # 14:00 (America/New_York (EST, UTC-5)) — Long Video 16:9 (Main Hub Documentary, 8-10 min Mid-Roll Ready)
+    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Spinoff Deep Fact -> Link to Hub Long Video)
+    - cron: '0 3 * * *' # 22:00 (America/New_York (EST, UTC-5)) — Short #3 (Independent Viral Micro/Macro Science Topic)
   workflow_dispatch:
     inputs:
-      format:
-        description: 'Choose video format to generate & upload right now'
+      slot:
+        description: 'Choose Hub & Spoke slot to run & upload right now'
         required: true
-        default: 'short'
+        default: 'short_1'
         type: choice
         options:
-          - short
+          - short_1
           - long
+          - short_2
+          - short_3
           - auto
 
 permissions:
   contents: write
 
 concurrency:
-  group: clippulse-asmr-studio
+  group: micromacro-science-engine
   cancel-in-progress: false
 
 jobs:
-  generate-and-upload-asmr:
+  produce-and-publish-science:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,40 +45,44 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg, Studio Fonts, Pillow, NumPy & SciPy (100% Free — Studio Binaural DSP)
+      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (Dual-Profile Science Renderer)
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fontconfig
           sudo fc-cache -fv
           python -m pip install --upgrade pip
-          pip install --upgrade pillow numpy scipy
+          pip install --upgrade edge-tts pillow numpy scipy
 
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run 24/7 Original ASMR Generator & YouTube Auto-Uploader
+      - name: Run Micro & Macro Science 24/7 Hub & Spoke Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
-          MANUAL_FORMAT: ${{ github.event.inputs.format }}
-          LONG_VIDEO_CRON: '5 2 * * *'
-          ASMR_STYLES: 'crystal-pendulum,magnetic-board,kinetic-sand,rain-lamp'
-          ASMR_AMBIENT_LAYER: 'soft-rain'
-          ASMR_PALETTE_MODE: 'rotate-luxury'
-          SHORT_DURATION_SEC: '75'
-          LONG_DURATION_SEC: '540'
-          INTERACTIVE_PROMPTS: 'true'
+          MANUAL_SLOT: ${{ github.event.inputs.slot }}
+          SHORT1_CRON: '0 15 * * *'
+          LONG_CRON: '0 19 * * *'
+          SHORT2_CRON: '0 23 * * *'
+          SHORT3_CRON: '0 3 * * *'
+          SCIENCE_DOMAINS: 'human-biology,physics,chemistry,deep-ocean,microscopic-worlds'
+          SCIENCE_VOICE_LONG: 'en-GB-RyanNeural'
+          SCIENCE_VOICE_SHORT: 'en-US-AndrewMultilingualNeural'
+          LONG_HERO_VIDEO_RATIO: '40'
+          AMBIENT_BED_DB: '-24'
+          AI_DISCLOSURE: 'true'
           AUTO_THUMBNAIL: 'true'
           TARGET_CHANNEL_HANDLE: '@GTA6Vault3'
           UPLOAD_VISIBILITY: 'public'
         run: node agent.mjs
 
-      - name: Persist uploaded ASMR episode history
+      - name: Persist daily_pack.json & history.json (Hub & Spoke Coordination)
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node -e "const fs=require('fs');if(!fs.existsSync('history.json'))process.exit(0);const content=fs.readFileSync('history.json').toString('base64');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'clippulse-asmr','Content-Type':'application/json'};(async()=>{const r=await fetch('https://api.github.com/repos/'+repo+'/contents/history.json',{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/history.json',{method:'PUT',headers:h,body:JSON.stringify({message:'Record uploaded ASMR episode',content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log('history.json saved to GitHub!');})();"
+        run: node -e "const fs=require('fs');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'micromacro-science-engine','Content-Type':'application/json'};async function syncFile(file,msg){if(!fs.existsSync(file))return;const content=fs.readFileSync(file).toString('base64');const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log(file+' saved to GitHub!');}(async()=>{await syncFile('history.json','Record published Micro & Macro Science episode');await syncFile('daily_pack.json','Sync Hub & Spoke daily master pack');})();"
