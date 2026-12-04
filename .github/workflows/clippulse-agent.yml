@@ -56,13 +56,13 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run Living 3D Organ & Multi-Season Science Engine (v6.0 Brain-Maze Style)
+      - name: Run Living 3D Lab-Body Dive & Internal Organ Engine (v7.0)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          # Strictly OPTIONAL free stock video keys (Gemini 3D Organ Renders + Wikimedia & NASA HD videos work with 0 extra keys!)
+          # Strictly OPTIONAL free keys (v7.0 works 100% with ONLY your 4 existing secrets!)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
