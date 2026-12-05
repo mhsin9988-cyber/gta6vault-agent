@@ -1,24 +1,18 @@
 /**
- * Micro & Macro Science Visualized — @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine (v8.0)
+ * StickMind Lab — 24/7 Automated 30FPS Stickman Explainer Engine (v11.0)
+ * Powered by Google AI Pro (Gemini Director + Optional Google Flow Bridge) + GitHub Actions
  *
- * Benchmarked directly against 6 real viral @thebrainmazeTBM Shorts:
- *  - Dynamic Script-Driven Scene Count (8-13 unique story beats per Short, 3.0-4.5s per beat = ~40-48s)
- *  - TRUE 1:1 Unique Visual per Spoken Beat with SHA-256 Deduplication (NEVER repeats 1 image across scenes!)
- *  - Warm, Wet Nucleus Medical Media / ZBrush + Octane 3D Anatomical CGI Aesthetic:
- *      * Realistic glossy coral-pink tissue, deep arterial crimson, cobalt-blue veins, pale yellow adipose fat,
- *        porous ivory bone, warm rose-burgundy studio lighting
- *      * ZERO uncanny naked mannequins, ZERO staring human faces, ZERO fake sparkle dots, ZERO top text pills!
- *  - 4-Tier Keyframe Waterfall:
- *      1A) Gemini Native Image (gemini-2.5-flash-image / gemini-3.1-flash-lite-image / gemini-nano-banana-2.1)
- *      1B) Imagen 3 (imagen-3.0-generate-002)
- *      2)  Optional Free HuggingFace Router FLUX.1-schnell (if HUGGINGFACE_TOKEN is set)
- *      3)  Rate-Limit-Safe Pollinations Flux (strict 7.5s cooldown + exponential backoff + SHA-256 uniqueness check!)
- *  - Tier 0.5 True Image-to-Video (I2V):
- *      * Passes generated 3D keyframes + beat-specific motion_prompt into Gemini Omni 1.2 Flash or Veo 3 Fast!
- *      * Unlocks AUTOMATICALLY on your SAME GEMINI_API_KEY once you claim your Google AI Pro $10/mo Cloud credit!
- *  - Auto-Advancing 20-Episode Multi-Season Series (Season 1 Human Body E01-E12 -> Season 2 Extreme Creatures E01-E08)
+ * REPLACES MANUAL CLAUDE SKILL + CAPCUT MOBILE WORKFLOWS WITH 100% HANDS-FREE AUTOMATION:
+ *  - Step 1: Gemini 2.5 Flash directs today's Stickman Series Episode (1 Long 16:9 + 3 Unique 9:16 Shorts),
+ *            choosing exact per-line stickman pose, facial emotion, animated whiteboard prop, studio theme,
+ *            punchy callout keyword, and comic SFX cue for EVERY single spoken line!
+ *  - Step 2: Optional Priority #0 Google Flow Bridge: if you drop custom Google Flow Stickman MP4 clips
+ *            into 'flow_clips/<slot>/', agent.mjs automatically splits & trims them to exact voiceover timing.
+ *  - Step 3: Default 100% Automatic 30FPS Stickman Renderer ('stickman_render.py'): renders smooth, expressive
+ *            30fps lip-synced Stickman animations with animated charts, lightbulbs, spinning brain gears,
+ *            99% vs 1% split-screens, bold viral captions, SFX, and custom 1280x720 thumbnails at $0 extra API cost!
+ *  - Step 4: Publishes automatically to YouTube on your 4 daily peak EST slots using your existing 4 secrets!
  */
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -27,156 +21,126 @@ import { google } from 'googleapis';
 
 const HISTORY_FILE = './history.json';
 const DAILY_PACK_FILE = './daily_pack.json';
-const RENDERER_FILE = './science_render.py';
-const SCIENCE_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nMicro & Macro Science Visualized — @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Renderer (v8.0)\n\"\"\"\nimport argparse\nimport asyncio\nimport json\nimport math\nimport os\nimport re\nimport subprocess\nimport sys\nimport wave\nfrom pathlib import Path\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageFont\nfrom scipy import signal\n\nSAMPLE_RATE = 48000\nFPS = 30\n\nFONT_CANDIDATES = [\n    \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n]\n\n\ndef load_font(size: int) -> ImageFont.FreeTypeFont:\n    for path in FONT_CANDIDATES:\n        if os.path.exists(path):\n            try:\n                return ImageFont.truetype(path, size)\n            except Exception:\n                pass\n    return ImageFont.load_default()\n\n\ndef run_ffmpeg(args: list[str]) -> None:\n    cmd = [\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\"] + args\n    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)\n    if proc.returncode != 0:\n        raise RuntimeError(f\"FFmpeg failed ({proc.returncode}): {proc.stderr[-800:]}\")\n\n\ndef probe_duration(path: str) -> float:\n    try:\n        out = subprocess.check_output(\n            [\n                \"ffprobe\",\n                \"-v\",\n                \"error\",\n                \"-show_entries\",\n                \"format=duration\",\n                \"-of\",\n                \"default=noprint_wrappers=1:nokey=1\",\n                path,\n            ],\n            text=True,\n        ).strip()\n        val = float(out)\n        return val if val > 0.1 else 0.0\n    except Exception:\n        return 0.0\n\n\ndef decode_audio_to_stereo_f32(path: str) -> np.ndarray:\n    cmd = [\n        \"ffmpeg\",\n        \"-y\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-i\",\n        path,\n        \"-ac\",\n        \"2\",\n        \"-ar\",\n        str(SAMPLE_RATE),\n        \"-f\",\n        \"f32le\",\n        \"pipe:1\",\n    ]\n    raw = subprocess.check_output(cmd)\n    if not raw:\n        return np.zeros((0, 2), dtype=np.float32)\n    arr = np.frombuffer(raw, dtype=np.float32)\n    frames = len(arr) // 2\n    return arr[: frames * 2].reshape(frames, 2).copy()\n\n\ndef trim_silence_exact(audio: np.ndarray, threshold: float = 0.014, pad_sec: float = 0.015) -> np.ndarray:\n    \"\"\"Remove leading & trailing silence for 0.0s seamless loop transitions.\"\"\"\n    if len(audio) == 0:\n        return audio\n    env = np.max(np.abs(audio), axis=1)\n    idx = np.where(env > threshold)[0]\n    if len(idx) == 0:\n        return audio\n    pad = int(pad_sec * SAMPLE_RATE)\n    start = max(0, int(idx[0]) - pad)\n    end = min(len(audio), int(idx[-1]) + pad)\n    return audio[start:end]\n\n\ndef save_wav_stereo(path: str, audio: np.ndarray) -> None:\n    peak = float(np.max(np.abs(audio))) if len(audio) else 0.0\n    if peak > 0.96:\n        audio = audio * (0.94 / peak)\n    pcm = np.clip(audio * 32767.0, -32768.0, 32767.0).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SAMPLE_RATE)\n        wf.writeframes(pcm.tobytes())\n\n\nasync def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: str) -> None:\n    import edge_tts\n\n    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)\n    await comm.save(out_mp3)\n\n\ndef clean_narration_text(raw_text: str) -> str:\n    \"\"\"Strip any stray stage directions, speaker tags, or prompt leaks before TTS & captions.\"\"\"\n    txt = str(raw_text or \"\").strip()\n    txt = re.sub(r\"\\[[^\\]]*\\]\", \" \", txt)\n    txt = re.sub(r\"\\([^)]*\\)\", \" \", txt)\n    txt = re.sub(r\"^(?:narrator|doctor|physician|host|voiceover)\\s*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"^read in a calm[^:]*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"\\s+\", \" \", txt).strip()\n    return txt\n\n\ndef synthesize_scene_voiceover(\n    scene: dict,\n    scene_idx: int,\n    voice: str,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[np.ndarray, float]:\n    \"\"\"Synthesize clean, uniform human neural physician/documentary narration via edge-tts (or validated WAV).\"\"\"\n    provided_wav = scene.get(\"audio_wav\")\n    target_dur = float(scene.get(\"duration_seconds\") or (3.4 if is_short else 6.0))\n    text = clean_narration_text(scene.get(\"narration\") or \"\")\n    word_count = max(1, len(text.split()))\n    max_reasonable_dur = max(6.5, word_count * 0.72 + 2.5)\n\n    audio = np.zeros((0, 2), dtype=np.float32)\n\n    if provided_wav and os.path.exists(provided_wav) and os.path.getsize(provided_wav) > 2000:\n        try:\n            decoded = decode_audio_to_stereo_f32(provided_wav)\n            if 0.35 <= (len(decoded) / SAMPLE_RATE) <= max_reasonable_dur:\n                audio = decoded\n            else:\n                print(f\"[TTS] Scene {scene_idx} external WAV rejected (unexpected duration), using edge-tts\", file=sys.stderr)\n        except Exception:\n            audio = np.zeros((0, 2), dtype=np.float32)\n\n    if len(audio) < SAMPLE_RATE // 4 and text:\n        mp3_path = str(work_dir / f\"tts_{scene_idx:03d}.mp3\")\n        rate = \"+2%\" if is_short else \"+0%\"\n        for attempt in range(3):\n            try:\n                asyncio.run(_edge_tts_save(text, voice, rate, mp3_path))\n                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:\n                    audio = decode_audio_to_stereo_f32(mp3_path)\n                    break\n            except Exception as err:\n                if attempt == 2:\n                    print(f\"[TTS] Scene {scene_idx} fallback ({err})\", file=sys.stderr)\n\n    if len(audio) > 0:\n        if is_short:\n            audio = trim_silence_exact(audio, threshold=0.014, pad_sec=0.025)\n            dur = len(audio) / SAMPLE_RATE\n            if dur < 2.15:\n                pad_n = int((2.2 - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n        else:\n            audio = trim_silence_exact(audio, threshold=0.012, pad_sec=0.08)\n            dur = len(audio) / SAMPLE_RATE\n            min_dur = max(4.8, min(target_dur, 7.5))\n            if dur < min_dur:\n                pad_n = int((min_dur - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n\n    dur = max(2.4, min(3.8, target_dur)) if is_short else max(5.0, min(8.0, target_dur))\n    return np.zeros((int(dur * SAMPLE_RATE), 2), dtype=np.float32), dur\n\n\ndef synthesize_sfx_cue(cue_text: str, duration: float, rng: np.random.Generator) -> np.ndarray:\n    \"\"\"Synthesize subtle, realistic 48kHz stereo medical & physiological SFX cues matched to scene sfx_cue.\"\"\"\n    cue = (cue_text or \"\").lower()\n    n = max(int(duration * SAMPLE_RATE), SAMPLE_RATE // 2)\n    out = np.zeros((n, 2), dtype=np.float32)\n\n    if any(k in cue for k in (\"heartbeat\", \"pulse\", \"blood\", \"thump\", \"cardiac\")):\n        for beat_t in np.arange(0.08, max(0.2, duration - 0.2), 0.78):\n            for offset, freq, amp in ((0.0, 56.0, 0.30), (0.19, 44.0, 0.20)):\n                st = int((beat_t + offset) * SAMPLE_RATE)\n                ln = min(int(0.18 * SAMPLE_RATE), n - st)\n                if ln > 100 and st >= 0:\n                    lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                    thump = np.sin(2.0 * np.pi * (freq * np.exp(-lt * 5.0)) * lt) * np.exp(-lt * 18.0) * amp\n                    out[st : st + ln, 0] += thump\n                    out[st : st + ln, 1] += thump\n    elif any(k in cue for k in (\"breath\", \"inhale\", \"lung\", \"air\", \"wind\")):\n        noise = rng.normal(0.0, 0.09, n).astype(np.float32)\n        b, a = signal.butter(3, [260 / (SAMPLE_RATE / 2), 1850 / (SAMPLE_RATE / 2)], btype=\"band\")\n        air = signal.lfilter(b, a, noise).astype(np.float32)\n        t = np.linspace(0.0, n / SAMPLE_RATE, n, endpoint=False, dtype=np.float32)\n        env = 0.5 - 0.5 * np.cos(2.0 * np.pi * 0.5 * t)\n        out[:, 0] += air * env * 0.36\n        out[:, 1] += air * env * 0.36\n    elif any(k in cue for k in (\"liquid\", \"bubbl\", \"acid\", \"fluid\", \"water\", \"stomach\", \"slosh\", \"growl\")):\n        noise = rng.normal(0.0, 0.06, n).astype(np.float32)\n        b, a = signal.butter(3, [200 / (SAMPLE_RATE / 2), 1300 / (SAMPLE_RATE / 2)], btype=\"band\")\n        bed = signal.lfilter(b, a, noise).astype(np.float32)\n        out[:, 0] += bed * 0.38\n        out[:, 1] += bed * 0.38\n        pop_count = max(3, int(duration * 4))\n        for _ in range(pop_count):\n            st = int(rng.uniform(0.05, max(0.15, duration - 0.12)) * SAMPLE_RATE)\n            ln = min(int(0.07 * SAMPLE_RATE), n - st)\n            if ln > 100:\n                lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                f0 = rng.uniform(320.0, 1100.0)\n                pop = np.sin(2.0 * np.pi * (f0 * (1.0 + 3.0 * lt)) * lt) * np.exp(-lt * 52.0) * 0.12\n                pan = float(rng.uniform(0.25, 0.75))\n                out[st : st + ln, 0] += pop * pan\n                out[st : st + ln, 1] += pop * (1.0 - pan)\n    elif any(k in cue for k in (\"impact\", \"sub-bass\", \"implosion\", \"crush\", \"boom\", \"pressure\", \"crack\", \"pop\")):\n        ln = min(int(0.75 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        drop = np.sin(2.0 * np.pi * (90.0 * np.exp(-lt * 2.8) + 32.0) * lt) * np.exp(-lt * 4.2) * 0.32\n        out[:ln, 0] += drop\n        out[:ln, 1] += drop\n    elif any(k in cue for k in (\"sonar\", \"ping\", \"synapse\", \"electric\", \"spark\", \"neural\", \"shock\")):\n        ln = min(int(0.45 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        ping = (\n            np.sin(2.0 * np.pi * 1080.0 * lt) * 0.11\n            + np.sin(2.0 * np.pi * 2160.0 * lt) * 0.05\n        ) * np.exp(-lt * 7.0)\n        out[:ln, 0] += ping * 0.85\n        out[:ln, 1] += ping * 1.0\n    else:\n        ln = min(int(0.36 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.16, ln).astype(np.float32)\n        b, a = signal.butter(3, [180 / (SAMPLE_RATE / 2), 2400 / (SAMPLE_RATE / 2)], btype=\"band\")\n        whoosh = signal.lfilter(b, a, noise).astype(np.float32)\n        env = np.sin(np.linspace(0.0, np.pi, ln, dtype=np.float32)) ** 1.6\n        whoosh *= env * 0.32\n        out[:ln, 0] += whoosh * 0.92\n        out[:ln, 1] += whoosh * 1.0\n\n    fade_n = min(int(0.04 * SAMPLE_RATE), n // 4)\n    if fade_n > 10:\n        fade = np.linspace(1.0, 0.0, fade_n, dtype=np.float32)[:, None]\n        out[-fade_n:] *= fade\n    return out\n\n\ndef synthesize_documentary_bed(total_samples: int, ambient_db: float = -24.0) -> np.ndarray:\n    \"\"\"Synthesize a calm, deep medical-documentary ambient bed precisely at target dB.\"\"\"\n    t = np.linspace(0.0, total_samples / SAMPLE_RATE, total_samples, endpoint=False, dtype=np.float32)\n    lfo1 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.045 * t)\n    lfo2 = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.028 * t + 1.4)\n\n    left = (\n        0.38 * np.sin(2.0 * np.pi * 73.42 * t)\n        + 0.24 * np.sin(2.0 * np.pi * 110.00 * t + 0.3) * (0.65 + 0.35 * lfo1)\n        + 0.16 * np.sin(2.0 * np.pi * 174.61 * t) * (0.5 + 0.5 * lfo2)\n        + 0.09 * np.sin(2.0 * np.pi * 261.63 * t) * lfo1\n    )\n    right = (\n        0.38 * np.sin(2.0 * np.pi * 73.65 * t + 0.2)\n        + 0.24 * np.sin(2.0 * np.pi * 110.22 * t + 0.8) * (0.65 + 0.35 * lfo2)\n        + 0.16 * np.sin(2.0 * np.pi * 174.95 * t + 0.5) * (0.5 + 0.5 * lfo1)\n        + 0.09 * np.sin(2.0 * np.pi * 262.10 * t + 0.9) * lfo2\n    )\n    stereo = np.stack([left, right], axis=1).astype(np.float32)\n    gain = 10.0 ** (ambient_db / 20.0)\n    return stereo * gain\n\n\ndef render_procedural_3d_science_frame(\n    out_path: str,\n    width: int,\n    height: int,\n    scene: dict,\n    seed: int,\n) -> str:\n    \"\"\"Emergency warm-burgundy organic anatomical backdrop (only if all image generators are unreachable).\"\"\"\n    rng = np.random.default_rng(seed)\n    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)\n    nx = (xx - width * 0.5) / max(1, width * 0.5)\n    ny = (yy - height * 0.45) / max(1, height * 0.5)\n    rad = np.sqrt(nx * nx + ny * ny)\n\n    base = np.zeros((height, width, 3), dtype=np.float32)\n    base[:, :, 0] = 68.0 + 74.0 * np.exp(-rad * rad * 1.6)\n    base[:, :, 1] = 24.0 + 36.0 * np.exp(-rad * rad * 1.8)\n    base[:, :, 2] = 30.0 + 40.0 * np.exp(-rad * rad * 1.8)\n    grain = rng.normal(0.0, 2.5, (height, width, 1)).astype(np.float32)\n    vignette = np.clip(1.0 - 0.50 * (rad ** 1.6), 0.28, 1.0)[:, :, None]\n    canvas = np.clip((base + grain) * vignette, 0, 255).astype(np.uint8)\n    Image.fromarray(canvas, mode=\"RGB\").save(out_path, quality=92)\n    return out_path\n\n\ndef _fit_cover_rgb(image_path: str, tw: int, th: int, trim_bottom_ratio: float = 0.06) -> np.ndarray:\n    \"\"\"\n    Center-crop and resize source image cleanly to (th, tw, 3) float32 array.\n    Trims bottom 6% edge when needed so zero AI generator corner watermarks ever survive.\n    \"\"\"\n    with Image.open(image_path) as im:\n        rgb = im.convert(\"RGB\")\n        sw, sh = rgb.size\n        if trim_bottom_ratio > 0.0 and sh > 200:\n            cut_h = max(120, int(round(sh * (1.0 - trim_bottom_ratio))))\n            rgb = rgb.crop((0, 0, sw, cut_h))\n            sw, sh = rgb.size\n        target_ratio = tw / float(th)\n        src_ratio = sw / float(sh)\n        if src_ratio > target_ratio:\n            new_w = max(1, int(round(sh * target_ratio)))\n            left = (sw - new_w) // 2\n            rgb = rgb.crop((left, 0, left + new_w, sh))\n        else:\n            new_h = max(1, int(round(sw / target_ratio)))\n            top = (sh - new_h) // 2\n            rgb = rgb.crop((0, top, sw, top + new_h))\n        rgb = rgb.resize((tw, th), Image.Resampling.LANCZOS)\n        return np.asarray(rgb, dtype=np.float32)\n\n\ndef _bilinear_sample_rgb(img: np.ndarray, map_x: np.ndarray, map_y: np.ndarray) -> np.ndarray:\n    \"\"\"Fast vectorized NumPy bilinear remap for cinema-grade smooth sub-pixel camera glide & organic tissue pulse.\"\"\"\n    h, w, _ = img.shape\n    mx = np.clip(map_x, 0.0, w - 1.001)\n    my = np.clip(map_y, 0.0, h - 1.001)\n    x0 = mx.astype(np.int32)\n    y0 = my.astype(np.int32)\n    x1 = np.minimum(x0 + 1, w - 1)\n    y1 = np.minimum(y0 + 1, h - 1)\n    wx = (mx - x0)[:, :, None]\n    wy = (my - y0)[:, :, None]\n\n    c00 = img[y0, x0]\n    c10 = img[y0, x1]\n    c01 = img[y1, x0]\n    c11 = img[y1, x1]\n    top = c00 * (1.0 - wx) + c10 * wx\n    bot = c01 * (1.0 - wx) + c11 * wx\n    return top * (1.0 - wy) + bot * wy\n\n\ndef _smoothstep(u: float) -> float:\n    u = max(0.0, min(1.0, u))\n    return u * u * (3.0 - 2.0 * u)\n\n\ndef render_living_organ_motion_clip(\n    image_path: str,\n    out_clip: str,\n    duration: float,\n    width: int,\n    height: int,\n    organ_motion: str,\n    camera_stage: str,\n    overlay_png: str,\n    is_short: bool,\n    work_dir: Path,\n    scene_idx: int,\n    trim_bottom: bool = True,\n) -> str:\n    \"\"\"\n    v8.0 Clean @thebrainmazeTBM-Grade Cinema Keyframe Animator (used whenever Veo I2V is not active):\n      - ZERO cheesy floating particle dots!\n      - Smooth 30fps macro camera push-in / dolly-pan tailored to each unique scene\n      - Subtle, natural organic anatomical pulse (realistic heartbeat/breathing/peristalsis/neural wave)\n        so each unique 3D medical illustration feels alive without artificial distortion!\n    \"\"\"\n    motion = str(organ_motion or \"heartbeat\").strip().lower()\n    if motion not in (\"heartbeat\", \"breathing\", \"peristalsis\", \"neural_pulse\", \"cellular_flow\"):\n        motion = \"heartbeat\"\n\n    stage = str(camera_stage or \"inside_organ_macro\").strip().lower()\n    work_w = 540 if is_short else 854\n    work_h = 960 if is_short else 480\n    base = _fit_cover_rgb(image_path, work_w, work_h, trim_bottom_ratio=0.06 if trim_bottom else 0.0)\n\n    yy, xx = np.mgrid[0:work_h, 0:work_w].astype(np.float32)\n    cx = work_w * 0.50\n    cy = work_h * (0.46 if is_short else 0.48)\n    dx = xx - cx\n    dy = yy - cy\n    nx = dx / max(1.0, work_w * 0.44)\n    ny = dy / max(1.0, work_h * 0.36)\n    r2 = nx * nx + ny * ny\n    organ_mask = np.exp(-r2 * 1.55).astype(np.float32)\n\n    total_frames = max(45, int(round(min(duration, 4.2 if not is_short else duration + 0.1) * FPS)))\n    raw_mp4 = str(work_dir / f\"organ_cin_{scene_idx:03d}.mp4\")\n\n    # Vary natural documentary camera movement across every scene so consecutive cuts feel dynamic\n    pan_dir = 1.0 if scene_idx % 2 == 0 else -1.0\n    if stage == \"lab_body_dive\":\n        z_start, z_end = 1.00, 1.24\n        pan_x, pan_y = 0.0, -14.0\n    elif stage == \"organ_zoom_in\":\n        z_start, z_end = 1.02, 1.22\n        pan_x, pan_y = 14.0 * pan_dir, -8.0\n    elif stage == \"pullback_reveal\":\n        z_start, z_end = 1.18, 1.00\n        pan_x, pan_y = 10.0 * pan_dir, 6.0\n    else:\n        # Alternate gentle macro push-in & lateral dolly across unique interior cutaway scenes\n        if scene_idx % 3 == 0:\n            z_start, z_end = 1.00, 1.16\n            pan_x, pan_y = 16.0 * pan_dir, -6.0\n        elif scene_idx % 3 == 1:\n            z_start, z_end = 1.14, 1.02\n            pan_x, pan_y = -18.0 * pan_dir, 6.0\n        else:\n            z_start, z_end = 1.02, 1.18\n            pan_x, pan_y = 10.0 * pan_dir, -10.0\n\n    ff_pipe = subprocess.Popen(\n        [\n            \"ffmpeg\",\n            \"-y\",\n            \"-hide_banner\",\n            \"-loglevel\",\n            \"error\",\n            \"-f\",\n            \"rawvideo\",\n            \"-vcodec\",\n            \"rawvideo\",\n            \"-pix_fmt\",\n            \"rgb24\",\n            \"-s\",\n            f\"{work_w}x{work_h}\",\n            \"-r\",\n            str(FPS),\n            \"-i\",\n            \"-\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"ultrafast\",\n            \"-crf\",\n            \"17\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            raw_mp4,\n        ],\n        stdin=subprocess.PIPE,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.PIPE,\n    )\n\n    try:\n        assert ff_pipe.stdin is not None\n        for f in range(total_frames):\n            u = f / float(max(1, total_frames - 1))\n            t_sec = f / float(FPS)\n            ease = _smoothstep(u)\n\n            zoom = z_start + (z_end - z_start) * ease\n            inv_zoom = 1.0 / zoom\n            cam_x = cx + dx * inv_zoom + pan_x * (ease - 0.5)\n            cam_y = cy + dy * inv_zoom + pan_y * (ease - 0.5)\n\n            lum_boost = None\n            if motion == \"heartbeat\":\n                p2 = (t_sec * 1.15) % 1.0\n                lub = math.exp(-((p2 - 0.16) / 0.075) ** 2)\n                dub = 0.55 * math.exp(-((p2 - 0.35) / 0.085) ** 2)\n                beat = lub + dub\n                scale_delta = -0.048 * beat * organ_mask * inv_zoom\n                map_x = cam_x + dx * scale_delta\n                map_y = cam_y + dy * (scale_delta * 1.06)\n                if beat > 0.02:\n                    lum_boost = (1.0 + 0.055 * beat * organ_mask, 1.0 + 0.01 * beat * organ_mask, 1.0 + 0.01 * beat * organ_mask)\n            elif motion == \"breathing\":\n                inhale = 0.5 - 0.5 * math.cos(math.tau * 0.45 * t_sec)\n                sx = -0.046 * inhale * organ_mask * inv_zoom\n                sy = -0.032 * inhale * organ_mask * inv_zoom\n                map_x = cam_x + dx * sx\n                map_y = cam_y + dy * sy + 4.5 * inhale * organ_mask * inv_zoom\n            elif motion == \"peristalsis\":\n                wave_arg = ny * 3.0 - math.tau * 0.55 * t_sec\n                map_x = cam_x + np.sin(wave_arg) * 5.2 * organ_mask * inv_zoom\n                map_y = cam_y + np.cos(wave_arg) * 2.8 * organ_mask * inv_zoom\n            elif motion == \"neural_pulse\":\n                pulse = 0.5 + 0.5 * math.sin(math.tau * 0.65 * t_sec)\n                radial = -0.024 * pulse * organ_mask * inv_zoom\n                map_x = cam_x + dx * radial\n                map_y = cam_y + dy * radial\n                lum_boost = (1.0 + 0.035 * pulse * organ_mask, 1.0 + 0.045 * pulse * organ_mask, 1.0 + 0.055 * pulse * organ_mask)\n            else:  # cellular_flow\n                ang = math.tau * 0.50 * t_sec\n                map_x = cam_x + np.sin(ny * 2.6 + ang) * 3.8 * organ_mask * inv_zoom\n                map_y = cam_y + np.cos(nx * 2.4 + ang) * 3.4 * organ_mask * inv_zoom\n\n            warped = _bilinear_sample_rgb(base, map_x, map_y)\n            if lum_boost is not None:\n                r_m, g_m, b_m = lum_boost\n                warped[:, :, 0] *= r_m\n                warped[:, :, 1] *= g_m\n                warped[:, :, 2] *= b_m\n\n            frame_u8 = np.clip(warped, 0.0, 255.0).astype(np.uint8)\n            ff_pipe.stdin.write(frame_u8.tobytes())\n\n        ff_pipe.stdin.close()\n        stderr_out = ff_pipe.stderr.read().decode(\"utf-8\", errors=\"ignore\") if ff_pipe.stderr else \"\"\n        ret = ff_pipe.wait()\n        if ret != 0:\n            raise RuntimeError(f\"Cinema keyframe FFmpeg failed ({ret}): {stderr_out[-400:]}\")\n    finally:\n        if ff_pipe.stdin and not ff_pipe.stdin.closed:\n            ff_pipe.stdin.close()\n\n    pts_stretch = \"\"\n    rendered_sec = total_frames / float(FPS)\n    if duration > rendered_sec + 0.15:\n        factor = min(2.2, duration / max(0.5, rendered_sec))\n        pts_stretch = f\"setpts={factor:.4f}*PTS,\"\n\n    filter_complex = (\n        f\"[0:v]{pts_stretch}scale={width}:{height}:flags=lanczos,\"\n        f\"eq=contrast=1.05:saturation=1.06:brightness=0.005,fps={FPS},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_mp4,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef _draw_centered_outlined_text(\n    draw: ImageDraw.ImageDraw,\n    text: str,\n    y: int,\n    width: int,\n    font: ImageFont.FreeTypeFont,\n    fill: tuple[int, int, int, int],\n    stroke_fill: tuple[int, int, int, int] = (6, 8, 14, 245),\n    stroke_width: int = 6,\n) -> int:\n    bbox = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)\n    tw = bbox[2] - bbox[0]\n    th = bbox[3] - bbox[1]\n    x = max(24, (width - tw) // 2)\n    draw.text((x, y + 5), text, font=font, fill=(0, 0, 0, 170), stroke_width=stroke_width + 2, stroke_fill=(0, 0, 0, 170))\n    draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill)\n    return th\n\n\ndef create_overlay_png(\n    out_path: str,\n    width: int,\n    height: int,\n    label: str,\n    is_short: bool,\n    chapter_title: str = \"\",\n    chapter_num: int = 0,\n    hook_kicker: str = \"\",\n    hook_highlight: str = \"\",\n) -> str:\n    \"\"\"\n    Create ultra-clean @thebrainmazeTBM-style overlay:\n      - ZERO distracting top pills on Shorts (leaves 100% of the 3D medical illustration clean!)\n      - Tiny refined top-left channel monogram line (just like TBM's subtle top-left mark)\n      - Iconic White + Gold-Yellow (#FFD43B) Opening Hook Title ONLY on Scene 0\n      - Clean Chapter Card banner on 16:9 Long Documentaries\n    \"\"\"\n    overlay = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    draw = ImageDraw.Draw(overlay)\n\n    if is_short:\n        # Subtle @thebrainmazeTBM-inspired minimal vertical accent line + tiny monogram at top-left\n        draw.rectangle((48, 0, 52, 168), fill=(255, 255, 255, 195))\n        brand_font = load_font(20)\n        draw.text((62, 142), \"MS\", font=brand_font, fill=(255, 255, 255, 195))\n\n        # Scene 0 Opening Hook Title only (clean White Kicker + Gold-Yellow Keyword)\n        kicker_txt = str(hook_kicker or \"\").strip().upper()[:34]\n        highlight_txt = str(hook_highlight or \"\").strip().upper()[:22]\n        if kicker_txt or highlight_txt:\n            scrim_h = int(height * 0.30)\n            grad = np.linspace(0.0, 1.0, scrim_h, dtype=np.float32) ** 1.5\n            alpha_band = np.clip(grad * 175.0, 0, 175).astype(np.uint8)\n            scrim_arr = np.zeros((scrim_h, width, 4), dtype=np.uint8)\n            scrim_arr[:, :, 0] = 6\n            scrim_arr[:, :, 1] = 8\n            scrim_arr[:, :, 2] = 12\n            scrim_arr[:, :, 3] = alpha_band[:, None]\n            overlay.paste(Image.fromarray(scrim_arr, mode=\"RGBA\"), (0, height - scrim_h))\n            draw = ImageDraw.Draw(overlay)\n\n            base_y = height - 475\n            if kicker_txt:\n                k_font = load_font(48 if len(kicker_txt) <= 22 else 42)\n                kh = _draw_centered_outlined_text(\n                    draw,\n                    kicker_txt,\n                    y=base_y,\n                    width=width,\n                    font=k_font,\n                    fill=(255, 255, 255, 255),\n                    stroke_width=5,\n                )\n                base_y += kh + 14\n            if highlight_txt:\n                h_font = load_font(76 if len(highlight_txt) <= 14 else 62)\n                _draw_centered_outlined_text(\n                    draw,\n                    highlight_txt,\n                    y=base_y,\n                    width=width,\n                    font=h_font,\n                    fill=(255, 212, 59, 255),  # Signature Gold-Yellow #FFD43B\n                    stroke_width=7,\n                )\n    else:\n        # Profile A 16:9 Documentary subtle chapter title card\n        if chapter_title:\n            ch_font_sm = load_font(22)\n            ch_font_lg = load_font(40)\n            kicker = f\"CHAPTER {chapter_num:02d}\" if chapter_num > 0 else \"CHAPTER\"\n            title_clean = str(chapter_title).strip()[:58]\n            bx0, by0, bx1, by1 = 54, height - 182, min(width - 54, 1100), height - 58\n            draw.rounded_rectangle(\n                (bx0, by0, bx1, by1),\n                radius=18,\n                fill=(8, 11, 20, 210),\n                outline=(255, 212, 59, 200),\n                width=2,\n            )\n            draw.rounded_rectangle((bx0 + 16, by0 + 18, bx0 + 24, by1 - 18), radius=4, fill=(255, 212, 59, 255))\n            draw.text((bx0 + 44, by0 + 19), kicker, font=ch_font_sm, fill=(255, 212, 59, 255))\n            draw.text((bx0 + 44, by0 + 52), title_clean, font=ch_font_lg, fill=(255, 255, 255, 255))\n\n    overlay.save(out_path)\n    return out_path\n\n\ndef build_shorts_ass_subtitles(scenes_with_timing: list[tuple[dict, float, float]], ass_path: str) -> str:\n    \"\"\"\n    Build clean @thebrainmazeTBM-style crisp 2-line white subtitles for 1080x1920 Shorts:\n      - Exact clean typography matching TBM's real Shorts (48px bold white, tight dark outline,\n        positioned cleanly at MarginV=420 so YouTube UI never covers it and the 3D organ stays center-stage).\n      - Skips overlapping captions on Scene 0 when the bold White + Gold-Yellow Opening Hook Title is shown.\n    \"\"\"\n    header = \"\"\"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: BrainMazeCap,DejaVu Sans,48,&H00FFFFFF,&H003BD4FF,&H00080A10,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,110,110,420,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n\"\"\"\n    def fmt_ts(sec: float) -> str:\n        cs = int(round(max(0.0, sec) * 100))\n        h = cs // 360000\n        m = (cs % 360000) // 6000\n        s = (cs % 6000) // 100\n        c = cs % 100\n        return f\"{h}:{m:02d}:{s:02d}.{c:02d}\"\n\n    lines = [header]\n    for s_idx, (scene, t_start, t_end) in enumerate(scenes_with_timing):\n        if s_idx == 0 and (scene.get(\"hook_kicker\") or scene.get(\"hook_highlight\")):\n            continue\n        words = clean_narration_text(scene.get(\"narration\") or \"\").split()\n        if not words:\n            continue\n        # Clean 4-6 word readable phrases (matching @thebrainmazeTBM's natural 2-line medical subtitles)\n        chunks = []\n        i = 0\n        while i < len(words):\n            rem = len(words) - i\n            chunk_len = 5 if rem >= 7 else (4 if rem >= 5 else rem)\n            chunks.append(\" \".join(words[i : i + chunk_len]))\n            i += chunk_len\n        seg_dur = max(0.35, (t_end - t_start) / max(1, len(chunks)))\n        for idx, chunk in enumerate(chunks):\n            cs = t_start + idx * seg_dur\n            ce = min(t_end, cs + seg_dur)\n            safe_txt = chunk.replace(\"{\", \"\").replace(\"}\", \"\").replace(\"\\\\\", \"\")\n            lines.append(f\"Dialogue: 0,{fmt_ts(cs)},{fmt_ts(ce)},BrainMazeCap,,0,0,0,,{safe_txt}\\n\")\n\n    with open(ass_path, \"w\", encoding=\"utf-8\") as fh:\n        fh.writelines(lines)\n    return ass_path\n\n\ndef render_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    is_short: bool,\n    work_dir: Path,\n    base_seed: int,\n) -> str:\n    \"\"\"\n    Render one unique script-matched scene clip:\n      1) Native Veo 3 Fast / Omni Image-to-Video 3D medical clip (media_video) played smoothly at 30fps, OR\n      2) Unique 1:1 script-matched 3D anatomical keyframe animated with clean cinema macro push-in & subtle tissue pulse!\n    \"\"\"\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n    organ_motion = str(scene.get(\"organ_motion\") or \"heartbeat\").strip().lower()\n    camera_stage = str(scene.get(\"camera_stage\") or \"inside_organ_macro\").strip().lower()\n    image_provider = str(scene.get(\"image_provider\") or \"\").lower()\n    trim_bottom = \"pollinations\" in image_provider\n\n    overlay_png = create_overlay_png(\n        str(work_dir / f\"ov_{scene_idx:03d}.png\"),\n        width=width,\n        height=height,\n        label=str(scene.get(\"on_screen_label\") or \"\"),\n        is_short=is_short,\n        chapter_title=str(scene.get(\"chapter_title\") or \"\"),\n        chapter_num=int(scene.get(\"chapter_number\") or 0),\n        hook_kicker=str(scene.get(\"hook_kicker\") or \"\") if scene_idx == 0 else \"\",\n        hook_highlight=str(scene.get(\"hook_highlight\") or \"\") if scene_idx == 0 else \"\",\n    )\n\n    media_video = scene.get(\"media_video\")\n    media_image = scene.get(\"media_image\")\n    has_video = bool(media_video and os.path.exists(media_video) and os.path.getsize(media_video) > 25000)\n    has_image = bool(media_image and os.path.exists(media_image) and os.path.getsize(media_image) > 10000)\n\n    if not has_video and not has_image:\n        media_image = render_procedural_3d_science_frame(\n            str(work_dir / f\"proc_{scene_idx:03d}.jpg\"),\n            width=width,\n            height=height,\n            scene=scene,\n            seed=base_seed + scene_idx * 37,\n        )\n        has_image = True\n\n    if has_video:\n        clip_dur = probe_duration(media_video)\n        req_start = max(0.0, float(scene.get(\"media_start_sec\") or 0.0))\n        seek_sec = 0.0\n        if clip_dur > duration + 0.8:\n            max_start = max(0.3, clip_dur - duration - 0.15)\n            seek_sec = req_start % max_start\n\n        filter_complex = (\n            f\"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,\"\n            f\"crop={width}:{height},eq=contrast=1.05:saturation=1.06,fps={FPS},format=yuv420p[bg];\"\n            f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n        )\n        video_cmd = [\"-stream_loop\", \"-1\"]\n        if seek_sec > 0.15:\n            video_cmd.extend([\"-ss\", f\"{seek_sec:.2f}\"])\n        video_cmd.extend(\n            [\n                \"-i\",\n                media_video,\n                \"-loop\",\n                \"1\",\n                \"-i\",\n                overlay_png,\n                \"-filter_complex\",\n                filter_complex,\n                \"-map\",\n                \"[v]\",\n                \"-t\",\n                f\"{duration:.3f}\",\n                \"-an\",\n                \"-c:v\",\n                \"libx264\",\n                \"-preset\",\n                \"veryfast\",\n                \"-crf\",\n                \"19\",\n                \"-pix_fmt\",\n                \"yuv420p\",\n                out_clip,\n            ]\n        )\n        try:\n            run_ffmpeg(video_cmd)\n            if os.path.exists(out_clip) and os.path.getsize(out_clip) > 15000:\n                return out_clip\n        except Exception as err:\n            print(f\"[Video] Scene {scene_idx} decode fallback ({err})\", file=sys.stderr)\n            if not has_image:\n                media_image = render_procedural_3d_science_frame(\n                    str(work_dir / f\"proc_fb_{scene_idx:03d}.jpg\"),\n                    width=width,\n                    height=height,\n                    scene=scene,\n                    seed=base_seed + scene_idx * 53,\n                )\n\n    try:\n        return render_living_organ_motion_clip(\n            image_path=media_image,\n            out_clip=out_clip,\n            duration=duration,\n            width=width,\n            height=height,\n            organ_motion=organ_motion,\n            camera_stage=camera_stage,\n            overlay_png=overlay_png,\n            is_short=is_short,\n            work_dir=work_dir,\n            scene_idx=scene_idx,\n            trim_bottom=trim_bottom,\n        )\n    except Exception as motion_err:\n        print(f\"[CinemaMotion] Scene {scene_idx} fallback ({motion_err})\", file=sys.stderr)\n\n    frames = max(15, int(round(duration * FPS)))\n    zp = f\"zoompan=z='min(1.18,1+0.0020*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}\"\n    prep_w = int(width * 1.18)\n    prep_h = int(height * 1.18)\n    filter_complex = (\n        f\"[0:v]scale={prep_w}:{prep_h}:force_original_aspect_ratio=increase,\"\n        f\"crop={prep_w}:{prep_h},{zp},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            media_image,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef xfade_chunk(clips: list[str], durations: list[float], out_path: str, fade_dur: float = 0.5) -> float:\n    \"\"\"Smooth cross-dissolve transition chain between unique script-matched 3D anatomical scenes.\"\"\"\n    if len(clips) == 1:\n        run_ffmpeg([\"-i\", clips[0], \"-c\", \"copy\", out_path])\n        return durations[0]\n\n    inputs: list[str] = []\n    for c in clips:\n        inputs.extend([\"-i\", c])\n\n    filters: list[str] = []\n    running_dur = durations[0]\n    prev_label = \"[0:v]\"\n    for i in range(1, len(clips)):\n        offset = max(0.1, running_dur - fade_dur)\n        next_label = f\"[v{i}]\" if i < len(clips) - 1 else \"[vout]\"\n        filters.append(f\"{prev_label}[{i}:v]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.3f}{next_label}\")\n        running_dur = offset + durations[i]\n        prev_label = next_label\n\n    run_ffmpeg(\n        inputs\n        + [\n            \"-filter_complex\",\n            \";\".join(filters),\n            \"-map\",\n            \"[vout]\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_path,\n        ]\n    )\n    return running_dur\n\n\ndef generate_hd_thumbnail(plan: dict, work_dir: Path, thumb_out: str) -> None:\n    \"\"\"Generate a sharp 1280x720 custom HD 3D anatomical documentary thumbnail.\"\"\"\n    src = plan.get(\"thumbnail_image\")\n    if not (src and os.path.exists(src) and os.path.getsize(src) > 10000):\n        first_scene = (plan.get(\"scenes\") or [{}])[0]\n        src = first_scene.get(\"media_image\")\n        if not (src and os.path.exists(src)):\n            src = render_procedural_3d_science_frame(\n                str(work_dir / \"thumb_proc.jpg\"),\n                width=1280,\n                height=720,\n                scene=first_scene,\n                seed=int(plan.get(\"seed\") or 777),\n            )\n    arr = _fit_cover_rgb(src, 1280, 720, trim_bottom_ratio=0.05).astype(np.uint8)\n    Image.fromarray(arr, mode=\"RGB\").save(thumb_out, quality=94)\n\n\ndef render_viral_short(plan: dict, out_mp4: str, work_dir: Path) -> None:\n    \"\"\"Profile B — Viral Shorts (1080x1920, 9:16, 1:1 unique script-matched scenes, Veo I2V / clean cinema motion, TBM captions).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-US-AndrewMultilingualNeural\")\n    seed = int(plan.get(\"seed\") or 101)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.20\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n    scenes_with_timing: list[tuple[dict, float, float]] = []\n    cursor = 0.0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=True, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"subtle whoosh\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.26\n        audio_segments.append(mixed)\n\n        seg_dur = min_len / SAMPLE_RATE\n        clip_target_dur = seg_dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=clip_target_dur,\n            width=1080,\n            height=1920,\n            is_short=True,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(clip_target_dur)\n        scenes_with_timing.append((scene, cursor, cursor + seg_dur))\n        cursor += seg_dur\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 5, 2), dtype=np.float32)\n    bed = synthesize_documentary_bed(len(full_audio), ambient_db=-30.0)\n    master_audio = full_audio + bed\n    master_audio = trim_silence_exact(master_audio, threshold=0.012, pad_sec=0.005)\n    audio_wav = str(work_dir / \"short_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    chunk_size = 8\n    chunk_files: list[str] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"short_chunk_{start:03d}.mp4\")\n        xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n\n    raw_video = str(work_dir / \"short_raw.mp4\")\n    if len(chunk_files) == 1:\n        raw_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"short_concat.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    ass_path = build_shorts_ass_subtitles(scenes_with_timing, str(work_dir / \"short_caps.ass\"))\n    escaped_ass = ass_path.replace(\"\\\\\", \"/\").replace(\":\", \"\\\\:\")\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-vf\",\n            f\"ass='{escaped_ass}'\",\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"medium\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n\ndef render_long_documentary(plan: dict, out_mp4: str, thumb_out: str | None, work_dir: Path) -> None:\n    \"\"\"Profile A — Long Documentary (1920x1080, 16:9, unique 3D medical scenes + Veo I2V, 0.5s crossfades, -24 dB bed).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-GB-RyanNeural\")\n    ambient_db = float(plan.get(\"ambientDb\") if plan.get(\"ambientDb\") is not None else -24.0)\n    seed = int(plan.get(\"seed\") or 505)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.5\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=False, work_dir=work_dir)\n        target_clip_dur = dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"ambient hum\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.20\n        audio_segments.append(mixed)\n\n        clip = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=target_clip_dur,\n            width=1920,\n            height=1080,\n            is_short=False,\n            work_dir=work_dir,\n            base_seed=seed,\n        )\n        clip_paths.append(clip)\n        clip_durs.append(target_clip_dur)\n\n    chunk_size = 10\n    chunk_files: list[str] = []\n    chunk_durs: list[float] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"chunk_{start:03d}.mp4\")\n        c_dur = xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n        chunk_durs.append(c_dur)\n\n    joined_video = str(work_dir / \"long_joined.mp4\")\n    if len(chunk_files) == 1:\n        joined_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"long_chunks.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", joined_video])\n\n    full_vo = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 10, 2), dtype=np.float32)\n    ambient_bed = synthesize_documentary_bed(len(full_vo), ambient_db=ambient_db)\n    master_audio = full_vo + ambient_bed\n    audio_wav = str(work_dir / \"long_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            joined_video,\n            \"-i\",\n            audio_wav,\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"copy\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n    if thumb_out:\n        generate_hd_thumbnail(plan, work_dir, thumb_out)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Micro & Macro Science @thebrainmazeTBM-Grade 3D Renderer v8.0\")\n    parser.add_argument(\"--plan\", required=True, help=\"Path to render-plan.json\")\n    parser.add_argument(\"--out\", required=True, help=\"Output MP4 path\")\n    parser.add_argument(\"--thumb\", default=\"\", help=\"Optional 1280x720 thumbnail output path\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as fh:\n        plan = json.load(fh)\n\n    work_dir = Path(\"_sci_work\")\n    work_dir.mkdir(parents=True, exist_ok=True)\n\n    fmt = str(plan.get(\"format\") or \"short\").lower()\n    if fmt == \"long\":\n        render_long_documentary(plan, args.out, args.thumb or None, work_dir)\n    else:\n        render_viral_short(plan, args.out, work_dir)\n\n    print(f\"[Renderer v8.0] Success -> {args.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+const RENDERER_FILE = './stickman_render.py';
+const STICKMAN_RENDER_PY = "#!/usr/bin/env python3\n\"\"\"\nStickMind Lab — 30FPS Animated Stickman Explainer Engine (v11.0)\n\"\"\"\nimport argparse\nimport asyncio\nimport json\nimport math\nimport os\nimport re\nimport subprocess\nimport sys\nimport wave\nfrom pathlib import Path\n\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFont\nfrom scipy import signal\n\nSAMPLE_RATE = 48000\nFPS = 30\n\nFONT_CANDIDATES = [\n    \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf\",\n    \"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\",\n]\n\nFONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}\n\n\ndef load_font(size: int) -> ImageFont.FreeTypeFont:\n    if size in FONT_CACHE:\n        return FONT_CACHE[size]\n    for path in FONT_CANDIDATES:\n        if os.path.exists(path):\n            try:\n                fnt = ImageFont.truetype(path, size)\n                FONT_CACHE[size] = fnt\n                return fnt\n            except Exception:\n                pass\n    fnt = ImageFont.load_default()\n    FONT_CACHE[size] = fnt\n    return fnt\n\n\ndef run_ffmpeg(args: list[str]) -> None:\n    cmd = [\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\"] + args\n    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)\n    if proc.returncode != 0:\n        raise RuntimeError(f\"FFmpeg failed ({proc.returncode}): {proc.stderr[-800:]}\")\n\n\ndef probe_duration(path: str) -> float:\n    try:\n        out = subprocess.check_output(\n            [\n                \"ffprobe\",\n                \"-v\",\n                \"error\",\n                \"-show_entries\",\n                \"format=duration\",\n                \"-of\",\n                \"default=noprint_wrappers=1:nokey=1\",\n                path,\n            ],\n            text=True,\n        ).strip()\n        val = float(out)\n        return val if val > 0.1 else 0.0\n    except Exception:\n        return 0.0\n\n\ndef decode_audio_to_stereo_f32(path: str) -> np.ndarray:\n    cmd = [\n        \"ffmpeg\",\n        \"-y\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-i\",\n        path,\n        \"-ac\",\n        \"2\",\n        \"-ar\",\n        str(SAMPLE_RATE),\n        \"-f\",\n        \"f32le\",\n        \"pipe:1\",\n    ]\n    raw = subprocess.check_output(cmd)\n    if not raw:\n        return np.zeros((0, 2), dtype=np.float32)\n    arr = np.frombuffer(raw, dtype=np.float32)\n    frames = len(arr) // 2\n    return arr[: frames * 2].reshape(frames, 2).copy()\n\n\ndef trim_silence_exact(audio: np.ndarray, threshold: float = 0.014, pad_sec: float = 0.02) -> np.ndarray:\n    \"\"\"Remove leading & trailing silence for snappy stickman pacing and seamless loop cuts.\"\"\"\n    if len(audio) == 0:\n        return audio\n    env = np.max(np.abs(audio), axis=1)\n    idx = np.where(env > threshold)[0]\n    if len(idx) == 0:\n        return audio\n    pad = int(pad_sec * SAMPLE_RATE)\n    start = max(0, int(idx[0]) - pad)\n    end = min(len(audio), int(idx[-1]) + pad)\n    return audio[start:end]\n\n\ndef compute_lip_sync_envelope(audio: np.ndarray, total_frames: int) -> np.ndarray:\n    \"\"\"Compute normalized per-frame speech loudness [0..1] for real-time stickman lip-sync.\"\"\"\n    if len(audio) == 0 or total_frames <= 0:\n        return np.zeros(max(1, total_frames), dtype=np.float32)\n    mono = np.mean(np.abs(audio), axis=1)\n    samples_per_frame = max(1, len(mono) // total_frames)\n    env = np.zeros(total_frames, dtype=np.float32)\n    for f in range(total_frames):\n        s0 = f * samples_per_frame\n        s1 = min(len(mono), s0 + samples_per_frame)\n        if s1 > s0:\n            env[f] = float(np.sqrt(np.mean(mono[s0:s1] ** 2)))\n    peak = float(np.percentile(env, 95)) if len(env) else 0.0\n    if peak > 0.005:\n        env = np.clip(env / (peak * 0.92), 0.0, 1.0)\n    else:\n        env[:] = 0.0\n    # Smooth slightly across neighboring frames so jaw motion looks fluid\n    if total_frames >= 3:\n        env = np.convolve(env, np.array([0.22, 0.56, 0.22], dtype=np.float32), mode=\"same\")\n    return env\n\n\ndef save_wav_stereo(path: str, audio: np.ndarray) -> None:\n    peak = float(np.max(np.abs(audio))) if len(audio) else 0.0\n    if peak > 0.96:\n        audio = audio * (0.94 / peak)\n    pcm = np.clip(audio * 32767.0, -32768.0, 32767.0).astype(np.int16)\n    with wave.open(path, \"wb\") as wf:\n        wf.setnchannels(2)\n        wf.setsampwidth(2)\n        wf.setframerate(SAMPLE_RATE)\n        wf.writeframes(pcm.tobytes())\n\n\nasync def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: str) -> None:\n    import edge_tts\n\n    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)\n    await comm.save(out_mp3)\n\n\ndef clean_narration_text(raw_text: str) -> str:\n    \"\"\"Strip any stray stage directions, speaker tags, or prompt leaks before TTS & captions.\"\"\"\n    txt = str(raw_text or \"\").strip()\n    txt = re.sub(r\"\\[[^\\]]*\\]\", \" \", txt)\n    txt = re.sub(r\"\\([^)]*\\)\", \" \", txt)\n    txt = re.sub(r\"^(?:narrator|stickman|host|speaker|voiceover|doctor)\\s*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"^read in a calm[^:]*:\\s*\", \"\", txt, flags=re.IGNORECASE)\n    txt = re.sub(r\"\\s+\", \" \", txt).strip()\n    return txt\n\n\ndef synthesize_scene_voiceover(\n    scene: dict,\n    scene_idx: int,\n    voice: str,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[np.ndarray, float]:\n    \"\"\"Synthesize crisp, engaging storytelling narration via edge-tts (or validated WAV).\"\"\"\n    provided_wav = scene.get(\"audio_wav\")\n    target_dur = float(scene.get(\"duration_seconds\") or (3.4 if is_short else 5.8))\n    text = clean_narration_text(scene.get(\"narration\") or \"\")\n    word_count = max(1, len(text.split()))\n    max_reasonable_dur = max(6.5, word_count * 0.72 + 2.5)\n\n    audio = np.zeros((0, 2), dtype=np.float32)\n\n    if provided_wav and os.path.exists(provided_wav) and os.path.getsize(provided_wav) > 2000:\n        try:\n            decoded = decode_audio_to_stereo_f32(provided_wav)\n            if 0.35 <= (len(decoded) / SAMPLE_RATE) <= max_reasonable_dur:\n                audio = decoded\n        except Exception:\n            audio = np.zeros((0, 2), dtype=np.float32)\n\n    if len(audio) < SAMPLE_RATE // 4 and text:\n        mp3_path = str(work_dir / f\"tts_{scene_idx:03d}.mp3\")\n        rate = \"+4%\" if is_short else \"+1%\"\n        for attempt in range(3):\n            try:\n                asyncio.run(_edge_tts_save(text, voice, rate, mp3_path))\n                if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:\n                    audio = decode_audio_to_stereo_f32(mp3_path)\n                    break\n            except Exception as err:\n                if attempt == 2:\n                    print(f\"[TTS] Scene {scene_idx} fallback ({err})\", file=sys.stderr)\n\n    if len(audio) > 0:\n        if is_short:\n            audio = trim_silence_exact(audio, threshold=0.014, pad_sec=0.025)\n            dur = len(audio) / SAMPLE_RATE\n            if dur < 2.1:\n                pad_n = int((2.15 - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n        else:\n            audio = trim_silence_exact(audio, threshold=0.012, pad_sec=0.07)\n            dur = len(audio) / SAMPLE_RATE\n            min_dur = max(4.2, min(target_dur, 7.2))\n            if dur < min_dur:\n                pad_n = int((min_dur - dur) * SAMPLE_RATE)\n                audio = np.vstack([audio, np.zeros((pad_n, 2), dtype=np.float32)])\n                dur = len(audio) / SAMPLE_RATE\n            return audio, dur\n\n    dur = max(2.4, min(3.8, target_dur)) if is_short else max(4.6, min(7.5, target_dur))\n    return np.zeros((int(dur * SAMPLE_RATE), 2), dtype=np.float32), dur\n\n\ndef synthesize_sfx_cue(cue_text: str, duration: float, rng: np.random.Generator) -> np.ndarray:\n    \"\"\"Synthesize crisp 48kHz stereo Stickman explainer & comic SFX cues.\"\"\"\n    cue = (cue_text or \"\").lower()\n    n = max(int(duration * SAMPLE_RATE), SAMPLE_RATE // 2)\n    out = np.zeros((n, 2), dtype=np.float32)\n\n    if any(k in cue for k in (\"ding\", \"idea\", \"lightbulb\", \"chime\", \"coin\", \"cash\", \"success\", \"trophy\")):\n        ln = min(int(0.65 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        bell = (\n            np.sin(2.0 * np.pi * 1174.66 * lt) * 0.16\n            + np.sin(2.0 * np.pi * 1760.0 * lt) * 0.10\n            + np.sin(2.0 * np.pi * 2349.32 * lt) * 0.05\n        ) * np.exp(-lt * 5.8)\n        out[:ln, 0] += bell\n        out[:ln, 1] += bell * 0.96\n    elif any(k in cue for k in (\"pop\", \"bubble\", \"click\", \"check\", \"snap\")):\n        ln = min(int(0.14 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        f_sweep = 360.0 + 980.0 * np.exp(-lt * 22.0)\n        pop = np.sin(2.0 * np.pi * f_sweep * lt) * np.exp(-lt * 34.0) * 0.28\n        out[:ln, 0] += pop\n        out[:ln, 1] += pop\n    elif any(k in cue for k in (\"buzzer\", \"wrong\", \"error\", \"alert\", \"warning\", \"crash\", \"drain\")):\n        ln = min(int(0.45 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        buzz = (\n            np.sin(2.0 * np.pi * 155.0 * lt) * 0.16\n            + np.sin(2.0 * np.pi * 232.0 * lt) * 0.10\n        ) * np.exp(-lt * 5.2)\n        out[:ln, 0] += buzz\n        out[:ln, 1] += buzz\n    elif any(k in cue for k in (\"tick\", \"clock\", \"timer\", \"countdown\")):\n        for tick_t in np.arange(0.06, max(0.2, duration - 0.15), 0.50):\n            st = int(tick_t * SAMPLE_RATE)\n            ln = min(int(0.05 * SAMPLE_RATE), n - st)\n            if ln > 50 and st >= 0:\n                lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n                click = np.sin(2.0 * np.pi * 1650.0 * lt) * np.exp(-lt * 90.0) * 0.18\n                out[st : st + ln, 0] += click\n                out[st : st + ln, 1] += click\n    elif any(k in cue for k in (\"scribble\", \"chalk\", \"marker\", \"draw\", \"write\", \"sketch\")):\n        ln = min(int(0.42 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.11, ln).astype(np.float32)\n        b, a = signal.butter(3, [900 / (SAMPLE_RATE / 2), 3600 / (SAMPLE_RATE / 2)], btype=\"band\")\n        scratch = signal.lfilter(b, a, noise).astype(np.float32)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        mod = (0.5 + 0.5 * np.sin(2.0 * np.pi * 16.0 * lt)) * np.exp(-lt * 3.5)\n        out[:ln, 0] += scratch * mod * 0.55\n        out[:ln, 1] += scratch * mod * 0.55\n    elif any(k in cue for k in (\"impact\", \"boom\", \"shock\", \"sub-bass\", \"drop\", \"mindblown\")):\n        ln = min(int(0.65 * SAMPLE_RATE), n)\n        lt = np.linspace(0.0, ln / SAMPLE_RATE, ln, dtype=np.float32)\n        drop = np.sin(2.0 * np.pi * (95.0 * np.exp(-lt * 3.0) + 36.0) * lt) * np.exp(-lt * 4.8) * 0.30\n        out[:ln, 0] += drop\n        out[:ln, 1] += drop\n    else:\n        # Crisp transition whoosh\n        ln = min(int(0.32 * SAMPLE_RATE), n)\n        noise = rng.normal(0.0, 0.14, ln).astype(np.float32)\n        b, a = signal.butter(3, [220 / (SAMPLE_RATE / 2), 2600 / (SAMPLE_RATE / 2)], btype=\"band\")\n        whoosh = signal.lfilter(b, a, noise).astype(np.float32)\n        env = np.sin(np.linspace(0.0, np.pi, ln, dtype=np.float32)) ** 1.5\n        whoosh *= env * 0.30\n        out[:ln, 0] += whoosh * 0.94\n        out[:ln, 1] += whoosh\n\n    fade_n = min(int(0.04 * SAMPLE_RATE), n // 4)\n    if fade_n > 10:\n        fade = np.linspace(1.0, 0.0, fade_n, dtype=np.float32)[:, None]\n        out[-fade_n:] *= fade\n    return out\n\n\ndef synthesize_explainer_bed(total_samples: int, ambient_db: float = -26.0) -> np.ndarray:\n    \"\"\"Synthesize a clean, rhythmic minimalist explainer lo-fi pulse bed so Stickman videos feel lively.\"\"\"\n    t = np.linspace(0.0, total_samples / SAMPLE_RATE, total_samples, endpoint=False, dtype=np.float32)\n    # Warm gentle chord progression pulsing softly at 105 BPM (subtle under narration)\n    bar_idx = (np.floor(t / 2.28).astype(np.int32)) % 4\n    roots = np.array([130.81, 110.00, 146.83, 98.00], dtype=np.float32)[bar_idx]\n    thirds = np.array([164.81, 130.81, 174.61, 123.47], dtype=np.float32)[bar_idx]\n    fifths = np.array([196.00, 164.81, 220.00, 146.83], dtype=np.float32)[bar_idx]\n\n    pulse = 0.65 + 0.35 * np.sin(2.0 * np.pi * (105.0 / 60.0) * t)\n    phase_r = np.cumsum(2.0 * np.pi * roots / SAMPLE_RATE)\n    phase_3 = np.cumsum(2.0 * np.pi * thirds / SAMPLE_RATE)\n    phase_5 = np.cumsum(2.0 * np.pi * fifths / SAMPLE_RATE)\n\n    left = (0.34 * np.sin(phase_r) + 0.22 * np.sin(phase_3) + 0.16 * np.sin(phase_5)) * pulse\n    right = (0.34 * np.sin(phase_r + 0.18) + 0.22 * np.sin(phase_3 + 0.35) + 0.16 * np.sin(phase_5 + 0.22)) * pulse\n    stereo = np.stack([left, right], axis=1).astype(np.float32)\n    gain = 10.0 ** (ambient_db / 20.0)\n    return stereo * gain\n\n\n# ======================================================================================\n# 30FPS STICKMAN VISUAL ENGINE (THEMES, ARTICULATED SKELETON, LIP-SYNC, ANIMATED PROPS)\n# ======================================================================================\n\nTHEMES = {\n    \"dark_chalkboard\": {\n        \"bg_center\": (28, 36, 54),\n        \"bg_edge\": (13, 17, 26),\n        \"grid\": (44, 56, 80),\n        \"ink\": (246, 248, 252),\n        \"head_fill\": (22, 29, 44),\n        \"shadow\": (6, 9, 15),\n        \"accent\": (250, 204, 21),      # Gold #FACC15\n        \"accent2\": (56, 189, 248),     # Sky #38BDF8\n        \"positive\": (34, 197, 94),     # Emerald #22C55E\n        \"danger\": (244, 63, 94),       # Rose #F43F5E\n        \"muted\": (148, 163, 184),\n        \"ground\": (71, 85, 105),\n        \"card_bg\": (24, 32, 48),\n        \"card_border\": (56, 72, 102),\n    },\n    \"warm_whiteboard\": {\n        \"bg_center\": (252, 250, 244),\n        \"bg_edge\": (235, 230, 218),\n        \"grid\": (214, 208, 196),\n        \"ink\": (24, 24, 29),\n        \"head_fill\": (255, 254, 250),\n        \"shadow\": (185, 178, 165),\n        \"accent\": (234, 88, 12),       # Bold Orange-Amber\n        \"accent2\": (37, 99, 235),      # Royal Blue\n        \"positive\": (22, 163, 74),     # Green\n        \"danger\": (220, 38, 38),       # Crimson\n        \"muted\": (100, 116, 139),\n        \"ground\": (120, 113, 108),\n        \"card_bg\": (255, 255, 255),\n        \"card_border\": (203, 198, 188),\n    },\n    \"cream_sketch\": {\n        \"bg_center\": (248, 241, 227),\n        \"bg_edge\": (228, 217, 198),\n        \"grid\": (209, 197, 176),\n        \"ink\": (30, 41, 59),\n        \"head_fill\": (253, 249, 240),\n        \"shadow\": (178, 166, 146),\n        \"accent\": (217, 119, 6),       # Warm Amber\n        \"accent2\": (14, 116, 144),     # Deep Teal\n        \"positive\": (21, 128, 61),     # Forest Green\n        \"danger\": (185, 28, 28),       # Red Ink\n        \"muted\": (100, 116, 139),\n        \"ground\": (120, 113, 108),\n        \"card_bg\": (255, 252, 245),\n        \"card_border\": (196, 184, 164),\n    },\n}\n\nBG_CACHE: dict[tuple[str, int, int], Image.Image] = {}\n\n\ndef get_theme_dict(name: str) -> dict:\n    key = str(name or \"dark_chalkboard\").strip().lower()\n    if key in THEMES:\n        return THEMES[key]\n    return THEMES[\"dark_chalkboard\"]\n\n\ndef build_stage_background(theme_name: str, w: int, h: int) -> Image.Image:\n    \"\"\"Pre-render crisp studio chalkboard/whiteboard backdrop with soft spotlight & subtle architectural dot grid.\"\"\"\n    key = (theme_name, w, h)\n    if key in BG_CACHE:\n        return BG_CACHE[key]\n\n    th = get_theme_dict(theme_name)\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    nx = (xx - w * 0.5) / max(1.0, w * 0.55)\n    ny = (yy - h * 0.44) / max(1.0, h * 0.55)\n    rad = np.clip(np.sqrt(nx * nx + ny * ny), 0.0, 1.35)\n    t = np.clip(rad / 1.25, 0.0, 1.0) ** 1.35\n\n    bg = np.zeros((h, w, 3), dtype=np.float32)\n    for c in range(3):\n        bg[:, :, c] = th[\"bg_center\"][c] * (1.0 - t) + th[\"bg_edge\"][c] * t\n\n    img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8), mode=\"RGB\")\n    draw = ImageDraw.Draw(img)\n\n    # Subtle dot grid like modern whiteboard / studio animation tools\n    step = 44 if w >= 700 else 36\n    dot_col = th[\"grid\"]\n    for gy in range(step, h, step):\n        for gx in range(step, w, step):\n            draw.ellipse((gx - 1, gy - 1, gx + 1, gy + 1), fill=dot_col)\n\n    # Subtle framing border\n    pad = 22\n    draw.rounded_rectangle((pad, pad, w - pad, h - pad), radius=24, outline=th[\"card_border\"], width=2)\n\n    BG_CACHE[key] = img\n    return img\n\n\ndef _ease_out_back(u: float) -> float:\n    u = max(0.0, min(1.0, u))\n    c1 = 1.70158\n    c3 = c1 + 1.0\n    return 1.0 + c3 * ((u - 1.0) ** 3) + c1 * ((u - 1.0) ** 2)\n\n\ndef _thick_line(draw: ImageDraw.ImageDraw, p0: tuple[float, float], p1: tuple[float, float], color: tuple[int, int, int], width: int) -> None:\n    x0, y0 = p0\n    x1, y1 = p1\n    draw.line((x0, y0, x1, y1), fill=color, width=width)\n    r = max(1, width // 2)\n    draw.ellipse((x0 - r, y0 - r, x0 + r, y0 + r), fill=color)\n    draw.ellipse((x1 - r, y1 - r, x1 + r, y1 + r), fill=color)\n\n\ndef draw_stickman(\n    draw: ImageDraw.ImageDraw,\n    cx: float,\n    ground_y: float,\n    scale: float,\n    pose: str,\n    emotion: str,\n    t_sec: float,\n    mouth_open: float,\n    th: dict,\n    facing: float = 1.0,\n    tint_color: tuple[int, int, int] | None = None,\n) -> None:\n    \"\"\"\n    Draw an expressive, cleanly proportioned 30fps animated stickman character.\n    Supports 11 poses, 8 emotions, blinking, breathing, and real audio-reactive lip sync.\n    \"\"\"\n    ink = tint_color or th[\"ink\"]\n    sw = max(5, int(round(9.0 * scale)))\n    head_r = 46.0 * scale\n    torso_len = 112.0 * scale\n    upper_arm = 54.0 * scale\n    lower_arm = 50.0 * scale\n    upper_leg = 58.0 * scale\n    lower_leg = 56.0 * scale\n\n    pose_key = str(pose or \"explaining\").strip().lower()\n    emo_key = str(emotion or \"neutral\").strip().lower()\n\n    # Continuous life motion: breathing + energetic bounce when walking/running/celebrating\n    breath = math.sin(t_sec * 3.1) * 3.5 * scale\n    bob_y = 0.0\n    stride = 0.0\n    lean_x = 0.0\n\n    if pose_key == \"walking\":\n        stride = math.sin(t_sec * 6.4)\n        bob_y = -abs(math.cos(t_sec * 6.4)) * 9.0 * scale\n        lean_x = 8.0 * facing * scale\n    elif pose_key == \"running\":\n        stride = math.sin(t_sec * 11.0)\n        bob_y = -abs(math.cos(t_sec * 11.0)) * 16.0 * scale\n        lean_x = 20.0 * facing * scale\n    elif pose_key == \"celebrating\":\n        bob_y = -abs(math.sin(t_sec * 7.2)) * 22.0 * scale\n    elif pose_key in (\"stressed\", \"shocked\"):\n        lean_x = math.sin(t_sec * 24.0) * 2.5 * scale\n        bob_y = -3.0 * scale\n    elif pose_key == \"sitting_phone\":\n        lean_x = 12.0 * facing * scale\n        bob_y = 22.0 * scale\n\n    # Ground contact shadow\n    sh_rx = 48.0 * scale\n    sh_ry = 9.0 * scale\n    draw.ellipse((cx - sh_rx, ground_y - sh_ry, cx + sh_rx, ground_y + sh_ry), fill=th[\"shadow\"])\n\n    # Anchor joints\n    hip_x = cx + lean_x * 0.25\n    hip_y = ground_y - (upper_leg + lower_leg) * 0.93 + bob_y\n    shoulder_x = hip_x + lean_x\n    shoulder_y = hip_y - torso_len + breath\n    head_cx = shoulder_x + lean_x * 0.18 + math.sin(t_sec * 2.4) * 2.2 * scale\n    head_cy = shoulder_y - head_r - 12.0 * scale + math.sin(t_sec * 4.2) * (1.8 * mouth_open * scale)\n\n    # ---- LEGS ----\n    if pose_key in (\"walking\", \"running\"):\n        amp = 38.0 if pose_key == \"running\" else 24.0\n        l_foot = (hip_x + stride * amp * scale, ground_y - max(0.0, stride) * 14.0 * scale)\n        r_foot = (hip_x - stride * amp * scale, ground_y - max(0.0, -stride) * 14.0 * scale)\n        l_knee = ((hip_x + l_foot[0]) * 0.5 + 10.0 * facing * scale, (hip_y + l_foot[1]) * 0.5 - 6.0 * scale)\n        r_knee = ((hip_x + r_foot[0]) * 0.5 + 10.0 * facing * scale, (hip_y + r_foot[1]) * 0.5 - 6.0 * scale)\n    elif pose_key == \"celebrating\":\n        spread = (26.0 + 10.0 * abs(math.sin(t_sec * 7.2))) * scale\n        l_foot = (hip_x - spread, ground_y + bob_y * 0.55)\n        r_foot = (hip_x + spread, ground_y + bob_y * 0.55)\n        l_knee = (hip_x - spread * 0.72, (hip_y + l_foot[1]) * 0.5)\n        r_knee = (hip_x + spread * 0.72, (hip_y + r_foot[1]) * 0.5)\n    elif pose_key == \"sitting_phone\":\n        # Draw simple stool/chair outline behind hip\n        stool_y = hip_y + 8.0 * scale\n        _thick_line(draw, (hip_x - 32 * scale, stool_y), (hip_x + 24 * scale, stool_y), th[\"muted\"], max(3, sw - 3))\n        _thick_line(draw, (hip_x - 24 * scale, stool_y), (hip_x - 28 * scale, ground_y), th[\"muted\"], max(3, sw - 3))\n        _thick_line(draw, (hip_x + 16 * scale, stool_y), (hip_x + 20 * scale, ground_y), th[\"muted\"], max(3, sw - 3))\n        l_knee = (hip_x + 42.0 * facing * scale, hip_y + 12.0 * scale)\n        r_knee = (hip_x + 54.0 * facing * scale, hip_y + 18.0 * scale)\n        l_foot = (l_knee[0] + 6.0 * facing * scale, ground_y)\n        r_foot = (r_knee[0] + 10.0 * facing * scale, ground_y)\n    else:\n        stance = 24.0 * scale\n        l_foot = (hip_x - stance, ground_y)\n        r_foot = (hip_x + stance, ground_y)\n        l_knee = (hip_x - stance * 0.75, (hip_y + ground_y) * 0.5)\n        r_knee = (hip_x + stance * 0.75, (hip_y + ground_y) * 0.5)\n\n    _thick_line(draw, (hip_x, hip_y), l_knee, ink, sw)\n    _thick_line(draw, l_knee, l_foot, ink, sw)\n    _thick_line(draw, (hip_x, hip_y), r_knee, ink, sw)\n    _thick_line(draw, r_knee, r_foot, ink, sw)\n\n    # ---- TORSO ----\n    _thick_line(draw, (hip_x, hip_y), (shoulder_x, shoulder_y), ink, sw + 1)\n\n    # ---- ARMS (Pose-driven animated kinematics) ----\n    wave = math.sin(t_sec * 4.5)\n    wave2 = math.cos(t_sec * 3.8)\n    l_elb = (shoulder_x - 34 * scale, shoulder_y + 38 * scale)\n    l_hand = (shoulder_x - 52 * scale, shoulder_y + 72 * scale)\n    r_elb = (shoulder_x + 36 * scale, shoulder_y + 34 * scale)\n    r_hand = (shoulder_x + 62 * scale, shoulder_y + 52 * scale)\n\n    if pose_key == \"pointing\":\n        # Right arm points up/out toward prop with energetic pulse\n        l_elb = (shoulder_x - 36 * facing * scale, shoulder_y + 36 * scale)\n        l_hand = (shoulder_x - 24 * facing * scale, shoulder_y + 68 * scale)\n        r_elb = (shoulder_x + 44 * facing * scale, shoulder_y - 6 * scale + wave * 5 * scale)\n        r_hand = (shoulder_x + 92 * facing * scale, shoulder_y - 44 * scale + wave * 8 * scale)\n    elif pose_key == \"thinking\":\n        # Hand tapping chin, other hand on hip\n        l_elb = (shoulder_x - 42 * scale, shoulder_y + 32 * scale)\n        l_hand = (hip_x - 16 * scale, hip_y - 10 * scale)\n        r_elb = (shoulder_x + 38 * facing * scale, shoulder_y + 24 * scale)\n        r_hand = (head_cx + 12 * facing * scale, head_cy + head_r * 0.85 + wave * 3 * scale)\n    elif pose_key == \"celebrating\":\n        l_elb = (shoulder_x - 44 * scale, shoulder_y - 24 * scale + wave * 8 * scale)\n        l_hand = (shoulder_x - 66 * scale, shoulder_y - 78 * scale + wave * 12 * scale)\n        r_elb = (shoulder_x + 44 * scale, shoulder_y - 24 * scale - wave * 8 * scale)\n        r_hand = (shoulder_x + 66 * scale, shoulder_y - 78 * scale - wave * 12 * scale)\n    elif pose_key in (\"stressed\", \"shocked\"):\n        # Both hands clutching sides of head\n        l_elb = (shoulder_x - 56 * scale, shoulder_y - 6 * scale)\n        l_hand = (head_cx - head_r * 0.96, head_cy + 4 * scale + wave * 3 * scale)\n        r_elb = (shoulder_x + 56 * scale, shoulder_y - 6 * scale)\n        r_hand = (head_cx + head_r * 0.96, head_cy + 4 * scale - wave * 3 * scale)\n    elif pose_key == \"facepalm\":\n        l_elb = (shoulder_x - 32 * scale, shoulder_y + 38 * scale)\n        l_hand = (shoulder_x - 40 * scale, shoulder_y + 78 * scale)\n        r_elb = (shoulder_x + 40 * facing * scale, shoulder_y + 10 * scale)\n        r_hand = (head_cx + 4 * facing * scale, head_cy + 2 * scale)\n    elif pose_key in (\"walking\", \"running\"):\n        amp_a = 42.0 if pose_key == \"running\" else 26.0\n        l_elb = (shoulder_x - stride * amp_a * 0.6 * scale, shoulder_y + 32 * scale)\n        l_hand = (shoulder_x - stride * amp_a * scale, shoulder_y + 52 * scale)\n        r_elb = (shoulder_x + stride * amp_a * 0.6 * scale, shoulder_y + 32 * scale)\n        r_hand = (shoulder_x + stride * amp_a * scale, shoulder_y + 52 * scale)\n    elif pose_key == \"sitting_phone\":\n        l_elb = (shoulder_x + 22 * facing * scale, shoulder_y + 36 * scale)\n        l_hand = (shoulder_x + 58 * facing * scale, shoulder_y + 22 * scale)\n        r_elb = (shoulder_x + 30 * facing * scale, shoulder_y + 42 * scale)\n        r_hand = (shoulder_x + 62 * facing * scale, shoulder_y + 26 * scale)\n        # Draw glowing smartphone in hands\n        px, py = l_hand[0] + 6 * facing * scale, l_hand[1] - 18 * scale\n        draw.rounded_rectangle(\n            (px - 10 * scale, py - 18 * scale, px + 10 * scale, py + 18 * scale),\n            radius=max(2, int(4 * scale)),\n            fill=th[\"accent2\"],\n            outline=ink,\n            width=max(2, int(3 * scale)),\n        )\n    else:\n        # 'explaining' — expressive natural gesturing synced with speech loudness\n        g_amp = (0.35 + 0.65 * mouth_open) * scale\n        l_elb = (shoulder_x - 42 * scale, shoulder_y + 26 * scale + wave2 * 6 * g_amp)\n        l_hand = (shoulder_x - 74 * scale, shoulder_y + 6 * scale + wave * 18 * g_amp)\n        r_elb = (shoulder_x + 44 * scale, shoulder_y + 20 * scale - wave * 6 * g_amp)\n        r_hand = (shoulder_x + 82 * scale, shoulder_y - 12 * scale - wave2 * 18 * g_amp)\n\n    _thick_line(draw, (shoulder_x, shoulder_y + 6 * scale), l_elb, ink, sw)\n    _thick_line(draw, l_elb, l_hand, ink, sw)\n    _thick_line(draw, (shoulder_x, shoulder_y + 6 * scale), r_elb, ink, sw)\n    _thick_line(draw, r_elb, r_hand, ink, sw)\n\n    # Round cartoon hands\n    hr = max(4, int(7.5 * scale))\n    draw.ellipse((l_hand[0] - hr, l_hand[1] - hr, l_hand[0] + hr, l_hand[1] + hr), fill=th[\"head_fill\"], outline=ink, width=max(2, sw // 2))\n    draw.ellipse((r_hand[0] - hr, r_hand[1] - hr, r_hand[0] + hr, r_hand[1] + hr), fill=th[\"head_fill\"], outline=ink, width=max(2, sw // 2))\n\n    # ---- HEAD ----\n    draw.ellipse(\n        (head_cx - head_r, head_cy - head_r, head_cx + head_r, head_cy + head_r),\n        fill=th[\"head_fill\"],\n        outline=ink,\n        width=sw,\n    )\n\n    # ---- FACE (Blinking Eyes, Expressive Eyebrows, Audio-Reactive Lip-Sync Mouth) ----\n    eye_dx = 15.0 * scale\n    eye_y = head_cy - 6.0 * scale\n    blink_cycle = t_sec % 3.4\n    is_blinking = 3.18 < blink_cycle < 3.32\n    eye_r = (6.8 if emo_key in (\"shocked\", \"mindblown\") else 5.2) * scale\n\n    for side in (-1, 1):\n        ex = head_cx + side * eye_dx + 3.0 * facing * scale\n        if is_blinking:\n            draw.line((ex - eye_r, eye_y, ex + eye_r, eye_y), fill=ink, width=max(3, int(4 * scale)))\n        elif emo_key in (\"happy\", \"celebrating\"):\n            draw.arc(\n                (ex - eye_r * 1.4, eye_y - eye_r, ex + eye_r * 1.4, eye_y + eye_r * 1.4),\n                start=200,\n                end=340,\n                fill=ink,\n                width=max(3, int(4.5 * scale)),\n            )\n        else:\n            draw.ellipse((ex - eye_r, eye_y - eye_r, ex + eye_r, eye_y + eye_r), fill=ink)\n            # Crisp specular highlight dot in eye\n            sp = max(1.5, 2.0 * scale)\n            draw.ellipse((ex - eye_r * 0.35 - sp, eye_y - eye_r * 0.35 - sp, ex - eye_r * 0.35 + sp, eye_y - eye_r * 0.35 + sp), fill=th[\"head_fill\"])\n\n        # Eyebrows\n        by = eye_y - 13.0 * scale\n        bw = max(3, int(4.2 * scale))\n        if emo_key == \"angry\":\n            draw.line((ex - 9 * scale, by - side * 5 * scale, ex + 9 * scale, by + side * 4 * scale), fill=ink, width=bw)\n        elif emo_key in (\"stressed\", \"sad\"):\n            draw.line((ex - 9 * scale, by + side * 4 * scale, ex + 9 * scale, by - side * 4 * scale), fill=ink, width=bw)\n        elif emo_key in (\"curious\", \"smug\"):\n            lift = -5.0 * scale if side == 1 else 2.0 * scale\n            draw.line((ex - 9 * scale, by + lift, ex + 9 * scale, by + lift - 3 * scale), fill=ink, width=bw)\n        elif emo_key in (\"shocked\", \"mindblown\"):\n            draw.arc((ex - 10 * scale, by - 9 * scale, ex + 10 * scale, by + 5 * scale), 200, 340, fill=ink, width=bw)\n\n    # Mouth (Audio-Reactive Lip Sync!)\n    my = head_cy + 17.0 * scale\n    mx = head_cx + 2.5 * facing * scale\n    mw = 13.0 * scale\n    if mouth_open > 0.14:\n        mh = (4.5 + 11.5 * mouth_open) * scale\n        draw.ellipse((mx - mw * 0.85, my - mh * 0.55, mx + mw * 0.85, my + mh * 0.75), fill=th[\"danger\"], outline=ink, width=max(2, int(3.5 * scale)))\n    else:\n        if emo_key in (\"happy\", \"celebrating\", \"smug\"):\n            draw.arc((mx - mw, my - 9 * scale, mx + mw, my + 9 * scale), 15, 165, fill=ink, width=max(3, int(4.5 * scale)))\n        elif emo_key in (\"shocked\", \"mindblown\"):\n            r_o = 7.5 * scale\n            draw.ellipse((mx - r_o, my - r_o, mx + r_o, my + r_o), fill=th[\"danger\"], outline=ink, width=max(2, int(3.5 * scale)))\n        elif emo_key in (\"angry\", \"stressed\", \"sad\"):\n            draw.arc((mx - mw, my - 2 * scale, mx + mw, my + 14 * scale), 195, 345, fill=ink, width=max(3, int(4.5 * scale)))\n        else:\n            draw.line((mx - mw * 0.8, my + 2 * scale, mx + mw * 0.8, my + 2 * scale), fill=ink, width=max(3, int(4.2 * scale)))\n\n    # Expressive emotion comic particles (sweat drop / mindblown lines / sparkles)\n    if emo_key in (\"stressed\", \"shocked\"):\n        drop_y = head_cy - head_r * 0.5 + ((t_sec * 42.0) % 24.0) * scale\n        drop_x = head_cx + head_r * 1.18\n        draw.polygon(\n            [(drop_x, drop_y - 10 * scale), (drop_x - 6 * scale, drop_y + 4 * scale), (drop_x + 6 * scale, drop_y + 4 * scale)],\n            fill=th[\"accent2\"],\n        )\n        draw.ellipse((drop_x - 6 * scale, drop_y, drop_x + 6 * scale, drop_y + 10 * scale), fill=th[\"accent2\"])\n    elif emo_key == \"mindblown\":\n        for k in range(6):\n            ang = -math.pi * 0.85 + k * (math.pi * 0.7 / 5.0) + math.sin(t_sec * 6.0) * 0.08\n            r0 = head_r * 1.25\n            r1 = head_r * (1.58 + 0.14 * math.sin(t_sec * 9.0 + k))\n            _thick_line(\n                draw,\n                (head_cx + math.cos(ang) * r0, head_cy + math.sin(ang) * r0),\n                (head_cx + math.cos(ang) * r1, head_cy + math.sin(ang) * r1),\n                th[\"accent\"],\n                max(3, int(4.5 * scale)),\n            )\n\n\ndef draw_animated_prop(\n    draw: ImageDraw.ImageDraw,\n    prop_name: str,\n    cx: float,\n    cy: float,\n    size: float,\n    t_sec: float,\n    pop_scale: float,\n    th: dict,\n) -> None:\n    \"\"\"Draw 12 bold, continuously animated explainer props/diagrams that visually act out the script.\"\"\"\n    s = size * max(0.05, pop_scale)\n    prop = str(prop_name or \"lightbulb\").strip().lower()\n    ink = th[\"ink\"]\n    w_line = max(3, int(round(5.0 * (s / 120.0))))\n\n    # Clean floating whiteboard card behind diagram so prop always pops with crisp hierarchy\n    card_w = s * 1.38\n    card_h = s * 1.05\n    draw.rounded_rectangle(\n        (cx - card_w, cy - card_h, cx + card_w, cy + card_h),\n        radius=max(12, int(24 * pop_scale)),\n        fill=th[\"card_bg\"],\n        outline=th[\"card_border\"],\n        width=3,\n    )\n\n    if prop == \"lightbulb\":\n        glow = 0.5 + 0.5 * math.sin(t_sec * 6.0)\n        br = s * 0.44\n        # Animated light rays\n        for k in range(8):\n            ang = k * (math.tau / 8.0) + t_sec * 0.35\n            r0 = br * 1.24\n            r1 = br * (1.52 + 0.18 * glow)\n            _thick_line(\n                draw,\n                (cx + math.cos(ang) * r0, cy - s * 0.10 + math.sin(ang) * r0),\n                (cx + math.cos(ang) * r1, cy - s * 0.10 + math.sin(ang) * r1),\n                th[\"accent\"],\n                max(3, w_line),\n            )\n        draw.ellipse((cx - br, cy - s * 0.10 - br, cx + br, cy - s * 0.10 + br), fill=th[\"accent\"], outline=ink, width=w_line)\n        # Screw base\n        bw = br * 0.48\n        draw.rounded_rectangle((cx - bw, cy + br * 0.72, cx + bw, cy + br * 1.28), radius=6, fill=th[\"muted\"], outline=ink, width=w_line)\n        # Inner filament\n        _thick_line(draw, (cx - br * 0.18, cy + br * 0.65), (cx - br * 0.12, cy - s * 0.10), ink, max(2, w_line - 2))\n        _thick_line(draw, (cx + br * 0.18, cy + br * 0.65), (cx + br * 0.12, cy - s * 0.10), ink, max(2, w_line - 2))\n        _thick_line(draw, (cx - br * 0.18, cy - s * 0.10), (cx + br * 0.18, cy - s * 0.10), ink, max(2, w_line - 2))\n\n    elif prop in (\"money_chart\", \"crash_chart\"):\n        is_up = prop == \"money_chart\"\n        col = th[\"positive\"] if is_up else th[\"danger\"]\n        x0, y0 = cx - s * 0.95, cy + s * 0.62\n        x1, y1 = cx + s * 0.95, cy - s * 0.62\n        # Axes\n        _thick_line(draw, (x0, y0), (x1, y0), th[\"muted\"], max(3, w_line - 1))\n        _thick_line(draw, (x0, y0), (x0, y1), th[\"muted\"], max(3, w_line - 1))\n        # Animated bars growing cleanly over time\n        grow = min(1.0, t_sec / 0.85)\n        heights = [0.22, 0.40, 0.56, 0.76, 0.95] if is_up else [0.92, 0.72, 0.54, 0.34, 0.18]\n        bar_w = (x1 - x0) / 7.0\n        pts = []\n        for idx, frac in enumerate(heights):\n            bx = x0 + (idx + 0.85) * ((x1 - x0) / 5.8)\n            pulse = 1.0 + 0.04 * math.sin(t_sec * 4.5 + idx)\n            bh = (y0 - y1) * frac * grow * pulse\n            draw.rounded_rectangle(\n                (bx - bar_w * 0.42, y0 - bh, bx + bar_w * 0.42, y0 - 2),\n                radius=6,\n                fill=col if idx >= 3 else th[\"accent2\"],\n                outline=ink,\n                width=max(2, w_line - 2),\n            )\n            pts.append((bx, y0 - bh - 12))\n        # Trend arrow line\n        for i in range(len(pts) - 1):\n            _thick_line(draw, pts[i], pts[i + 1], th[\"accent\"] if is_up else th[\"danger\"], max(3, w_line))\n        # Big symbol\n        fnt = load_font(max(24, int(36 * (s / 120.0))))\n        sym = \"$$$\" if is_up else \"DROP!\"\n        draw.text((cx - s * 0.78, y1 - 8), sym, font=fnt, fill=col)\n\n    elif prop == \"brain_gears\":\n        # Stylized twin brain lobes + two interlocking rotating gears\n        r_lobe = s * 0.52\n        draw.ellipse((cx - r_lobe * 1.45, cy - r_lobe * 0.9, cx + r_lobe * 0.15, cy + r_lobe * 0.85), fill=th[\"card_bg\"], outline=th[\"accent2\"], width=w_line)\n        draw.ellipse((cx - r_lobe * 0.15, cy - r_lobe * 0.9, cx + r_lobe * 1.45, cy + r_lobe * 0.85), fill=th[\"card_bg\"], outline=th[\"accent2\"], width=w_line)\n        # Spinning gears inside\n        for gx, gy, gr, spd, col in (\n            (cx - s * 0.32, cy - s * 0.02, s * 0.30, 1.8, th[\"accent\"]),\n            (cx + s * 0.30, cy + s * 0.08, s * 0.24, -2.25, th[\"positive\"]),\n        ):\n            for k in range(8):\n                ang = k * (math.tau / 8.0) + t_sec * spd\n                _thick_line(\n                    draw,\n                    (gx + math.cos(ang) * gr * 0.72, gy + math.sin(ang) * gr * 0.72),\n                    (gx + math.cos(ang) * gr * 1.18, gy + math.sin(ang) * gr * 1.18),\n                    col,\n                    max(4, w_line),\n                )\n            draw.ellipse((gx - gr * 0.82, gy - gr * 0.82, gx + gr * 0.82, gy + gr * 0.82), fill=col, outline=ink, width=max(2, w_line - 1))\n            draw.ellipse((gx - gr * 0.32, gy - gr * 0.32, gx + gr * 0.32, gy + gr * 0.32), fill=th[\"card_bg\"], outline=ink, width=max(2, w_line - 2))\n\n    elif prop == \"clock\":\n        cr = s * 0.68\n        draw.ellipse((cx - cr, cy - cr, cx + cr, cy + cr), fill=th[\"head_fill\"], outline=ink, width=w_line + 1)\n        # Tick marks\n        for k in range(12):\n            ang = k * (math.tau / 12.0)\n            _thick_line(\n                draw,\n                (cx + math.cos(ang) * cr * 0.78, cy + math.sin(ang) * cr * 0.78),\n                (cx + math.cos(ang) * cr * 0.92, cy + math.sin(ang) * cr * 0.92),\n                th[\"muted\"],\n                max(2, w_line - 2),\n            )\n        # Fast sweeping minute hand + hour hand\n        ang_m = t_sec * 4.2 - math.pi / 2.0\n        ang_h = t_sec * 0.55 - math.pi / 3.0\n        _thick_line(draw, (cx, cy), (cx + math.cos(ang_h) * cr * 0.48, cy + math.sin(ang_h) * cr * 0.48), ink, w_line + 1)\n        _thick_line(draw, (cx, cy), (cx + math.cos(ang_m) * cr * 0.72, cy + math.sin(ang_m) * cr * 0.72), th[\"danger\"], max(3, w_line - 1))\n        draw.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=th[\"accent\"], outline=ink, width=2)\n\n    elif prop == \"phone_scroll\":\n        pw, ph = s * 0.46, s * 0.78\n        draw.rounded_rectangle((cx - pw, cy - ph, cx + pw, cy + ph), radius=18, fill=th[\"shadow\"], outline=ink, width=w_line)\n        draw.rounded_rectangle((cx - pw + 8, cy - ph + 14, cx + pw - 8, cy + ph - 16), radius=10, fill=th[\"bg_center\"])\n        # Scrolling colorful feed cards inside phone\n        scroll = (t_sec * 90.0) % (ph * 0.85)\n        for k in range(4):\n            by = cy - ph + 26 + ((k * ph * 0.42 - scroll) % (ph * 1.55))\n            if cy - ph + 18 < by < cy + ph - 44:\n                col = [th[\"danger\"], th[\"accent\"], th[\"accent2\"], th[\"positive\"]][k % 4]\n                draw.rounded_rectangle((cx - pw + 16, by, cx + pw - 16, by + ph * 0.30), radius=8, fill=col)\n        # Floating red notification badges\n        pop_b = 1.0 + 0.12 * math.sin(t_sec * 8.0)\n        bx, by = cx + pw * 0.92, cy - ph * 0.72\n        br = 20.0 * (s / 120.0) * pop_b\n        draw.ellipse((bx - br, by - br, bx + br, by + br), fill=th[\"danger\"], outline=ink, width=3)\n        fnt = load_font(max(16, int(22 * (s / 120.0))))\n        draw.text((bx - 9, by - 12), \"99\", font=fnt, fill=(255, 255, 255))\n\n    elif prop == \"versus_check_x\":\n        # Left Red X Box vs Right Green Check Box\n        bw, bh = s * 0.56, s * 0.62\n        lx, rx = cx - s * 0.64, cx + s * 0.64\n        draw.rounded_rectangle((lx - bw, cy - bh, lx + bw, cy + bh), radius=16, fill=th[\"bg_center\"], outline=th[\"danger\"], width=w_line)\n        draw.rounded_rectangle((rx - bw, cy - bh, rx + bw, cy + bh), radius=16, fill=th[\"bg_center\"], outline=th[\"positive\"], width=w_line)\n        # Animated Red X\n        xr = s * 0.28 * (0.95 + 0.08 * math.sin(t_sec * 5.0))\n        _thick_line(draw, (lx - xr, cy - xr), (lx + xr, cy + xr), th[\"danger\"], w_line + 3)\n        _thick_line(draw, (lx + xr, cy - xr), (lx - xr, cy + xr), th[\"danger\"], w_line + 3)\n        # Animated Green Check\n        cr = s * 0.30 * (0.95 + 0.08 * math.cos(t_sec * 5.0))\n        _thick_line(draw, (rx - cr * 0.8, cy + cr * 0.05), (rx - cr * 0.15, cy + cr * 0.72), th[\"positive\"], w_line + 3)\n        _thick_line(draw, (rx - cr * 0.15, cy + cr * 0.72), (rx + cr * 0.9, cy - cr * 0.62), th[\"positive\"], w_line + 3)\n\n    elif prop == \"battery_drain\":\n        bw, bh = s * 0.85, s * 0.44\n        draw.rounded_rectangle((cx - bw, cy - bh, cx + bw, cy + bh), radius=14, fill=th[\"bg_center\"], outline=ink, width=w_line)\n        draw.rounded_rectangle((cx + bw, cy - bh * 0.42, cx + bw + 16, cy + bh * 0.42), radius=5, fill=ink)\n        lvl = 0.15 + 0.78 * (0.5 - 0.5 * math.cos(t_sec * 2.2))\n        col = th[\"danger\"] if lvl < 0.32 else (th[\"accent\"] if lvl < 0.65 else th[\"positive\"])\n        inner_w = (bw * 2.0 - 20.0) * lvl\n        draw.rounded_rectangle((cx - bw + 10, cy - bh + 10, cx - bw + 10 + inner_w, cy + bh - 10), radius=8, fill=col)\n\n    elif prop == \"trophy\":\n        pulse = 1.0 + 0.06 * math.sin(t_sec * 5.5)\n        tr = s * 0.46 * pulse\n        draw.pieslice((cx - tr, cy - tr * 1.15, cx + tr, cy + tr * 0.72), start=0, end=180, fill=th[\"accent\"], outline=ink, width=w_line)\n        draw.rectangle((cx - tr, cy - tr * 0.55, cx + tr, cy - tr * 0.15), fill=th[\"accent\"], outline=ink, width=w_line)\n        _thick_line(draw, (cx, cy + tr * 0.68), (cx, cy + tr * 1.15), th[\"accent\"], w_line + 4)\n        draw.rounded_rectangle((cx - tr * 0.62, cy + tr * 1.08, cx + tr * 0.62, cy + tr * 1.38), radius=6, fill=th[\"accent\"], outline=ink, width=w_line)\n        # Star sparkles\n        for dx, dy in ((-tr * 1.35, -tr * 0.45), (tr * 1.35, -tr * 0.55), (0, -tr * 1.15)):\n            sr = (8.0 + 5.0 * abs(math.sin(t_sec * 6.0 + dx))) * (s / 120.0)\n            _thick_line(draw, (cx + dx - sr, cy + dy), (cx + dx + sr, cy + dy), th[\"accent\"], 3)\n            _thick_line(draw, (cx + dx, cy + dy - sr), (cx + dx, cy + dy + sr), th[\"accent\"], 3)\n\n    elif prop == \"books_stack\":\n        colors = [th[\"accent2\"], th[\"positive\"], th[\"accent\"]]\n        for i, col in enumerate(colors):\n            bx = cx + (i - 1) * 10\n            by = cy + s * 0.48 - i * (s * 0.34)\n            draw.rounded_rectangle((bx - s * 0.72, by - s * 0.15, bx + s * 0.72, by + s * 0.15), radius=8, fill=col, outline=ink, width=w_line - 1)\n            draw.line((bx - s * 0.52, by, bx + s * 0.52, by), fill=th[\"head_fill\"], width=3)\n        # Rising knowledge arrow\n        ay_off = math.sin(t_sec * 5.0) * 8.0\n        _thick_line(draw, (cx + s * 0.92, cy + s * 0.45), (cx + s * 0.92, cy - s * 0.55 + ay_off), th[\"positive\"], w_line + 2)\n        _thick_line(draw, (cx + s * 0.92, cy - s * 0.55 + ay_off), (cx + s * 0.72, cy - s * 0.32 + ay_off), th[\"positive\"], w_line + 2)\n        _thick_line(draw, (cx + s * 0.92, cy - s * 0.55 + ay_off), (cx + s * 1.12, cy - s * 0.32 + ay_off), th[\"positive\"], w_line + 2)\n\n    elif prop == \"heart_pulse\":\n        beat = 1.0 + 0.12 * math.exp(-(((t_sec * 1.3) % 1.0 - 0.18) / 0.08) ** 2)\n        hr = s * 0.36 * beat\n        draw.ellipse((cx - hr * 1.18, cy - hr * 1.05, cx + hr * 0.08, cy + hr * 0.22), fill=th[\"danger\"])\n        draw.ellipse((cx - hr * 0.08, cy - hr * 1.05, cx + hr * 1.18, cy + hr * 0.22), fill=th[\"danger\"])\n        draw.polygon([(cx - hr * 1.12, cy - hr * 0.20), (cx + hr * 1.12, cy - hr * 0.20), (cx, cy + hr * 1.25)], fill=th[\"danger\"])\n        # Live ECG zig-zag across bottom\n        ecg_y = cy + s * 0.58\n        pts = [\n            (cx - s * 0.95, ecg_y),\n            (cx - s * 0.42, ecg_y),\n            (cx - s * 0.24, ecg_y - s * 0.36 * beat),\n            (cx - s * 0.05, ecg_y + s * 0.22),\n            (cx + s * 0.18, ecg_y - s * 0.16),\n            (cx + s * 0.95, ecg_y),\n        ]\n        for i in range(len(pts) - 1):\n            _thick_line(draw, pts[i], pts[i + 1], th[\"accent\"], max(3, w_line - 1))\n\n    else:\n        # 'warning_sign'\n        pulse = 1.0 + 0.07 * math.sin(t_sec * 7.5)\n        r = s * 0.68 * pulse\n        tri = [(cx, cy - r), (cx - r * 1.08, cy + r * 0.78), (cx + r * 1.08, cy + r * 0.78)]\n        draw.polygon(tri, fill=th[\"accent\"], outline=ink)\n        _thick_line(draw, tri[0], tri[1], ink, w_line)\n        _thick_line(draw, tri[1], tri[2], ink, w_line)\n        _thick_line(draw, tri[2], tri[0], ink, w_line)\n        _thick_line(draw, (cx, cy - r * 0.42), (cx, cy + r * 0.18), ink, w_line + 4)\n        draw.ellipse((cx - 8, cy + r * 0.35, cx + 8, cy + r * 0.52), fill=ink)\n\n\ndef draw_callout_header(\n    draw: ImageDraw.ImageDraw,\n    text: str,\n    cx: float,\n    y: float,\n    max_width: float,\n    pop_scale: float,\n    th: dict,\n    is_short: bool,\n) -> None:\n    \"\"\"Draw a bold animated whiteboard keyword callout with an underline swipe.\"\"\"\n    clean = str(text or \"\").strip().upper()[:30]\n    if not clean:\n        return\n    fsize = (44 if len(clean) <= 16 else 36) if is_short else (36 if len(clean) <= 20 else 30)\n    fnt = load_font(fsize)\n    bbox = draw.textbbox((0, 0), clean, font=fnt)\n    tw = bbox[2] - bbox[0]\n    th_h = bbox[3] - bbox[1]\n    if tw > max_width:\n        fnt = load_font(max(22, int(fsize * (max_width / max(1, tw)))))\n        bbox = draw.textbbox((0, 0), clean, font=fnt)\n        tw = bbox[2] - bbox[0]\n        th_h = bbox[3] - bbox[1]\n\n    tx = cx - tw * 0.5\n    ty = y\n    draw.text((tx + 2, ty + 3), clean, font=fnt, fill=th[\"shadow\"])\n    draw.text((tx, ty), clean, font=fnt, fill=th[\"ink\"])\n    # Animated marker underline swipe\n    ul_w = tw * min(1.0, pop_scale)\n    _thick_line(draw, (cx - ul_w * 0.5, ty + th_h + 12), (cx + ul_w * 0.5, ty + th_h + 12), th[\"accent\"], 6)\n\n\ndef render_stickman_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    lip_env: np.ndarray,\n    overlay_png: str,\n    is_short: bool,\n    work_dir: Path,\n) -> str:\n    \"\"\"\n    Render a 100% REAL 30FPS FRAME-BY-FRAME ANIMATED STICKMAN CLIP directly in Python + FFmpeg!\n    Zero still images, zero external video API fees, crisp lip-sync + expressive gestures + animated props!\n    \"\"\"\n    work_w = 720 if is_short else 960\n    work_h = 1280 if is_short else 540\n    total_frames = max(30, int(round(duration * FPS)))\n\n    theme_name = str(scene.get(\"theme\") or (\"dark_chalkboard\" if scene_idx % 3 != 1 else \"warm_whiteboard\")).strip().lower()\n    th = get_theme_dict(theme_name)\n    base_bg = build_stage_background(theme_name, work_w, work_h)\n\n    pose = str(scene.get(\"pose\") or \"explaining\").strip().lower()\n    emotion = str(scene.get(\"emotion\") or \"neutral\").strip().lower()\n    prop = str(scene.get(\"prop\") or \"lightbulb\").strip().lower()\n    callout = str(scene.get(\"callout_text\") or scene.get(\"on_screen_label\") or \"\").strip()\n\n    raw_mp4 = str(work_dir / f\"stick_raw_{scene_idx:03d}.mp4\")\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n\n    ff_pipe = subprocess.Popen(\n        [\n            \"ffmpeg\",\n            \"-y\",\n            \"-hide_banner\",\n            \"-loglevel\",\n            \"error\",\n            \"-f\",\n            \"rawvideo\",\n            \"-vcodec\",\n            \"rawvideo\",\n            \"-pix_fmt\",\n            \"rgb24\",\n            \"-s\",\n            f\"{work_w}x{work_h}\",\n            \"-r\",\n            str(FPS),\n            \"-i\",\n            \"-\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"ultrafast\",\n            \"-crf\",\n            \"18\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            raw_mp4,\n        ],\n        stdin=subprocess.PIPE,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.PIPE,\n    )\n\n    try:\n        assert ff_pipe.stdin is not None\n        for f in range(total_frames):\n            t_sec = f / float(FPS)\n            pop_u = _ease_out_back(min(1.0, t_sec / 0.28))\n            mouth_open = float(lip_env[min(f, len(lip_env) - 1)]) if len(lip_env) else 0.0\n\n            frame = base_bg.copy()\n            draw = ImageDraw.Draw(frame)\n\n            if is_short:\n                # 9:16 VERTICAL STAGE (720x1280)\n                ground_y = 925.0\n                _thick_line(draw, (64, ground_y + 4), (work_w - 64, ground_y + 4), th[\"ground\"], 5)\n\n                # Top callout keyword (skip on Scene 0 if Hook Title is shown below, or keep nicely above prop)\n                if callout:\n                    draw_callout_header(draw, callout, work_w * 0.5, 118.0, work_w - 120.0, pop_u, th, is_short=True)\n\n                if pose == \"versus_split\":\n                    # Iconic Viral 99% vs 1% Split-Screen Two-Stickman Comparison!\n                    _thick_line(draw, (work_w * 0.5, 220), (work_w * 0.5, ground_y), th[\"muted\"], 4)\n                    f_lbl = load_font(34)\n                    draw.text((130, 232), \"99%\", font=f_lbl, fill=th[\"danger\"])\n                    draw.text((work_w * 0.5 + 110, 232), \"TOP 1%\", font=f_lbl, fill=th[\"positive\"])\n                    draw_stickman(draw, work_w * 0.25, ground_y, 0.88, \"stressed\", \"stressed\", t_sec, mouth_open * 0.4, th, facing=1.0, tint_color=th[\"danger\"])\n                    draw_stickman(draw, work_w * 0.75, ground_y, 0.92, \"celebrating\", \"happy\", t_sec, mouth_open, th, facing=-1.0, tint_color=th[\"positive\"])\n                else:\n                    # Upper-middle Animated Visual Prop\n                    draw_animated_prop(draw, prop, work_w * 0.5, 405.0, 128.0, t_sec, pop_u, th)\n                    # Center-lower Expressive Talking Stickman gesturing cleanly below prop\n                    char_x = work_w * (0.48 if pose in (\"pointing\", \"thinking\") else 0.50)\n                    if pose in (\"walking\", \"running\"):\n                        char_x = work_w * 0.25 + ((t_sec * 120.0) % (work_w * 0.50))\n                    draw_stickman(draw, char_x, ground_y, 0.98, pose, emotion, t_sec, mouth_open, th, facing=1.0)\n            else:\n                # 16:9 WIDESCREEN STAGE (960x540)\n                ground_y = 455.0\n                _thick_line(draw, (52, ground_y + 4), (work_w - 52, ground_y + 4), th[\"ground\"], 4)\n\n                if pose == \"versus_split\":\n                    _thick_line(draw, (work_w * 0.5, 95), (work_w * 0.5, ground_y), th[\"muted\"], 4)\n                    f_lbl = load_font(30)\n                    draw.text((195, 102), \"99%\", font=f_lbl, fill=th[\"danger\"])\n                    draw.text((work_w * 0.5 + 175, 102), \"TOP 1%\", font=f_lbl, fill=th[\"positive\"])\n                    draw_stickman(draw, work_w * 0.26, ground_y, 0.86, \"stressed\", \"stressed\", t_sec, mouth_open * 0.4, th, facing=1.0, tint_color=th[\"danger\"])\n                    draw_stickman(draw, work_w * 0.74, ground_y, 0.88, \"celebrating\", \"happy\", t_sec, mouth_open, th, facing=-1.0, tint_color=th[\"positive\"])\n                    if callout:\n                        draw_callout_header(draw, callout, work_w * 0.5, 36.0, work_w - 140.0, pop_u, th, is_short=False)\n                else:\n                    # Left Stickman narrator pointing toward Right Whiteboard Diagram!\n                    char_x = 240.0\n                    if pose in (\"walking\", \"running\"):\n                        char_x = 130.0 + ((t_sec * 95.0) % 240.0)\n                    draw_stickman(draw, char_x, ground_y, 0.96, pose, emotion, t_sec, mouth_open, th, facing=1.0)\n                    if callout:\n                        draw_callout_header(draw, callout, 665.0, 52.0, 460.0, pop_u, th, is_short=False)\n                    draw_animated_prop(draw, prop, 665.0, 275.0, 125.0, t_sec, pop_u, th)\n\n            ff_pipe.stdin.write(frame.tobytes())\n\n        ff_pipe.stdin.close()\n        stderr_out = ff_pipe.stderr.read().decode(\"utf-8\", errors=\"ignore\") if ff_pipe.stderr else \"\"\n        ret = ff_pipe.wait()\n        if ret != 0:\n            raise RuntimeError(f\"Stickman FFmpeg pipe failed ({ret}): {stderr_out[-400:]}\")\n    finally:\n        if ff_pipe.stdin and not ff_pipe.stdin.closed:\n            ff_pipe.stdin.close()\n\n    # Scale cleanly to 1080x1920 or 1920x1080 + composite Hook/Chapter overlay\n    filter_complex = (\n        f\"[0:v]scale={width}:{height}:flags=lanczos,fps={FPS},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_mp4,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    return out_clip\n\n\ndef _draw_centered_outlined_text(\n    draw: ImageDraw.ImageDraw,\n    text: str,\n    y: int,\n    width: int,\n    font: ImageFont.FreeTypeFont,\n    fill: tuple[int, int, int, int],\n    stroke_fill: tuple[int, int, int, int] = (6, 8, 14, 245),\n    stroke_width: int = 6,\n) -> int:\n    bbox = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)\n    tw = bbox[2] - bbox[0]\n    th = bbox[3] - bbox[1]\n    x = max(24, (width - tw) // 2)\n    draw.text((x, y + 5), text, font=font, fill=(0, 0, 0, 175), stroke_width=stroke_width + 2, stroke_fill=(0, 0, 0, 175))\n    draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill)\n    return th\n\n\ndef create_overlay_png(\n    out_path: str,\n    width: int,\n    height: int,\n    is_short: bool,\n    chapter_title: str = \"\",\n    chapter_num: int = 0,\n    hook_kicker: str = \"\",\n    hook_highlight: str = \"\",\n) -> str:\n    \"\"\"Create crisp transparent overlay for Scene 0 Hook Title (Shorts) or Chapter Banner (16:9 Long).\"\"\"\n    overlay = Image.new(\"RGBA\", (width, height), (0, 0, 0, 0))\n    draw = ImageDraw.Draw(overlay)\n\n    if is_short:\n        # Subtle top-left StickMind Lab monogram line\n        draw.rectangle((48, 0, 52, 130), fill=(250, 204, 21, 210))\n        brand_font = load_font(22)\n        draw.text((64, 102), \"SM\", font=brand_font, fill=(250, 204, 21, 225))\n\n        kicker_txt = str(hook_kicker or \"\").strip().upper()[:34]\n        highlight_txt = str(hook_highlight or \"\").strip().upper()[:22]\n        if kicker_txt or highlight_txt:\n            scrim_h = int(height * 0.28)\n            grad = np.linspace(0.0, 1.0, scrim_h, dtype=np.float32) ** 1.5\n            alpha_band = np.clip(grad * 175.0, 0, 175).astype(np.uint8)\n            scrim_arr = np.zeros((scrim_h, width, 4), dtype=np.uint8)\n            scrim_arr[:, :, 0] = 8\n            scrim_arr[:, :, 1] = 10\n            scrim_arr[:, :, 2] = 16\n            scrim_arr[:, :, 3] = alpha_band[:, None]\n            overlay.paste(Image.fromarray(scrim_arr, mode=\"RGBA\"), (0, height - scrim_h))\n            draw = ImageDraw.Draw(overlay)\n\n            base_y = height - 445\n            if kicker_txt:\n                k_font = load_font(48 if len(kicker_txt) <= 22 else 40)\n                kh = _draw_centered_outlined_text(\n                    draw, kicker_txt, y=base_y, width=width, font=k_font, fill=(255, 255, 255, 255), stroke_width=5\n                )\n                base_y += kh + 14\n            if highlight_txt:\n                h_font = load_font(76 if len(highlight_txt) <= 14 else 62)\n                _draw_centered_outlined_text(\n                    draw, highlight_txt, y=base_y, width=width, font=h_font, fill=(255, 212, 59, 255), stroke_width=7\n                )\n    else:\n        if chapter_title:\n            ch_font_sm = load_font(22)\n            ch_font_lg = load_font(38)\n            kicker = f\"CHAPTER {chapter_num:02d}\" if chapter_num > 0 else \"CHAPTER\"\n            title_clean = str(chapter_title).strip()[:54]\n            bx0, by0, bx1, by1 = 54, height - 168, min(width - 54, 1080), height - 52\n            draw.rounded_rectangle(\n                (bx0, by0, bx1, by1),\n                radius=18,\n                fill=(10, 14, 24, 220),\n                outline=(250, 204, 21, 210),\n                width=2,\n            )\n            draw.rounded_rectangle((bx0 + 16, by0 + 16, bx0 + 24, by1 - 16), radius=4, fill=(250, 204, 21, 255))\n            draw.text((bx0 + 44, by0 + 18), kicker, font=ch_font_sm, fill=(250, 204, 21, 255))\n            draw.text((bx0 + 44, by0 + 50), title_clean, font=ch_font_lg, fill=(255, 255, 255, 255))\n\n    overlay.save(out_path)\n    return out_path\n\n\ndef build_shorts_ass_subtitles(scenes_with_timing: list[tuple[dict, float, float]], ass_path: str) -> str:\n    \"\"\"Build crisp bold viral Stickman Shorts captions cleanly in the safe lower-third zone.\"\"\"\n    header = \"\"\"[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: StickCap,DejaVu Sans,52,&H00FFFFFF,&H0015CCFA,&H00080A10,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,95,95,380,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n\"\"\"\n\n    def fmt_ts(sec: float) -> str:\n        cs = int(round(max(0.0, sec) * 100))\n        h = cs // 360000\n        m = (cs % 360000) // 6000\n        s = (cs % 6000) // 100\n        c = cs % 100\n        return f\"{h}:{m:02d}:{s:02d}.{c:02d}\"\n\n    lines = [header]\n    for s_idx, (scene, t_start, t_end) in enumerate(scenes_with_timing):\n        if s_idx == 0 and (scene.get(\"hook_kicker\") or scene.get(\"hook_highlight\")):\n            continue\n        words = clean_narration_text(scene.get(\"narration\") or \"\").split()\n        if not words:\n            continue\n        # Punchy 3-5 word chunks for high mobile retention\n        chunks = []\n        i = 0\n        while i < len(words):\n            rem = len(words) - i\n            chunk_len = 4 if rem >= 6 else (3 if rem >= 4 else rem)\n            chunks.append(\" \".join(words[i : i + chunk_len]))\n            i += chunk_len\n        seg_dur = max(0.32, (t_end - t_start) / max(1, len(chunks)))\n        for idx, chunk in enumerate(chunks):\n            cs = t_start + idx * seg_dur\n            ce = min(t_end, cs + seg_dur)\n            safe_txt = chunk.replace(\"{\", \"\").replace(\"}\", \"\").replace(\"\\\\\", \"\")\n            lines.append(f\"Dialogue: 0,{fmt_ts(cs)},{fmt_ts(ce)},StickCap,,0,0,0,,{safe_txt}\\n\")\n\n    with open(ass_path, \"w\", encoding=\"utf-8\") as fh:\n        fh.writelines(lines)\n    return ass_path\n\n\ndef trim_and_fit_video_clip(\n    media_video: str,\n    overlay_png: str,\n    out_clip: str,\n    duration: float,\n    width: int,\n    height: int,\n    scene: dict,\n) -> bool:\n    \"\"\"Priority #0 Google Flow Bridge trimmer: fits dropped Flow Veo 3 Stickman MP4 clips cleanly.\"\"\"\n    clip_dur = probe_duration(media_video)\n    provider = str(scene.get(\"video_provider\") or \"\").lower()\n    is_flow = (\"flow\" in provider) or (\"omni\" in provider)\n    req_start = max(0.0, float(scene.get(\"media_start_sec\") or 0.0))\n\n    seek_sec = 0.0\n    pts_filter = \"\"\n    use_stream_loop = False\n\n    if clip_dur > duration + 0.25:\n        max_start = max(0.0, clip_dur - duration - 0.10)\n        if is_flow:\n            seek_sec = min(req_start, max_start) if req_start > 0.05 else min(0.08, max_start)\n        else:\n            default_offset = min(max_start, clip_dur * 0.15) if clip_dur > duration + 2.0 else 0.0\n            seek_sec = (req_start if req_start > 0.0 else default_offset) % max(0.15, max_start)\n    elif 0.5 < clip_dur < duration:\n        ratio = duration / clip_dur\n        if ratio <= 1.22:\n            pts_filter = f\"setpts={ratio:.4f}*PTS,\"\n        else:\n            use_stream_loop = True\n    else:\n        use_stream_loop = True\n\n    filter_complex = (\n        f\"[0:v]{pts_filter}scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,\"\n        f\"crop={width}:{height},fps={FPS},format=yuv420p[bg];\"\n        f\"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]\"\n    )\n\n    video_cmd: list[str] = []\n    if use_stream_loop:\n        video_cmd.extend([\"-stream_loop\", \"-1\"])\n    if seek_sec > 0.05:\n        video_cmd.extend([\"-ss\", f\"{seek_sec:.3f}\"])\n\n    video_cmd.extend(\n        [\n            \"-i\",\n            media_video,\n            \"-loop\",\n            \"1\",\n            \"-i\",\n            overlay_png,\n            \"-filter_complex\",\n            filter_complex,\n            \"-map\",\n            \"[v]\",\n            \"-t\",\n            f\"{duration:.3f}\",\n            \"-an\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_clip,\n        ]\n    )\n    run_ffmpeg(video_cmd)\n    return bool(os.path.exists(out_clip) and os.path.getsize(out_clip) > 15000)\n\n\ndef render_scene_clip(\n    scene: dict,\n    scene_idx: int,\n    duration: float,\n    width: int,\n    height: int,\n    lip_env: np.ndarray,\n    is_short: bool,\n    work_dir: Path,\n) -> tuple[str, str]:\n    \"\"\"\n    Render one unique 30fps animated Stickman scene clip:\n      1) If user dropped a custom Google Flow Veo 3 MP4 clip -> auto-trim & fit cleanly!\n      2) Default (100% Automatic $0 cost): Render crisp 30fps frame-by-frame animated Stickman video!\n    \"\"\"\n    out_clip = str(work_dir / f\"scene_{scene_idx:03d}.mp4\")\n    overlay_png = create_overlay_png(\n        str(work_dir / f\"ov_{scene_idx:03d}.png\"),\n        width=width,\n        height=height,\n        is_short=is_short,\n        chapter_title=str(scene.get(\"chapter_title\") or \"\"),\n        chapter_num=int(scene.get(\"chapter_number\") or 0),\n        hook_kicker=str(scene.get(\"hook_kicker\") or \"\") if scene_idx == 0 else \"\",\n        hook_highlight=str(scene.get(\"hook_highlight\") or \"\") if scene_idx == 0 else \"\",\n    )\n\n    media_video = scene.get(\"media_video\")\n    if media_video and os.path.exists(media_video) and os.path.getsize(media_video) > 25000:\n        try:\n            if trim_and_fit_video_clip(media_video, overlay_png, out_clip, duration, width, height, scene):\n                return out_clip, \"google-flow\"\n        except Exception as err:\n            print(f\"[FlowTrim] Scene {scene_idx + 1} fell back to 30fps Stickman ({err})\", file=sys.stderr)\n\n    clip_path = render_stickman_scene_clip(\n        scene=scene,\n        scene_idx=scene_idx,\n        duration=duration,\n        width=width,\n        height=height,\n        lip_env=lip_env,\n        overlay_png=overlay_png,\n        is_short=is_short,\n        work_dir=work_dir,\n    )\n    return clip_path, \"stickman-30fps\"\n\n\ndef xfade_chunk(clips: list[str], durations: list[float], out_path: str, fade_dur: float = 0.12) -> float:\n    \"\"\"Crisp editorial cross-cut chain between 30fps animated Stickman scenes.\"\"\"\n    if len(clips) == 1:\n        run_ffmpeg([\"-i\", clips[0], \"-c\", \"copy\", out_path])\n        return durations[0]\n\n    inputs: list[str] = []\n    for c in clips:\n        inputs.extend([\"-i\", c])\n\n    filters: list[str] = []\n    running_dur = durations[0]\n    prev_label = \"[0:v]\"\n    for i in range(1, len(clips)):\n        offset = max(0.08, running_dur - fade_dur)\n        next_label = f\"[v{i}]\" if i < len(clips) - 1 else \"[vout]\"\n        filters.append(f\"{prev_label}[{i}:v]xfade=transition=fade:duration={fade_dur:.2f}:offset={offset:.3f}{next_label}\")\n        running_dur = offset + durations[i]\n        prev_label = next_label\n\n    run_ffmpeg(\n        inputs\n        + [\n            \"-filter_complex\",\n            \";\".join(filters),\n            \"-map\",\n            \"[vout]\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            out_path,\n        ]\n    )\n    return running_dur\n\n\ndef generate_stickman_thumbnail(plan: dict, thumb_out: str) -> None:\n    \"\"\"Generate a high-CTR 1280x720 custom Stickman YouTube thumbnail automatically.\"\"\"\n    w, h = 1280, 720\n    th = get_theme_dict(\"dark_chalkboard\")\n    img = build_stage_background(\"dark_chalkboard\", w, h).copy()\n    draw = ImageDraw.Draw(img)\n\n    first_scene = (plan.get(\"scenes\") or [{}])[0]\n    prop = str(first_scene.get(\"prop\") or \"lightbulb\")\n    pose = str(first_scene.get(\"pose\") or \"pointing\")\n    if pose == \"versus_split\":\n        pose = \"pointing\"\n\n    _thick_line(draw, (64, 620), (w - 64, 620), th[\"ground\"], 6)\n    draw_stickman(draw, 300.0, 615.0, 1.45, pose, \"mindblown\", 0.4, 0.75, th, facing=1.0)\n    draw_animated_prop(draw, prop, 945.0, 395.0, 165.0, 0.6, 1.0, th)\n\n    title_words = str(plan.get(\"title\") or \"BRAIN HACKS\").upper().split()\n    line1 = \" \".join(title_words[:3])[:22]\n    line2 = \" \".join(title_words[3:6])[:20] or \"EXPLAINED\"\n\n    f1 = load_font(68)\n    f2 = load_font(86)\n    draw.text((545, 76), line1, font=f1, fill=(255, 255, 255))\n    draw.text((545, 156), line2, font=f2, fill=th[\"accent\"])\n    img.save(thumb_out, quality=94)\n\n\ndef render_viral_short(plan: dict, out_mp4: str, work_dir: Path) -> tuple[int, int]:\n    \"\"\"Profile B — Viral Stickman Shorts (1080x1920, 9:16, 30fps lip-synced Stickman animation).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-US-AndrewMultilingualNeural\")\n    seed = int(plan.get(\"seed\") or 101)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.12\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n    scenes_with_timing: list[tuple[dict, float, float]] = []\n    cursor = 0.0\n    animated_count = 0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=True, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"pop\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.25\n        audio_segments.append(mixed)\n\n        seg_dur = min_len / SAMPLE_RATE\n        clip_target_dur = seg_dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        lip_env = compute_lip_sync_envelope(vo_audio[:min_len], max(30, int(round(clip_target_dur * FPS))))\n\n        clip, mode = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=clip_target_dur,\n            width=1080,\n            height=1920,\n            lip_env=lip_env,\n            is_short=True,\n            work_dir=work_dir,\n        )\n        animated_count += 1\n        print(f\"[Stickman Short] Scene {idx + 1}/{len(scenes)} rendered ({seg_dur:.2f}s | {mode} | pose={scene.get('pose')} prop={scene.get('prop')})\")\n        clip_paths.append(clip)\n        clip_durs.append(clip_target_dur)\n        scenes_with_timing.append((scene, cursor, cursor + seg_dur))\n        cursor += seg_dur\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 5, 2), dtype=np.float32)\n    bed = synthesize_explainer_bed(len(full_audio), ambient_db=-29.0)\n    master_audio = trim_silence_exact(full_audio + bed, threshold=0.012, pad_sec=0.008)\n    audio_wav = str(work_dir / \"short_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    chunk_size = 8\n    chunk_files: list[str] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"short_chunk_{start:03d}.mp4\")\n        xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n\n    raw_video = str(work_dir / \"short_raw.mp4\")\n    if len(chunk_files) == 1:\n        raw_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"short_concat.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    ass_path = build_shorts_ass_subtitles(scenes_with_timing, str(work_dir / \"short_caps.ass\"))\n    escaped_ass = ass_path.replace(\"\\\\\", \"/\").replace(\":\", \"\\\\:\")\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-vf\",\n            f\"ass='{escaped_ass}'\",\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"medium\",\n            \"-crf\",\n            \"19\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n    return animated_count, len(scenes)\n\n\ndef render_long_documentary(plan: dict, out_mp4: str, thumb_out: str | None, work_dir: Path) -> tuple[int, int]:\n    \"\"\"Profile A — Long Stickman Explainer (1920x1080, 16:9, 30fps lip-synced Stickman animation).\"\"\"\n    scenes = plan.get(\"scenes\") or []\n    voice = str(plan.get(\"voice\") or \"en-GB-RyanNeural\")\n    ambient_db = float(plan.get(\"ambientDb\") if plan.get(\"ambientDb\") is not None else -26.0)\n    seed = int(plan.get(\"seed\") or 505)\n    rng = np.random.default_rng(seed)\n\n    fade_dur = 0.28\n    clip_paths: list[str] = []\n    clip_durs: list[float] = []\n    audio_segments: list[np.ndarray] = []\n    animated_count = 0\n\n    for idx, scene in enumerate(scenes):\n        vo_audio, dur = synthesize_scene_voiceover(scene, idx, voice, is_short=False, work_dir=work_dir)\n        sfx_audio = synthesize_sfx_cue(str(scene.get(\"sfx_cue\") or \"scribble\"), dur, rng)\n        min_len = min(len(vo_audio), len(sfx_audio))\n        mixed = vo_audio[:min_len] + sfx_audio[:min_len] * 0.22\n        audio_segments.append(mixed)\n\n        seg_dur = min_len / SAMPLE_RATE\n        target_clip_dur = seg_dur + (fade_dur if idx < len(scenes) - 1 else 0.0)\n        lip_env = compute_lip_sync_envelope(vo_audio[:min_len], max(30, int(round(target_clip_dur * FPS))))\n\n        clip, mode = render_scene_clip(\n            scene=scene,\n            scene_idx=idx,\n            duration=target_clip_dur,\n            width=1920,\n            height=1080,\n            lip_env=lip_env,\n            is_short=False,\n            work_dir=work_dir,\n        )\n        animated_count += 1\n        clip_paths.append(clip)\n        clip_durs.append(target_clip_dur)\n\n    chunk_size = 10\n    chunk_files: list[str] = []\n    for start in range(0, len(clip_paths), chunk_size):\n        sub_clips = clip_paths[start : start + chunk_size]\n        sub_durs = clip_durs[start : start + chunk_size]\n        c_out = str(work_dir / f\"chunk_{start:03d}.mp4\")\n        xfade_chunk(sub_clips, sub_durs, c_out, fade_dur=fade_dur)\n        chunk_files.append(c_out)\n\n    raw_video = str(work_dir / \"long_raw.mp4\")\n    if len(chunk_files) == 1:\n        raw_video = chunk_files[0]\n    else:\n        concat_txt = str(work_dir / \"long_concat.txt\")\n        with open(concat_txt, \"w\", encoding=\"utf-8\") as fh:\n            for cf in chunk_files:\n                fh.write(f\"file '{os.path.abspath(cf)}'\\n\")\n        run_ffmpeg([\"-f\", \"concat\", \"-safe\", \"0\", \"-i\", concat_txt, \"-c\", \"copy\", raw_video])\n\n    full_audio = np.vstack(audio_segments) if audio_segments else np.zeros((SAMPLE_RATE * 10, 2), dtype=np.float32)\n    bed = synthesize_explainer_bed(len(full_audio), ambient_db=ambient_db)\n    master_audio = full_audio + bed\n    audio_wav = str(work_dir / \"long_master.wav\")\n    save_wav_stereo(audio_wav, master_audio)\n\n    run_ffmpeg(\n        [\n            \"-i\",\n            raw_video,\n            \"-i\",\n            audio_wav,\n            \"-map\",\n            \"0:v\",\n            \"-map\",\n            \"1:a\",\n            \"-c:v\",\n            \"libx264\",\n            \"-preset\",\n            \"veryfast\",\n            \"-crf\",\n            \"20\",\n            \"-pix_fmt\",\n            \"yuv420p\",\n            \"-c:a\",\n            \"aac\",\n            \"-b:a\",\n            \"192k\",\n            \"-shortest\",\n            \"-movflags\",\n            \"+faststart\",\n            out_mp4,\n        ]\n    )\n\n    if thumb_out:\n        generate_stickman_thumbnail(plan, thumb_out)\n    return animated_count, len(scenes)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"StickMind Lab 30FPS Animated Stickman Renderer v11.0\")\n    parser.add_argument(\"--plan\", required=True)\n    parser.add_argument(\"--out\", required=True)\n    parser.add_argument(\"--thumb\", default=\"\")\n    parser.add_argument(\"--preview-frame\", default=\"\", help=\"Optional path to save a single rendered PNG frame for smoke-test verification\")\n    args = parser.parse_args()\n\n    with open(args.plan, \"r\", encoding=\"utf-8\") as fh:\n        plan = json.load(fh)\n\n    if args.preview_frame:\n        is_short = str(plan.get(\"format\") or \"short\").lower() == \"short\"\n        w, h = (720, 1280) if is_short else (960, 540)\n        sc = (plan.get(\"scenes\") or [{}])[0]\n        theme_name = str(sc.get(\"theme\") or \"dark_chalkboard\")\n        th = get_theme_dict(theme_name)\n        frame = build_stage_background(theme_name, w, h).copy()\n        draw = ImageDraw.Draw(frame)\n        if is_short:\n            _thick_line(draw, (64, 929), (w - 64, 929), th[\"ground\"], 5)\n            draw_callout_header(draw, str(sc.get(\"callout_text\") or \"DOPAMINE TRAP\"), w * 0.5, 118.0, w - 120.0, 1.0, th, True)\n            draw_animated_prop(draw, str(sc.get(\"prop\") or \"lightbulb\"), w * 0.5, 405.0, 128.0, 0.8, 1.0, th)\n            draw_stickman(draw, w * 0.48, 925.0, 0.98, str(sc.get(\"pose\") or \"pointing\"), str(sc.get(\"emotion\") or \"mindblown\"), 0.8, 0.72, th, 1.0)\n        else:\n            _thick_line(draw, (52, 459), (w - 52, 459), th[\"ground\"], 4)\n            draw_stickman(draw, 240.0, 455.0, 0.96, str(sc.get(\"pose\") or \"pointing\"), str(sc.get(\"emotion\") or \"happy\"), 0.8, 0.72, th, 1.0)\n            draw_callout_header(draw, str(sc.get(\"callout_text\") or \"TOP 1% MINDSET\"), 665.0, 52.0, 460.0, 1.0, th, False)\n            draw_animated_prop(draw, str(sc.get(\"prop\") or \"money_chart\"), 665.0, 275.0, 125.0, 0.8, 1.0, th)\n        frame.save(args.preview_frame)\n        print(f\"[Stickman Preview] Saved sample frame -> {args.preview_frame}\")\n        return\n\n    work_dir = Path(\"_stick_work\")\n    work_dir.mkdir(exist_ok=True)\n    fmt = str(plan.get(\"format\") or \"short\").lower()\n\n    if fmt == \"long\":\n        done, total = render_long_documentary(plan, args.out, args.thumb or None, work_dir)\n    else:\n        done, total = render_viral_short(plan, args.out, work_dir)\n\n    dur = probe_duration(args.out)\n    print(f\"[Stickman Engine v11.0] Render complete -> {args.out} ({dur:.2f}s | {done}/{total} 30FPS ANIMATED STICKMAN CLIPS, 0 still slides)\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
 
 const STYLE_TAG_16X9 = "Widescreen 16:9, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, cinematic documentary style, no embedded text.";
 const STYLE_TAG_9X16 = "Vertical 9:16, hyper-realistic 3D scientific macro animation, Unreal Engine 5 render, dramatic rim lighting, shallow depth of field, no embedded text.";
-const SERIES_EPISODES = [{"id":"s1-e01","season":1,"episode":1,"seasonName":"Human Body","badge":"S1·E01 · HUMAN HEART","subject":"Human Heart & Circulation","organMotion":"heartbeat","domain":"human-biology","short3Domain":"human-biology","hub":"Inside the Human Heart: Why Heart Failure Causes Swollen Ankles","short1Title":"Why Heart Failure Causes Swollen Ankles","short1HookKicker":"WHY HEART FAILURE CAUSES","short1HookHighlight":"SWOLLEN ANKLES","short2Title":"Why Your Heart Never Gets Tired Beating","short2HookKicker":"WHY YOUR HEART","short2HookHighlight":"NEVER STOPS","short3Title":"What Happens When One Heart Artery Blocks","short3HookKicker":"WHEN ONE ARTERY","short3HookHighlight":"BLOCKS COMPLETELY","viralShort":"What Happens Inside Your Chest in the First 60 Seconds of a Blocked Coronary Artery","stockQueries":["human heart beating","heart anatomy 3d","blood cells microscope","coronary artery blood"],"anatomyVisualFocus":"translucent human chest revealing a glossy crimson beating 3D anatomical heart with blue veins, red arteries, and glowing blood flow"},{"id":"s1-e02","season":1,"episode":2,"seasonName":"Human Body","badge":"S1·E02 · HUMAN BRAIN","subject":"Human Brain & Nervous System","organMotion":"neural_pulse","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Living Brain: How a Head Bump & Migraine Actually Form","short1Title":"How a Head Bump Forms Under Your Skull","short1HookKicker":"HOW A HEAD BUMP","short1HookHighlight":"ACTUALLY FORMS","short2Title":"Why Brain Freeze Hurts Your Forehead","short2HookKicker":"WHY BRAIN FREEZE","short2HookHighlight":"HITS SO HARD","short3Title":"What 24 Hours Without Sleep Does to Neurons","short3HookKicker":"24 HOURS WITHOUT","short3HookHighlight":"ANY SLEEP","viralShort":"What Actually Happens Inside Your Living Brain After 24 Hours Without Sleep","stockQueries":["human brain MRI","brain neurons synapse","blood cells microscope","live cell imaging"],"anatomyVisualFocus":"translucent human head cutaway showing a realistic glistening 3D human brain with illuminated pulsing neural pathways and cranial vessels"},{"id":"s1-e03","season":1,"episode":3,"seasonName":"Human Body","badge":"S1·E03 · HUMAN LUNGS","subject":"Human Lungs & Diaphragm","organMotion":"breathing","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Breathing Lungs: What Keeps 300 Million Air Sacs Open","short1Title":"What Keeps Your Lungs From Collapsing","short1HookKicker":"WHAT KEEPS YOUR","short1HookHighlight":"LUNGS OPEN","short2Title":"Why Holding Your Breath Triggers Instant Panic","short2HookKicker":"WHY YOUR BODY","short2HookHighlight":"FORCES A BREATH","short3Title":"What Happens Inside Lungs From One Cigarette","short3HookKicker":"INSIDE HUMAN LUNGS","short3HookHighlight":"ALVEOLI DAMAGE","viralShort":"Inside Human Lung Alveoli: How Tiny Microscopic Air Sacs Exchange Oxygen Every Second","stockQueries":["human lungs breathing","respiratory bronchus anatomy","blood cells microscope","chest x-ray lung"],"anatomyVisualFocus":"translucent human ribcage cutaway showing lifelike pink expanding 3D lungs, branching glowing bronchial trees, and moving diaphragm"},{"id":"s1-e04","season":1,"episode":4,"seasonName":"Human Body","badge":"S1·E04 · STOMACH & GUT","subject":"Stomach & Digestive Tract","organMotion":"peristalsis","domain":"human-biology","short3Domain":"chemistry","hub":"Inside Your Churning Stomach: Why It Growls & Never Digests Itself","short1Title":"Why Your Stomach Growls Loudly When Empty","short1HookKicker":"WHY YOUR STOMACH","short1HookHighlight":"LOUDLY GROWLS","short2Title":"Why Stomach Acid Melts Metal But Not You","short2HookKicker":"WHY STOMACH ACID","short2HookHighlight":"NEVER BURNS YOU","short3Title":"What Really Happens When You Swallow Gum","short3HookKicker":"WHERE SWALLOWED","short3HookHighlight":"GUM REALLY GOES","viralShort":"What Actually Happens Inside Your Digestive Tract When You Accidentally Swallow Chewing Gum","stockQueries":["human stomach digestion","endoscopy stomach","chemistry acid reaction","live cell imaging"],"anatomyVisualFocus":"translucent human torso cutaway revealing a realistic moist 3D anatomical stomach cross-section with muscular folds and golden gastric acid"},{"id":"s1-e05","season":1,"episode":5,"seasonName":"Human Body","badge":"S1·E05 · HUMAN LIVER","subject":"Human Liver & Detoxification","organMotion":"cellular_flow","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Regenerating Liver: The Only Human Organ That Grows Back","short1Title":"How Your Liver Regrows From Just 25 Percent","short1HookKicker":"THE ONLY ORGAN","short1HookHighlight":"THAT REGROWS","short2Title":"What Happens Inside Your Liver After Sugar & Alcohol","short2HookKicker":"INSIDE YOUR LIVER","short2HookHighlight":"CELL OVERLOAD","short3Title":"Why Liver Stress Turns Your Eyes Yellow","short3HookKicker":"WHY LIVER STRESS","short3HookHighlight":"TURNS EYES YELLOW","viralShort":"Why Bilirubin Buildup Turns Human Eyes Bright Yellow When the Liver Slows Down","stockQueries":["human liver anatomy","blood cells microscope","cell division mitosis","hospital surgery"],"anatomyVisualFocus":"translucent human upper abdomen revealing a rich reddish-brown glossy 3D anatomical liver with hepatic portal vein network and glowing bile ducts"},{"id":"s1-e06","season":1,"episode":6,"seasonName":"Human Body","badge":"S1·E06 · HUMAN KIDNEYS","subject":"Human Kidneys & Filtration","organMotion":"cellular_flow","domain":"human-biology","short3Domain":"chemistry","hub":"Inside Your Kidneys: How They Filter 180 Liters & Grow Razor Stones","short1Title":"How Kidney Stones Grow Like Microscopic Glass","short1HookKicker":"HOW KIDNEY STONES","short1HookHighlight":"CRYSTALLIZE","short2Title":"What Dark Amber Urine Actually Signals Inside","short2HookKicker":"WHAT DARK URINE","short2HookHighlight":"REALLY MEANS","short3Title":"What Happens If You Hold Your Pee Too Long","short3HookKicker":"HOLDING YOUR PEE","short3HookHighlight":"DOES THIS","viralShort":"What Actually Happens Inside Your Bladder and Kidneys When You Hold Urine Too Long","stockQueries":["human kidney anatomy","crystal growth microscope","blood cells microscope","water droplet"],"anatomyVisualFocus":"translucent lower torso cutaway showing a detailed 3D anatomical kidney cross-section with red renal arteries, nephron tubules, and sharp crystalline stone"},{"id":"s1-e07","season":1,"episode":7,"seasonName":"Human Body","badge":"S1·E07 · IMMUNE ARMY","subject":"Blood & Immune Defense","organMotion":"cellular_flow","domain":"microscopic-worlds","short3Domain":"microscopic-worlds","hub":"Inside Your Bloodstream War: How White Blood Cells Hunt Viruses Alive","short1Title":"How White Blood Cells Chase and Eat Bacteria","short1HookKicker":"HOW IMMUNE CELLS","short1HookHighlight":"HUNT BACTERIA","short2Title":"Why Fever Is Actually Your Body Secret Weapon","short2HookKicker":"WHY YOUR BODY","short2HookHighlight":"CREATES A FEVER","short3Title":"Why Doctors Warn: Never Pop a Deep Pimple","short3HookKicker":"NEVER POP A","short3HookHighlight":"DEEP PIMPLE","viralShort":"What Actually Happens Under Your Skin When You Pop a Deep Infected Pimple in the Danger Triangle","stockQueries":["blood cells microscope","bacteria microscope","live cell imaging","cell division mitosis"],"anatomyVisualFocus":"photorealistic 3D medical macro cutaway inside a glowing human blood vessel where glistening white blood cells engulf invading pathogens"},{"id":"s1-e08","season":1,"episode":8,"seasonName":"Human Body","badge":"S1·E08 · SKIN & WOUNDS","subject":"Skin Tissue & Healing","organMotion":"cellular_flow","domain":"human-biology","short3Domain":"human-biology","hub":"Beneath Your Skin: How Deep Cuts Seal & Why Nose Hairs Guard Your Brain","short1Title":"Never Pluck Nose Hairs — Here Is What Happens","short1HookKicker":"NEVER PLUCK","short1HookHighlight":"NOSE HAIRS","short2Title":"How a Paper Cut Heals Layer by Layer","short2HookKicker":"HOW A DEEP CUT","short2HookHighlight":"SEALS ITSELF","short3Title":"What Actually Causes Goosebumps Under Skin","short3HookKicker":"WHAT CAUSES","short3HookHighlight":"GOOSEBUMPS","viralShort":"Inside a Human Skin Cross-Section: How Tiny Muscles Pull Every Hair Upright During Goosebumps","stockQueries":["skin tissue microscope","blood cells microscope","cell division mitosis","live cell imaging"],"anatomyVisualFocus":"ultra-detailed 3D anatomical skin layer cross-section showing epidermis, hair follicle, red and blue capillary network, and subcutaneous tissue on dark backdrop"},{"id":"s1-e09","season":1,"episode":9,"seasonName":"Human Body","badge":"S1·E09 · HUMAN EYES","subject":"Human Eyes & Optic Nerve","organMotion":"neural_pulse","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Living Eye: What Floaters Really Are & Why Pupils Snap Open","short1Title":"What Those Tiny Eye Floaters Actually Are","short1HookKicker":"WHAT EYE FLOATERS","short1HookHighlight":"ACTUALLY ARE","short2Title":"Why Rubbing Your Eyes Can Reshape Your Cornea","short2HookKicker":"NEVER RUB YOUR","short2HookHighlight":"EYES HARD","short3Title":"Why Emotional Tears Look Different Under Microscopes","short3HookKicker":"INSIDE HUMAN","short3HookHighlight":"EMOTIONAL TEARS","viralShort":"What Human Tears Actually Look Like When Crystallized Under a High-Power Microscope","stockQueries":["human eye iris","eye anatomy retina","microscope crystals","human brain MRI"],"anatomyVisualFocus":"photorealistic 3D anatomical cross-section of a glistening human eyeball revealing iris muscles, vitreous gel, retina vessels, and glowing optic nerve"},{"id":"s1-e10","season":1,"episode":10,"seasonName":"Human Body","badge":"S1·E10 · SPINE & BONES","subject":"Skeleton, Joints & Spine","organMotion":"peristalsis","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Living Bones: Why Knuckles Pop & How Discs Pinch Nerves","short1Title":"What Actually Pops When You Crack Your Knuckles","short1HookKicker":"WHAT ACTUALLY","short1HookHighlight":"POPS IN KNUCKLES","short2Title":"How a Slipped Disc Pinches Your Sciatic Nerve","short2HookKicker":"HOW A SLIPPED","short2HookHighlight":"DISC HURTS","short3Title":"Why You Wake Up 1 Centimeter Taller Every Morning","short3HookKicker":"WHY YOU ARE","short3HookHighlight":"TALLER AT DAWN","viralShort":"How Spinal Discs Reinflate Overnight Making You Measurably Taller Every Single Morning","stockQueries":["human spine anatomy","skeleton bone x-ray","hospital surgery","live cell imaging"],"anatomyVisualFocus":"translucent human back cutaway revealing detailed 3D ivory vertebrae, translucent spinal discs, and glowing golden spinal cord nerve roots"},{"id":"s1-e11","season":1,"episode":11,"seasonName":"Human Body","badge":"S1·E11 · MUSCLES & VEINS","subject":"Muscles, Vessels & Rare Anatomy","organMotion":"heartbeat","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Muscles & Vessels: Why Cramps Lock & Opposite-Side Organs Work","short1Title":"What Actually Causes a Sudden Midnight Leg Cramp","short1HookKicker":"WHAT CAUSES A","short1HookHighlight":"LEG CRAMP","short2Title":"Why Your Foot Falls Asleep and Tingles","short2HookKicker":"WHY YOUR FOOT","short2HookHighlight":"FALLS ASLEEP","short3Title":"Opposite Side Organs: Living With Situs Inversus","short3HookKicker":"OPPOSITE SIDE","short3HookHighlight":"HUMAN ORGANS","viralShort":"Opposite Side Organs: How People Live Healthy Lives With Their Heart on the Right Side","stockQueries":["human muscle anatomy","heart beating anatomy","blood cells microscope","human brain MRI"],"anatomyVisualFocus":"translucent human torso cutaway displaying striated red muscle fibers, glowing blue veins, and mirrored anatomical internal organs in crystal detail"},{"id":"s1-e12","season":1,"episode":12,"seasonName":"Human Body","badge":"S1·E12 · EAR & HORMONES","subject":"Inner Ear & Endocrine Hormones","organMotion":"neural_pulse","domain":"human-biology","short3Domain":"human-biology","hub":"Inside Your Inner Ear & Glands: How Balance Works & Hormones Control Mood","short1Title":"What Do Your Hormones Actually Control Every Minute","short1HookKicker":"WHAT DO YOUR","short1HookHighlight":"HORMONES DO","short2Title":"Why Spinning Around Tricks Your Inner Ear Fluid","short2HookKicker":"WHY SPINNING","short2HookHighlight":"MAKES YOU DIZZY","short3Title":"Why Your Ears Pop Inside an Airplane Cabin","short3HookKicker":"WHY YOUR EARS","short3HookHighlight":"POP ON FLIGHTS","viralShort":"Inside Your Middle Ear: How the Eustachian Tube Equalizes Cabin Pressure When Your Ears Pop","stockQueries":["inner ear cochlea","human brain MRI","blood cells microscope","live cell imaging"],"anatomyVisualFocus":"photorealistic 3D medical cutaway of the human inner ear spiral cochlea, semicircular balance canals, and glowing pituitary hormone gland"},{"id":"s2-e01","season":2,"episode":1,"seasonName":"Extreme Creatures","badge":"S2·E01 · GIANT OCTOPUS","subject":"Giant Pacific Octopus Anatomy","organMotion":"heartbeat","domain":"deep-ocean","short3Domain":"deep-ocean","hub":"Inside an Octopus: 3 Beating Hearts, 9 Brains & Blue Copper Blood","short1Title":"Why an Octopus Needs Three Beating Hearts","short1HookKicker":"WHY AN OCTOPUS","short1HookHighlight":"HAS 3 HEARTS","short2Title":"How Octopus Skin Changes Color in 200 Milliseconds","short2HookKicker":"OCTOPUS SKIN","short2HookHighlight":"INSTANT CAMO","short3Title":"Why Every Octopus Arm Thinks on Its Own","short3HookKicker":"EACH OCTOPUS ARM","short3HookHighlight":"HAS A BRAIN","viralShort":"Why Two-Thirds of an Octopus Neurons Live Inside Its Arms Instead of Its Head","stockQueries":["octopus underwater","cephalopod skin","jellyfish underwater","deep ocean ROV"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a Giant Pacific Octopus glowing softly with three beating blue-tinted hearts and illuminated neural cords down each tentacle"},{"id":"s2-e02","season":2,"episode":2,"seasonName":"Extreme Creatures","badge":"S2·E02 · GREAT WHITE SHARK","subject":"Great White Shark Anatomy","organMotion":"breathing","domain":"deep-ocean","short3Domain":"microscopic-worlds","hub":"Inside a Great White Shark: Endless Teeth, Electro-Sensors & Ram Gills","short1Title":"Why Great White Sharks Suffocate If They Stop Swimming","short1HookKicker":"WHY SHARKS MUST","short1HookHighlight":"NEVER STOP","short2Title":"How Sharks Sense a Hidden Heartbeat Underwater","short2HookKicker":"HOW SHARKS FEEL","short2HookHighlight":"YOUR HEARTBEAT","short3Title":"Shark Skin Under a 1,000x Electron Microscope","short3HookKicker":"SHARK SKIN AT","short3HookHighlight":"1,000X ZOOM","viralShort":"The Microscopic Razor Teeth Covering Every Single Millimeter of Great White Shark Skin","stockQueries":["great white shark","shark swimming underwater","ocean waves","microscope cells"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a Great White Shark revealing pulsing crimson gill arches, rows of rotating jaw teeth, and glowing snout electroreceptors"},{"id":"s2-e03","season":2,"episode":3,"seasonName":"Extreme Creatures","badge":"S2·E03 · BLUE WHALE","subject":"Blue Whale Giant Anatomy","organMotion":"heartbeat","domain":"deep-ocean","short3Domain":"deep-ocean","hub":"Inside a Blue Whale: A 400-Pound Heart That Beats Twice Per Minute","short1Title":"Inside a Blue Whale 400-Pound Beating Heart","short1HookKicker":"BLUE WHALE HEART","short1HookHighlight":"2 BEATS / MIN","short2Title":"Why a Blue Whale Can Never Swallow a Human","short2HookKicker":"BLUE WHALE THROAT","short2HookHighlight":"GRAPEFRUIT SIZE","short3Title":"How Whale Lungs Collapse Safely at 500 Meters","short3HookKicker":"HOW WHALES DIVE","short3HookHighlight":"500M DEEP","viralShort":"How Deep-Diving Whales Collapse Their Own Lungs to Avoid Crushing Ocean Pressure","stockQueries":["blue whale underwater","whale diving ocean","deep ocean ROV","heart beating anatomy"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a majestic Blue Whale showing its massive glowing crimson heart, giant arterial aorta, and colossal ribcage"},{"id":"s2-e04","season":2,"episode":4,"seasonName":"Extreme Creatures","badge":"S2·E04 · KING COBRA","subject":"King Cobra Venom & Jaw Mechanics","organMotion":"peristalsis","domain":"human-biology","short3Domain":"chemistry","hub":"Inside a King Cobra: Hollow Fang Mechanics & How Venom Stops Nerves","short1Title":"How King Cobra Venom Freezes Breathing Muscles","short1HookKicker":"HOW COBRA VENOM","short1HookHighlight":"STOPS NERVES","short2Title":"How Snakes Swallow Prey Twice Wider Than Their Head","short2HookKicker":"HOW SNAKE JAWS","short2HookHighlight":"UNHINGE WIDE","short3Title":"How Snakes Smell in 3D With a Forked Tongue","short3HookKicker":"WHY SNAKE TONGUES","short3HookHighlight":"ARE FORKED","viralShort":"Inside a Snake Head: How the Jacobson Organ Turns a Forked Tongue Into a 3D Chemical Radar","stockQueries":["king cobra snake","snake reptile","blood cells microscope","chemical reaction"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a King Cobra head showing glowing amber venom glands, hollow syringe-like fangs, and articulated flexible jawbones"},{"id":"s2-e05","season":2,"episode":5,"seasonName":"Extreme Creatures","badge":"S2·E05 · CHEETAH ENGINE","subject":"Cheetah High-Speed Anatomy","organMotion":"breathing","domain":"physics","short3Domain":"human-biology","hub":"Inside a Sprinting Cheetah: Spring Spine, Enlarged Heart & Heat Limits","short1Title":"How a Cheetah Spine Fires Like a Coiled Spring","short1HookKicker":"HOW CHEETAHS HIT","short1HookHighlight":"70 MPH FAST","short2Title":"Why a Cheetah Must Stop Running After 20 Seconds","short2HookKicker":"WHY CHEETAHS STOP","short2HookHighlight":"IN 20 SECONDS","short3Title":"Inside a Cheetah Built-In Camera Stabilizer","short3HookKicker":"CHEETAH INNER EAR","short3HookHighlight":"GYROSCOPE","viralShort":"How a Cheetah Inner Ear Keeps Its Head Completely Locked Level During a 70 MPH Sprint","stockQueries":["cheetah running","big cat wildlife","heart beating anatomy","human spine anatomy"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a sprinting cheetah mid-stride showing flexing flexible spine, oversized crimson heart, and expanding lungs"},{"id":"s2-e06","season":2,"episode":6,"seasonName":"Extreme Creatures","badge":"S2·E06 · FALCON & EAGLE","subject":"Falcon 240 MPH Dive & Eagle Vision","organMotion":"breathing","domain":"physics","short3Domain":"physics","hub":"Inside a 240 MPH Falcon Dive: Jet-Engine Nostrils & 8x Eagle Vision","short1Title":"How Falcons Breathe During a 240 MPH Dive","short1HookKicker":"BREATHING AT","short1HookHighlight":"240 MPH DIVE","short2Title":"Inside an Eagle Eye: 8 Times Sharper Than Humans","short2HookKicker":"INSIDE AN EAGLE","short2HookHighlight":"8X TELEPHOTO EYE","short3Title":"Why Hollow Bird Bones Never Snap in Mid-Air","short3HookKicker":"WHY HOLLOW BONES","short3HookHighlight":"NEVER SNAP","viralShort":"Inside Hollow Bird Bones: The Internal Aerospace Truss Structure Stronger Than Solid Steel by Weight","stockQueries":["peregrine falcon flying","eagle bird flight","human eye iris","skeleton bone x-ray"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of a diving Peregrine Falcon showing jet-cone nostril baffles, unidirectional air sacs, and reinforced honeycomb wing bones"},{"id":"s2-e07","season":2,"episode":7,"seasonName":"Extreme Creatures","badge":"S2·E07 · TARDIGRADE","subject":"Tardigrade Extreme Survival Anatomy","organMotion":"cellular_flow","domain":"microscopic-worlds","short3Domain":"microscopic-worlds","hub":"Inside a Tardigrade: How This Microscopic Animal Survives Open Space","short1Title":"How Tardigrades Turn Into Glass to Cheat Death","short1HookKicker":"HOW TARDIGRADES","short1HookHighlight":"TURN TO GLASS","short2Title":"Why Boiling Water and Space Cannot Kill Water Bears","short2HookKicker":"INDESTRUCTIBLE","short2HookHighlight":"MICRO ANIMAL","short3Title":"The DNA Protein Shield Inside Every Tardigrade","short3HookKicker":"NATURAL RADIATION","short3HookHighlight":"DNA SHIELD","viralShort":"How Tardigrade Dsup Proteins Wrap Around DNA Like Microscopic Kevlar Against Cosmic Radiation","stockQueries":["tardigrade microscope","microscope cells","live cell imaging","earth space"],"anatomyVisualFocus":"photorealistic 3D electron-microscopy translucent cutaway of a living Tardigrade water bear revealing internal fluid cavity, muscular stylets, and glowing bioglass proteins"},{"id":"s2-e08","season":2,"episode":8,"seasonName":"Extreme Creatures","badge":"S2·E08 · ELECTRIC EEL","subject":"Electric Eel & Deep-Sea Bio-Organs","organMotion":"neural_pulse","domain":"deep-ocean","short3Domain":"deep-ocean","hub":"Inside an Electric Eel: 6,000 Living Batteries Firing 860 Volts","short1Title":"How an Electric Eel Fires 860 Volts Alive","short1HookKicker":"LIVING BATTERY","short1HookHighlight":"860 VOLT SHOCK","short2Title":"Why Electric Eels Never Electrocute Themselves","short2HookKicker":"WHY EELS NEVER","short2HookHighlight":"SHOCK THEMSELVES","short3Title":"Inside a Deep-Sea Anglerfish Living Biolight","short3HookKicker":"LIVING BIOLIGHT","short3HookHighlight":"IN THE ABYSS","viralShort":"Inside a Deep-Sea Anglerfish: How Symbiotic Bacteria Power a Glowing Lure at 2,000 Meters","stockQueries":["electric eel underwater","lightning storm","jellyfish underwater","deep ocean ROV"],"anatomyVisualFocus":"translucent 3D anatomical cutaway of an Electric Eel showing thousands of stacked glowing blue-gold electrocyte battery cells running down its entire body"}];
+const SERIES_EPISODES = [{"id":"s1-e01","season":1,"episode":1,"seasonName":"Mind & Psychology","badge":"S1·E01 · DOPAMINE TRAP","subject":"The Dopamine Scroll Trap & Focus Reset","organMotion":"neural_pulse","defaultPose":"sitting_phone","defaultProp":"phone_scroll","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why 99% of People Stay Addicted to Cheap Dopamine (Stickman Explained)","short1Title":"Why Your Phone Secretly Destroys Your Drive","short1HookKicker":"WHY YOUR PHONE","short1HookHighlight":"KILLS YOUR DRIVE","short2Title":"The 15-Minute Boredom Trick That Rewires Focus","short2HookKicker":"15 MINUTES OF","short2HookHighlight":"PURE BOREDOM","short3Title":"99% vs 1%: How Successful People Start Their Morning","short3HookKicker":"99% VS TOP 1%","short3HookHighlight":"MORNING HABIT","viralShort":"99% vs Top 1%: What Actually Happens in Your Brain During the First 10 Minutes After Waking Up","stockQueries":["dopamine loop","phone addiction","focus reset","brain habits"],"anatomyVisualFocus":"Minimalist white stickman on a dark slate studio stage contrasting infinite smartphone scrolling against glowing brain gears and rising focus bars"},{"id":"s1-e02","season":1,"episode":2,"seasonName":"Mind & Psychology","badge":"S1·E02 · PROCRASTINATION","subject":"Why Smart Brains Procrastinate Until Midnight","organMotion":"neural_pulse","defaultPose":"stressed","defaultProp":"clock","defaultTheme":"warm_whiteboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why You Procrastinate Even When You Want to Succeed (Brain Science)","short1Title":"Procrastination Is Not Laziness — It Is Fear","short1HookKicker":"YOU ARE NOT LAZY","short1HookHighlight":"IT IS THIS","short2Title":"The 2-Minute Rule That Tricks a Stubborn Brain","short2HookKicker":"THE 2-MINUTE","short2HookHighlight":"BRAIN CHEAT CODE","short3Title":"Why Deadlines Suddenly Give You Superhuman Energy","short3HookKicker":"WHY DEADLINES","short3HookHighlight":"TRIGGER PANIC","viralShort":"Why Your Brain Refuses to Start a 10-Minute Task Until the Last Possible Hour","stockQueries":["procrastination clock","two minute rule","brain panic","habit trigger"],"anatomyVisualFocus":"Animated stickman sweating beside a fast-ticking clock, shifting into a confident stickman crossing off simple micro-steps on a crisp whiteboard"},{"id":"s1-e03","season":1,"episode":3,"seasonName":"Mind & Psychology","badge":"S1·E03 · DARK PSYCHOLOGY","subject":"7 Everyday Manipulation Tricks Used on You","organMotion":"neural_pulse","defaultPose":"pointing","defaultProp":"warning_sign","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"7 Dark Psychology Tricks People Use on You Every Day (And How to Beat Them)","short1Title":"The Silent Pause Trick That Makes People Confess","short1HookKicker":"THE 4-SECOND","short1HookHighlight":"SILENCE TRICK","short2Title":"How the Door-in-the-Face Trick Controls Your Yes","short2HookKicker":"HOW SALESMEN","short2HookHighlight":"HIJACK YOUR YES","short3Title":"3 Signs Someone Is Secretly Respecting You","short3HookKicker":"3 HIDDEN SIGNS","short3HookHighlight":"SILENT RESPECT","viralShort":"3 Subtle Body Language Signals That Instantly Reveal Someone Truly Respects You","stockQueries":["dark psychology","body language","social respect","persuasion"],"anatomyVisualFocus":"Expressive stickman on dark chalkboard pointing at glowing warning triangles, speech pause timers, and two stickmen in a psychological standoff"},{"id":"s1-e04","season":1,"episode":4,"seasonName":"Mind & Psychology","badge":"S1·E04 · OVERTHINKING","subject":"Why Intelligent People Overthink Everything","organMotion":"neural_pulse","defaultPose":"thinking","defaultProp":"brain_gears","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why Smart People Overthink Everything at 2 AM (And the 60-Second Cure)","short1Title":"Why Your Brain Replays Embarrassing Memories at 2 AM","short1HookKicker":"WHY YOUR BRAIN","short1HookHighlight":"LOOPS AT 2 AM","short2Title":"The Brain Dump Method That Stops Anxiety Fast","short2HookKicker":"ONE PAPER TRICK","short2HookHighlight":"STOPS OVERTHINKING","short3Title":"The Spotlight Effect: Nobody Is Actually Watching You","short3HookKicker":"BRUTAL TRUTH:","short3HookHighlight":"NOBODY IS WATCHING","viralShort":"The Spotlight Effect Explained: Why Nobody Remembers the Mistake You Still Worry About","stockQueries":["overthinking brain","anxiety loop","spotlight effect","mental clarity"],"anatomyVisualFocus":"Stressed stickman under giant spinning brain gears transitioning to a calm stickman writing clear bullet notes on a bright clean whiteboard"},{"id":"s1-e05","season":1,"episode":5,"seasonName":"Mind & Psychology","badge":"S1·E05 · HABIT LOOP","subject":"The 1% Atomic Habit Loop Visualized","organMotion":"cellular_flow","defaultPose":"walking","defaultProp":"money_chart","defaultTheme":"warm_whiteboard","domain":"human-biology","short3Domain":"physics","hub":"How 1% Daily Habits Turn Average People Unstoppable in 12 Months","short1Title":"Why 99% Quit Right Before Results Explode","short1HookKicker":"WHY 99% QUIT","short1HookHighlight":"ONE WEEK EARLY","short2Title":"Never Miss Twice: The Only Habit Rule You Need","short2HookKicker":"THE ONE RULE","short2HookHighlight":"NEVER MISS TWICE","short3Title":"How Tiny 1% Gains Become 37x Better in 1 Year","short3HookKicker":"1% EVERY DAY","short3HookHighlight":"EQUALS 37X","viralShort":"The Math of 1% Better Every Day: Why Small Invisible Habits Crush Giant Motivation Bursts","stockQueries":["atomic habits","compound growth","daily consistency","habit chart"],"anatomyVisualFocus":"Walking stickman climbing a rising exponential bar chart beside glowing green checkmarks vs a burnt-out stickman crashing on Day 5"},{"id":"s1-e06","season":1,"episode":6,"seasonName":"Mind & Psychology","badge":"S1·E06 · HALO EFFECT","subject":"How Humans Judge You in 0.1 Seconds","organMotion":"neural_pulse","defaultPose":"explaining","defaultProp":"versus_check_x","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"The Halo Effect: Why People Judge Your Entire Life in 100 Milliseconds","short1Title":"People Decide If They Trust You in 0.1 Seconds","short1HookKicker":"JUDGED IN","short1HookHighlight":"0.1 SECONDS","short2Title":"3 Small Posture Shifts That Radiate Instant Confidence","short2HookKicker":"3 POSTURE SHIFTS","short2HookHighlight":"INSTANT CHARISMA","short3Title":"Why Speaking 15% Slower Makes You Sound Smarter","short3HookKicker":"SPEAK 15% SLOWER","short3HookHighlight":"SOUND SMARTER","viralShort":"Why Confident Speakers Pause Before Answering While Nervous People Rush Every Word","stockQueries":["halo effect","first impression","confidence posture","charisma voice"],"anatomyVisualFocus":"Side-by-side split-screen comparing a slumped nervous stickman against an upright calm stickman with golden checkmark badges"},{"id":"s1-e07","season":1,"episode":7,"seasonName":"Mind & Psychology","badge":"S1·E07 · PARADOX OF CHOICE","subject":"Why Too Many Options Freeze Your Brain","organMotion":"neural_pulse","defaultPose":"facepalm","defaultProp":"battery_drain","defaultTheme":"cream_sketch","domain":"human-biology","short3Domain":"human-biology","hub":"Decision Fatigue: Why Making 35,000 Choices a Day Leaves You Exhausted","short1Title":"Why You Scroll Netflix for 40 Minutes and Watch Nothing","short1HookKicker":"TOO MANY CHOICES","short1HookHighlight":"FREEZE YOUR BRAIN","short2Title":"Why Billionaires Wear the Exact Same Outfit Daily","short2HookKicker":"WHY BILLIONAIRES","short2HookHighlight":"WEAR ONE SHIRT","short3Title":"The 3-Option Rule That Doubles Your Daily Energy","short3HookKicker":"CUT YOUR CHOICES","short3HookHighlight":"DOUBLE ENERGY","viralShort":"How Reducing Trivial Morning Decisions Protects Your Willpower Battery All Day","stockQueries":["decision fatigue","paradox of choice","mental battery","minimalist habits"],"anatomyVisualFocus":"Stickman doing a facepalm beside a draining red battery bar that recharges green once cluttered choices shrink to three clean options"},{"id":"s1-e08","season":1,"episode":8,"seasonName":"Mind & Psychology","badge":"S1·E08 · MEMORY PALACE","subject":"How Memory Champions Remember 100 Facts Fast","organMotion":"neural_pulse","defaultPose":"pointing","defaultProp":"books_stack","defaultTheme":"warm_whiteboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why You Forget 70% of Everything You Read (And How to Remember Anything)","short1Title":"Why Re-Reading Notes Is the Worst Way to Study","short1HookKicker":"STOP RE-READING","short1HookHighlight":"DO THIS INSTEAD","short2Title":"The Feynman Trick: Learn Any Hard Skill in Half the Time","short2HookKicker":"THE FEYNMAN","short2HookHighlight":"LEARNING HACK","short3Title":"How Spaced Repetition Locks Memories for Years","short3HookKicker":"BEAT THE","short3HookHighlight":"FORGETTING CURVE","viralShort":"The Forgetting Curve Explained: Why Testing Yourself Once Beats Reading Five Times","stockQueries":["memory hack","feynman technique","spaced repetition","study faster"],"anatomyVisualFocus":"Expressive stickman pointing at stacked books with a rising knowledge arrow and glowing lightbulb insights on clean whiteboard"},{"id":"s1-e09","season":1,"episode":9,"seasonName":"Mind & Psychology","badge":"S1·E09 · SOCIAL ANXIETY","subject":"How to Instantly Walk Into Any Room Calmly","organMotion":"breathing","defaultPose":"explaining","defaultProp":"heart_pulse","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why Awkward Silence Terrifies Humans (And How Charismatic People Own It)","short1Title":"The Double-Inhale Sigh That Drops Heart Rate Fast","short1HookKicker":"2-SECOND BREATH","short1HookHighlight":"CALMS PANIC FAST","short2Title":"One Question That Makes Anyone Love Talking to You","short2HookKicker":"ONE SIMPLE QUESTION","short2HookHighlight":"INSTANT LIKABILITY","short3Title":"Why Trying to Impress People Actually Pushes Them Away","short3HookKicker":"STOP TRYING TO","short3HookHighlight":"IMPRESS PEOPLE","viralShort":"The Psychology of Instant Rapport: Why Genuine Curiosity Beats Showing Off Every Time","stockQueries":["calm anxiety","social charisma","heart rate breath","conversation hack"],"anatomyVisualFocus":"Animated stickman beside a live pulsing heart ECG monitor shifting from rapid panic spikes into a smooth calm rhythm"},{"id":"s1-e10","season":1,"episode":10,"seasonName":"Mind & Psychology","badge":"S1·E10 · SILENT BURNOUT","subject":"Why Rest Feels Guilty in Modern Hustle Culture","organMotion":"breathing","defaultPose":"stressed","defaultProp":"battery_drain","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"Why You Still Feel Exhausted After 8 Hours of Sleep (7 Types of Rest)","short1Title":"Scrolling on the Couch Is NOT Real Rest","short1HookKicker":"COUCH SCROLLING","short1HookHighlight":"IS NOT REST","short2Title":"5 Early Warning Signs of Silent Burnout","short2HookKicker":"5 SILENT SIGNS","short2HookHighlight":"OF BURNOUT","short3Title":"Why a 20-Minute Walk Beats a Double Espresso","short3HookKicker":"20-MINUTE WALK","short3HookHighlight":"BEATS CAFFEINE","viralShort":"Why Your Brain Burns More Energy Doomscrolling in Bed Than Taking a Quiet Walk","stockQueries":["silent burnout","mental rest","battery recharge","sleep energy"],"anatomyVisualFocus":"Tired stickman next to a blinking red 10% battery bar transforming into an energized walking stickman with a full green charge"},{"id":"s1-e11","season":1,"episode":11,"seasonName":"Mind & Psychology","badge":"S1·E11 · SUNK COST TRAP","subject":"Why Humans Keep Investing in Failing Choices","organMotion":"neural_pulse","defaultPose":"shocked","defaultProp":"crash_chart","defaultTheme":"cream_sketch","domain":"human-biology","short3Domain":"physics","hub":"The Sunk Cost Fallacy: Why Knowing When to Quit Makes You Smarter","short1Title":"Why You Finish Terrible Movies Just Because You Paid","short1HookKicker":"THE SUNK COST","short1HookHighlight":"MONEY TRAP","short2Title":"Ask This 1 Question Before Quitting Anything","short2HookKicker":"ASK THIS ONE","short2HookHighlight":"GENIUS QUESTION","short3Title":"Why Winners Quit Bad Paths Faster Than Everyone Else","short3HookKicker":"WHY SMART WINNERS","short3HookHighlight":"QUIT EARLY","viralShort":"Why Strategic Quitting Is Actually the Fastest Shortcut to Finding What Works","stockQueries":["sunk cost","smart quitting","decision bias","psychology trap"],"anatomyVisualFocus":"Shocked stickman staring at a crashing red arrow chart before switching lanes to a gleaming gold trophy path"},{"id":"s1-e12","season":1,"episode":12,"seasonName":"Mind & Psychology","badge":"S1·E12 · COMFORT ZONE","subject":"Why Staying Comfortable Secretly Shrinks Your Life","organMotion":"heartbeat","defaultPose":"running","defaultProp":"trophy","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"How One Year of Discomfort Can Permanently Change Your Next Ten Years","short1Title":"Your Comfort Zone Is Actually a Slow Trap","short1HookKicker":"COMFORT ZONE","short1HookHighlight":"THE HIDDEN TRAP","short2Title":"The 5-Second Countdown That Kills Hesitation","short2HookKicker":"COUNT 5-4-3-2-1","short2HookHighlight":"KILL HESITATION","short3Title":"Why Confidence Comes AFTER Action, Never Before","short3HookKicker":"CONFIDENCE COMES","short3HookHighlight":"AFTER ACTION","viralShort":"Why Waiting Until You Feel Ready Guarantees You Will Stay Stuck Forever","stockQueries":["comfort zone","action confidence","self discipline","growth mindset"],"anatomyVisualFocus":"Running stickman sprinting out of a tiny box toward a glowing gold trophy with bold kinetic whiteboard callouts"},{"id":"s2-e01","season":2,"episode":1,"seasonName":"Money & Systems","badge":"S2·E01 · SYSTEMS VS GOALS","subject":"Why Top Performers Build Systems Instead of Goals","organMotion":"cellular_flow","defaultPose":"versus_split","defaultProp":"versus_check_x","defaultTheme":"dark_chalkboard","domain":"physics","short3Domain":"physics","hub":"Why Rich People Think in Systems While 99% Chase Motivation Goals","short1Title":"Winners and Losers Have the Exact Same Goals","short1HookKicker":"WINNERS & LOSERS","short1HookHighlight":"HAVE SAME GOALS","short2Title":"How to Design an Environment That Forces Success","short2HookKicker":"FIX YOUR ROOM","short2HookHighlight":"FIX YOUR LIFE","short3Title":"Why Relying on Willpower Always Fails by Friday","short3HookKicker":"WILLPOWER FAILS","short3HookHighlight":"SYSTEMS WIN","viralShort":"99% vs Top 1%: Why Changing Your Environment Beats Trying Harder Every Single Time","stockQueries":["systems vs goals","wealth mindset","environment design","daily systems"],"anatomyVisualFocus":"Split-screen comparing a stressed 99% stickman chasing fleeting motivation vs a calm 1% stickman running a smooth automated system"},{"id":"s2-e02","season":2,"episode":2,"seasonName":"Money & Systems","badge":"S2·E02 · COMPOUNDING","subject":"The Insane Math of Compounding Visualized","organMotion":"cellular_flow","defaultPose":"pointing","defaultProp":"money_chart","defaultTheme":"warm_whiteboard","domain":"physics","short3Domain":"physics","hub":"How Compounding Actually Works (Why Starting 5 Years Early Doubles Wealth)","short1Title":"Would You Take $1 Million Today or a Doubling Penny?","short1HookKicker":"$1 MILLION OR","short1HookHighlight":"1 DOUBLING PENNY?","short2Title":"Why Your First $100k Feels Impossible — Then Snowballs","short2HookKicker":"THE FIRST $100K","short2HookHighlight":"SNOWBALL EFFECT","short3Title":"The Hidden Cost of Waiting Just 5 Years to Invest","short3HookKicker":"WAITING 5 YEARS","short3HookHighlight":"COSTS HALF","viralShort":"The Doubling Penny Puzzle Explained: Why Human Brains Cannot Understand Exponential Growth","stockQueries":["compound interest","money growth","wealth snowball","finance explained"],"anatomyVisualFocus":"Animated stickman pointing at a skyrocketing green exponential money chart with bold dollar milestones on clean whiteboard"},{"id":"s2-e03","season":2,"episode":3,"seasonName":"Money & Systems","badge":"S2·E03 · LIFESTYLE CREEP","subject":"Why High Earners Still Live Paycheck to Paycheck","organMotion":"heartbeat","defaultPose":"shocked","defaultProp":"crash_chart","defaultTheme":"dark_chalkboard","domain":"physics","short3Domain":"human-biology","hub":"Lifestyle Inflation: How a Higher Salary Secretly Keeps People Broke","short1Title":"Why Making Double the Money Rarely Makes You Richer","short1HookKicker":"DOUBLE SALARY","short1HookHighlight":"STILL BROKE?","short2Title":"The 50-30-20 Money Rule Explained in 30 Seconds","short2HookKicker":"50-30-20 RULE","short2HookHighlight":"IN 30 SECONDS","short3Title":"The 72-Hour Rule That Stops Impulse Buying Forever","short3HookKicker":"WAIT 72 HOURS","short3HookHighlight":"SAVE THOUSANDS","viralShort":"The 72-Hour Purchase Rule: How One Simple Pause Saves Thousands Every Year","stockQueries":["lifestyle inflation","money traps","budget rule","impulse buying"],"anatomyVisualFocus":"Shocked stickman watching expenses rise alongside salary until a clean golden shield locks in savings automatically"},{"id":"s2-e04","season":2,"episode":4,"seasonName":"Money & Systems","badge":"S2·E04 · DEEP WORK","subject":"How 2 Hours of Deep Work Beats 8 Hours of Busyness","organMotion":"neural_pulse","defaultPose":"explaining","defaultProp":"clock","defaultTheme":"warm_whiteboard","domain":"physics","short3Domain":"human-biology","hub":"Deep Work Explained: Why One Notification Costs You 23 Minutes of Focus","short1Title":"One Phone Buzz Costs Your Brain 23 Full Minutes","short1HookKicker":"ONE NOTIFICATION","short1HookHighlight":"COSTS 23 MINUTES","short2Title":"Why Multitasking Secretly Drops Your IQ by 10 Points","short2HookKicker":"MULTITASKING IS","short2HookHighlight":"A TOTAL MYTH","short3Title":"The 90-Minute Focus Block Used by Top Creators","short3HookKicker":"90-MINUTE BLOCK","short3HookHighlight":"3X OUTPUT","viralShort":"Attention Residue Explained: Why Checking One Quick Message Ruins Your Entire Hour","stockQueries":["deep work","focus block","multitasking myth","productivity"],"anatomyVisualFocus":"Stickman slicing through notification clutter beside a ticking 90-minute focus clock and rising productivity bars"},{"id":"s2-e05","season":2,"episode":5,"seasonName":"Money & Systems","badge":"S2·E05 · LEVERAGE","subject":"Why Hard Work Alone Never Makes You Wealthy","organMotion":"cellular_flow","defaultPose":"pointing","defaultProp":"lightbulb","defaultTheme":"dark_chalkboard","domain":"physics","short3Domain":"physics","hub":"The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall","short1Title":"Why Trading Hours for Dollars Has a Hard Ceiling","short1HookKicker":"TIME FOR MONEY","short1HookHighlight":"HAS A CEILING","short2Title":"Code & Media: The Permissionless Leverage of 2026","short2HookKicker":"BUILD ONCE","short2HookHighlight":"EARN WHILE SLEEPING","short3Title":"The 80/20 Rule: 20% of Work Drives 80% of Results","short3HookKicker":"THE 80/20 RULE","short3HookHighlight":"VISUALIZED","viralShort":"Pareto Principle Explained: How Finding Your Vital 20% Cuts Busywork in Half","stockQueries":["leverage wealth","pareto 80 20","smart work","digital assets"],"anatomyVisualFocus":"Enlightened stickman under a glowing golden lightbulb showing one lever lifting massive results effortlessly"},{"id":"s2-e06","season":2,"episode":6,"seasonName":"Money & Systems","badge":"S2·E06 · ATTENTION ECONOMY","subject":"How Apps Are Engineered Like Slot Machines","organMotion":"neural_pulse","defaultPose":"sitting_phone","defaultProp":"phone_scroll","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"The Attention Economy: How Free Apps Quietly Charge You 4 Hours Every Day","short1Title":"Why Pull-to-Refresh Was Copied From Casino Slots","short1HookKicker":"YOUR FEED IS A","short1HookHighlight":"SLOT MACHINE","short2Title":"Turn Your Phone Grayscale for 48 Hours — Watch This","short2HookKicker":"TRY GRAYSCALE","short2HookHighlight":"FOR 48 HOURS","short3Title":"If the Product Is Free, Your Attention Is the Product","short3HookKicker":"IF IT IS FREE","short3HookHighlight":"YOU ARE THE PRODUCT","viralShort":"Why Turning Your Smartphone Screen Black and White Instantly Cuts Screen Time in Half","stockQueries":["attention economy","slot machine app","digital detox","screen time"],"anatomyVisualFocus":"Stickman trapped on a glowing scrolling phone transitioning to a free energized stickman stepping out into clear focus"},{"id":"s2-e07","season":2,"episode":7,"seasonName":"Money & Systems","badge":"S2·E07 · SKILL STACKING","subject":"How Average People Beat Geniuses With Skill Stacking","organMotion":"cellular_flow","defaultPose":"celebrating","defaultProp":"books_stack","defaultTheme":"cream_sketch","domain":"physics","short3Domain":"physics","hub":"Skill Stacking Explained: How Being Top 25% at 3 Skills Makes You Top 1%","short1Title":"You Do Not Need to Be #1 in the World to Get Rich","short1HookKicker":"FORGET BEING #1","short1HookHighlight":"STACK 3 SKILLS","short2Title":"The 3 High-Income Skills Every Creator Needs Now","short2HookKicker":"3 SKILLS THAT","short2HookHighlight":"MULTIPLY INCOME","short3Title":"The 20-Hour Rule: Learn Any New Skill Surprisingly Fast","short3HookKicker":"JUST 20 HOURS","short3HookHighlight":"TO LEARN ANYTHING","viralShort":"Why 20 Focused Hours of Deliberate Practice Beats 10,000 Hours of Random Guessing","stockQueries":["skill stacking","20 hour rule","high income skills","career growth"],"anatomyVisualFocus":"Celebrating stickman beside three stacked colorful skill blocks launching a green arrow straight to a gold trophy"},{"id":"s2-e08","season":2,"episode":8,"seasonName":"Money & Systems","badge":"S2·E08 · 30-DAY DISCIPLINE","subject":"How to Rebuild Unstoppable Discipline in 30 Days","organMotion":"heartbeat","defaultPose":"celebrating","defaultProp":"trophy","defaultTheme":"dark_chalkboard","domain":"human-biology","short3Domain":"human-biology","hub":"The 30-Day Discipline Reset: How to Stop Starting Over Every Monday","short1Title":"Why Motivation Dies Every Wednesday Morning","short1HookKicker":"MOTIVATION DIES","short1HookHighlight":"DISCIPLINE STAYS","short2Title":"Keep One Tiny Promise to Yourself Every Day","short2HookKicker":"ONE DAILY PROMISE","short2HookHighlight":"BUILDS SELF-TRUST","short3Title":"How to Disappear for 30 Days and Shock Everyone","short3HookKicker":"30 DAYS OF","short3HookHighlight":"SILENT FOCUS","viralShort":"The Self-Trust Formula: Why Keeping One Small Daily Promise Rebuilds Total Confidence","stockQueries":["discipline reset","self trust","30 day challenge","unstoppable habits"],"anatomyVisualFocus":"Stickman climbing from day 1 to day 30 beside a glowing golden trophy and bold rising progress bars"}];
 
 const VOICE_LONG = (process.env.SCIENCE_VOICE_LONG || 'en-GB-RyanNeural').trim();
 const VOICE_SHORT = (process.env.SCIENCE_VOICE_SHORT || 'en-US-AndrewMultilingualNeural').trim();
-const LONG_HERO_VIDEO_RATIO = Math.max(20, Math.min(60, Number(process.env.LONG_HERO_VIDEO_RATIO || '40')));
-const AMBIENT_BED_DB = Number(process.env.AMBIENT_BED_DB || '-24');
+const AMBIENT_BED_DB = Number(process.env.AMBIENT_BED_DB || '-26');
 const AI_DISCLOSURE = (process.env.AI_DISCLOSURE || 'true').trim().toLowerCase() !== 'false';
 const AUTO_THUMBNAIL = (process.env.AUTO_THUMBNAIL || 'true').trim().toLowerCase() !== 'false';
 const VISIBILITY = (process.env.UPLOAD_VISIBILITY || 'public').trim();
-const USE_GEMINI_TTS = (process.env.USE_GEMINI_TTS || 'false').trim().toLowerCase() === 'true';
-const ENABLE_VEO_I2V = (process.env.ENABLE_VEO_I2V || 'auto').trim().toLowerCase() !== 'false';
-const VEO_MAX_CLIPS_PER_SHORT = Math.max(0, Math.min(12, Number(process.env.VEO_MAX_CLIPS_PER_SHORT || '4')));
 
-// Current active Gemini models only (zero deprecated models)
+// Current active 2026 Gemini models only (zero deprecated/retired models)
 const GEMINI_TEXT_MODELS = [
   'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-3.1-flash-lite',
 ];
 
-const GEMINI_IMAGE_MODELS = [
-  'gemini-2.5-flash-image',
-  'gemini-3.1-flash-lite-image',
-  'gemini-nano-banana-2.1',
+const VALID_POSES = [
+  'explaining',
+  'pointing',
+  'thinking',
+  'walking',
+  'running',
+  'shocked',
+  'stressed',
+  'celebrating',
+  'facepalm',
+  'sitting_phone',
+  'versus_split',
 ];
 
-const STOCK_USER_AGENT =
-  'MicroMacroScienceEngine/8.0 (https://github.com/micromacro-science; educational 3D medical anatomy documentary)';
-
-// Exact @thebrainmazeTBM aesthetic: warm organic ZBrush + Octane + Nucleus Medical Media 3D anatomy
-const TBM_MEDICAL_CGI_STYLE =
-  'Ultra-detailed 3D medical animation render in Nucleus Medical Media and ZBrush Octane Render style: realistic wet glossy anatomical coral-pink tissue, deep arterial crimson vessels, cobalt-blue veins, pale yellow adipose fat lobules, and porous ivory bone on a clean warm rose-burgundy medical studio backdrop, soft clinical subsurface scattering lighting, shallow macro depth of field, ZERO naked mannequins, ZERO staring human faces, ZERO neon-blue sci-fi skin, ZERO glowing bokeh dots, ZERO text, ZERO labels, ZERO watermarks';
-
-const STAGE_ART_DIRECTIVES = {
-  lab_body_dive:
-    `${TBM_MEDICAL_CGI_STYLE}. Clean anatomical cutaway establishing view isolating the wet living target organ and surrounding rib or tissue cross-section cleanly in center frame`,
-  organ_zoom_in:
-    `${TBM_MEDICAL_CGI_STYLE}. Extreme macro 3D cutaway zooming straight onto the glistening wet organ exterior, slicing open outer tissue walls to reveal pulsing crimson arteries, cobalt veins, and layered smooth muscle`,
-  inside_organ_macro:
-    `${TBM_MEDICAL_CGI_STYLE}. Endoscopic macro 3D camera literally INSIDE the hollow chamber, vessel, or histological tissue cross-section showing moving anatomical valves, biconcave red blood cells, immune cells, or cellular membranes in crisp physical detail`,
-  pullback_reveal:
-    `${TBM_MEDICAL_CGI_STYLE}. Smooth clinical studio pull-back revealing the complete healthy wet 3D organ operating rhythmically against a clean warm burgundy studio background`,
-};
-
-const MASTER_SYSTEM_INSTRUCTION = `You are a board-certified Medical Doctor, Comparative Anatomist, and Viral Documentary Director running an original 3D Living Anatomy YouTube channel targeting Tier-1 USA and UK audiences (benchmarked against @thebrainmazeTBM's 1:1 visual storytelling craft while using 100% ORIGINAL concepts, scripts, and multi-season series topics).
-
-Your job is to output STRICT JSON plans for daily automated content production (1 Long 16:9 Documentary + 3 Unique 9:16 Shorts) that maximize Average View Duration (AVD), curiosity, and medical authority.
-
-CRITICAL RULES:
-1. DYNAMIC SCRIPT-DRIVEN SCENE COUNT (DO NOT HARDCODE ONE COUNT):
-   - Let each Short's explanation naturally dictate between 8 and 13 distinct story beats (~3.2-4.5 seconds per beat = 38-48 seconds total).
-   - Every beat MUST contain ONE crisp, spoken explanation sentence (10-18 words) AND its OWN completely unique, literal 3D anatomical visual showing EXACTLY what is being spoken in that beat!
-   - NEVER repeat a sentence or visual across beats.
-2. LITERAL 1:1 SCRIPT-TO-VISUAL SYNCHRONIZATION (@thebrainmazeTBM STANDARD):
-   - Whatever the narrator mentions in Beat N MUST be literally illustrated in Beat N's 'visual_prompt_9x16'!
-   - Example: If the line says "Tiny capillary walls widen and turn leaky," the visual prompt MUST show a zoomed-in 3D cross-section of a crimson capillary stretching open with plasma droplets and biconcave red blood cells seeping into pink tissue.
-   - Example: If the line says "Hard bone underneath blocks swelling inward," the visual prompt MUST show swollen pink soft tissue pressing directly above porous ivory bone.
-   - NEVER request bare human mannequins, naked torsos, staring faces, cartoon drawings, or floating neon sparkles! Always describe realistic wet 3D organs, histological tissue cross-sections, yellow fat lobules, red/blue vessels, valves, nerve fibers, or cells in Nucleus Medical Media / ZBrush Octane style.
-   - Also write a concrete 'motion_prompt' (10-20 words) describing the exact 3D camera + organic tissue movement for Image-to-Video animation.
-3. NATURAL ANATOMICAL CAMERA PROGRESSION:
-   - Start with 'camera_stage': "lab_body_dive" (1-2 beats: locating the isolated organ / body region cleanly).
-   - Move to 'camera_stage': "organ_zoom_in" (2 beats: diving into the organ wall & layered cutaway).
-   - Spend the middle beats in 'camera_stage': "inside_organ_macro" (4-7 beats: each beat showing a DIFFERENT microscopic mechanism inside the organ/tissue!).
-   - Finish with 'camera_stage': "pullback_reveal" (1-2 beats: complete living organ reveal + seamless loop bridge).
-4. CLEAR DOCTOR / ANATOMIST VOICE:
-   - Vivid plain English with real biological numbers and clear cause-and-effect ("Because...", "So when...", "That forces...").
-   - Zero greetings ("Hey guys", "Welcome back"). Zero stage directions like [whoosh], (pause), or "Doctor:" inside narration.
-5. LONG-FORM (8-10 mins): Structure into 6 escalating chapters targeting 1,250-1,550 words total. Every chapter MUST end with an Open Loop cliffhanger.
-6. SHORTS HOOKS & METADATA: Crisp curiosity-gap title (<50 chars). Punchy uppercase 'hook_kicker' (2-4 words) + 'hook_highlight' (1-3 words). NEVER put "Seamless Loop" in on_screen_label. Final sentence ends cleanly so it loops naturally into Word 1.
-7. SCIENTIFIC ACCURACY & COMPLIANCE: Set requires_ai_disclosure_checkbox to true. Output valid JSON ONLY.`;
-
-const SCIENCE_SEO_TAGS = [
-  'human body explained',
-  '3d anatomy',
-  'how organs work',
-  'medical animation 3d',
-  'inside the human body',
-  'doctor explains',
-  'human anatomy visualized',
-  'animal anatomy 3d',
-  'biology explained',
-  'science documentary',
-  'medical science facts',
-  'health facts shorts',
-  'extreme creatures anatomy',
+const VALID_EMOTIONS = [
+  'neutral',
+  'happy',
+  'curious',
+  'shocked',
+  'stressed',
+  'angry',
+  'smug',
+  'mindblown',
 ];
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const VALID_PROPS = [
+  'lightbulb',
+  'money_chart',
+  'crash_chart',
+  'brain_gears',
+  'clock',
+  'phone_scroll',
+  'versus_check_x',
+  'battery_drain',
+  'trophy',
+  'books_stack',
+  'heart_pulse',
+  'warning_sign',
+];
 
-function sha256Buffer(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
+const VALID_THEMES = ['dark_chalkboard', 'warm_whiteboard', 'cream_sketch'];
+
+const STICKMAN_SEO_TAGS = [
+  'stickman animation',
+  'stickman explained',
+  'psychology facts',
+  'self improvement',
+  'human psychology',
+  'dopamine detox',
+  'productivity hacks',
+  'money mindset',
+  'brain hacks',
+  'whiteboard animation',
+  'habits explained',
+  'mental models',
+  'animated explainer',
+];
+
+const STICKMAN_DIRECTOR_INSTRUCTION = `You are a viral Faceless Stickman YouTube Director and Behavioral Psychology Scriptwriter targeting Tier-1 USA and UK audiences (inspired by top animated stickman explainer channels like Paint Explainer, Whiteboard Psychology, and viral Stickman Shorts).
+
+Your job is to output STRICT JSON plans for daily automated Stickman video production (1 Long 16:9 Explainer + 3 Unique 9:16 Shorts) that maximize Average View Duration (AVD), curiosity, and clarity.
+
+CRITICAL DIRECTION RULES:
+1. DYNAMIC STORY-DRIVEN BEATS (8 to 11 beats per Short, ~3.2-4.4 seconds per beat = 34-46 seconds total):
+   - Every beat MUST contain ONE crisp, conversational spoken sentence (9-17 words) with punchy psychology/money/habit insight.
+   - NEVER repeat a sentence or filler line. Zero greetings ("Hey guys", "Welcome back"). Zero bracketed stage directions inside narration.
+2. EXACT 1:1 STICKMAN CHOREOGRAPHY PER SPOKEN LINE:
+   For EVERY spoken line, choose the exact matching visual fields from these strict enums:
+   - pose: one of [explaining, pointing, thinking, walking, running, shocked, stressed, celebrating, facepalm, sitting_phone, versus_split]
+   - emotion: one of [neutral, happy, curious, shocked, stressed, angry, smug, mindblown]
+   - prop: one of [lightbulb, money_chart, crash_chart, brain_gears, clock, phone_scroll, versus_check_x, battery_drain, trophy, books_stack, heart_pulse, warning_sign]
+   - theme: one of [dark_chalkboard, warm_whiteboard, cream_sketch] (vary naturally or keep bold dark_chalkboard / warm_whiteboard contrast!)
+   - callout_text: 2 to 4 bold UPPERCASE whiteboard words that reinforce THIS exact spoken sentence (e.g., "DOPAMINE TRAP", "2-MINUTE RULE", "99% VS 1%").
+   - sfx_cue: one of [pop, ding, whoosh, scribble, buzzer, tick, impact] matched to the beat's emotional punch.
+3. LONG-FORM 16:9 (8-10 mins): Structure into 6 escalating chapters with open-loop transitions so viewers watch through mid-roll ads.
+4. SHORTS HOOKS: Crisp curiosity-gap title (<50 chars). Punchy uppercase 'hook_kicker' (2-4 words) + 'hook_highlight' (1-3 words).
+5. Output valid JSON ONLY.`;
 
 function getEstDateString() {
   const now = new Date(Date.now() - 5 * 3600 * 1000);
   return now.toISOString().slice(0, 10);
 }
 
-function ensureStyleTag(text, tag) {
-  const clean = String(text || '').trim();
-  if (!clean) return tag;
-  if (clean.toLowerCase().includes('unreal engine 5 render') || clean.toLowerCase().includes('zbrush octane')) return clean;
-  return `${clean.replace(/\.$/, '')}. ${tag}`;
-}
-
-function normalizeOrganMotion(raw, fallbackMotion) {
-  const v = String(raw || '').trim().toLowerCase();
-  if (['heartbeat', 'breathing', 'peristalsis', 'neural_pulse', 'cellular_flow'].includes(v)) {
-    return v;
-  }
-  return fallbackMotion || 'heartbeat';
-}
-
-function resolveCameraStage(rawStage, sceneIndex, totalScenes) {
-  const v = String(rawStage || '').trim().toLowerCase();
-  if (['lab_body_dive', 'organ_zoom_in', 'inside_organ_macro', 'pullback_reveal'].includes(v)) {
-    return v;
-  }
-  if (sceneIndex === 0) return 'lab_body_dive';
-  if (sceneIndex <= 2) return 'organ_zoom_in';
-  if (sceneIndex >= Math.max(4, totalScenes - 2)) return 'pullback_reveal';
-  return 'inside_organ_macro';
-}
-
 function cleanNarrationLine(text) {
   return String(text || '')
     .replace(/\[[^\]]*\]/g, ' ')
     .replace(/\([^)]*\)/g, ' ')
-    .replace(/^(?:narrator|doctor|physician|host|voiceover)\s*:\s*/i, '')
+    .replace(/^(?:narrator|stickman|host|speaker|voiceover|doctor)\s*:\s*/i, '')
     .replace(/^read in a calm[^:]*:\s*/i, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function sanitizeStockQuery(raw, fallbackQuery) {
-  const words = String(raw || '')
-    .replace(/[^a-zA-Z0-9\s-]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length > 1 && !/^(the|and|for|with|into|from|your|that|this|what|inside|how|why)$/i.test(w));
-  if (words.length >= 2) return words.slice(0, 3).join(' ');
-  return fallbackQuery || 'human anatomy 3d';
+function normalizeChoice(val, allowed, fallback) {
+  const clean = String(val || '').trim().toLowerCase();
+  return allowed.includes(clean) ? clean : fallback;
 }
 
-function dedupeAndCleanScenes(scenes) {
+function dedupeAndCleanScenes(scenes, defaults) {
   const seen = new Set();
   const out = [];
   for (let i = 0; i < (scenes || []).length; i += 1) {
@@ -189,6 +153,12 @@ function dedupeAndCleanScenes(scenes) {
       ...sc,
       scene_id: out.length + 1,
       narration: cleanNarr,
+      pose: normalizeChoice(sc.pose, VALID_POSES, defaults?.pose || VALID_POSES[i % VALID_POSES.length]),
+      emotion: normalizeChoice(sc.emotion, VALID_EMOTIONS, defaults?.emotion || 'curious'),
+      prop: normalizeChoice(sc.prop, VALID_PROPS, defaults?.prop || VALID_PROPS[i % VALID_PROPS.length]),
+      theme: normalizeChoice(sc.theme, VALID_THEMES, defaults?.theme || (i % 3 === 1 ? 'warm_whiteboard' : 'dark_chalkboard')),
+      callout_text: String(sc.callout_text || sc.on_screen_label || '').trim().toUpperCase().slice(0, 28),
+      sfx_cue: String(sc.sfx_cue || 'pop').trim(),
     });
   }
   return out;
@@ -221,7 +191,7 @@ function loadDailyPack(todayDate) {
     if (
       parsed &&
       parsed.daily_date === todayDate &&
-      parsed.pack_version === 8 &&
+      parsed.pack_version === 11 &&
       Array.isArray(parsed.shorts_9x16) &&
       parsed.shorts_9x16.length === 3
     ) {
@@ -238,19 +208,14 @@ function saveDailyPack(pack) {
 }
 
 function cleanupTempFiles() {
-  const statics = ['render-plan.json', 'output_science.mp4', 'thumbnail.jpg', RENDERER_FILE];
+  const statics = ['render-plan.json', 'output_stickman.mp4', 'thumbnail.jpg', RENDERER_FILE];
   for (const f of statics) {
     try {
       if (fs.existsSync(f)) fs.unlinkSync(f);
     } catch {}
   }
   try {
-    if (fs.existsSync('_sci_work')) fs.rmSync('_sci_work', { recursive: true, force: true });
-    for (const f of fs.readdirSync('.')) {
-      if (/^(sci_vid_|sci_img_|sci_tts_|organ_3d_|organ_vid_|veo_i2v_|stock_vid_|stock_img_|thumb_raw_)/.test(f)) {
-        fs.unlinkSync(f);
-      }
-    }
+    if (fs.existsSync('_stick_work')) fs.rmSync('_stick_work', { recursive: true, force: true });
   } catch {}
 }
 
@@ -270,165 +235,153 @@ function resolveSlot(history) {
 }
 
 /**
- * 100% Episode-Accurate Dynamic Fallback Pack (v8.0):
- * Dynamic beat counts (10-11 beats per Short) with COMPLETELY DISTINCT anatomical camera shots
- * and literal visual prompts for EVERY single beat — ZERO generic repeats, ZERO mannequin faces!
+ * 100% Episode-Accurate Animated Stickman Fallback Pack (v11.0):
+ * Every single beat has distinct Stickman poses, emotions, animated props, and whiteboard callouts.
  */
 function buildFallbackDailyPack(todayDate, ep) {
-  const qList = Array.isArray(ep.stockQueries) && ep.stockQueries.length > 0
-    ? ep.stockQueries
-    : ['human anatomy 3d', 'medical organ motion', 'blood cells flow', 'living tissue macro'];
-  const defaultMotion = ep.organMotion || 'heartbeat';
-  const subject = ep.subject || 'Living Anatomy';
+  const baseTheme = ep.defaultTheme || 'dark_chalkboard';
+  const altTheme = baseTheme === 'dark_chalkboard' ? 'warm_whiteboard' : 'dark_chalkboard';
+  const mainProp = ep.defaultProp || 'brain_gears';
+  const mainPose = ep.defaultPose || 'explaining';
 
-  const makeBeatScenes = (rows) =>
-    rows.map(([narration, visualShot, motionPrompt, sfx, motion, stage], i) => ({
-      scene_id: i + 1,
-      duration_seconds: 3.7,
-      camera_stage: stage,
-      narration,
-      organ_motion: motion || defaultMotion,
-      stock_video_query: qList[i % qList.length],
-      visual_prompt_9x16: ensureStyleTag(visualShot, STYLE_TAG_9X16),
-      motion_prompt: motionPrompt,
-      camera_movement: motionPrompt,
-      on_screen_label: '',
-      sfx_cue: sfx,
-    }));
-
-  const buildTopicRows = (title, kicker, highlight, extraBeat) => {
-    const base = [
+  const makeScenes = (title, kicker, highlight, focusProp, focusPose) => {
+    const rows = [
       [
-        `Here is the hidden 3D chain reaction inside ${subject} that actually drives ${title.toLowerCase()}.`,
-        `Isolated glistening wet 3D anatomical model of ${ep.anatomyVisualFocus} suspended cleanly against a warm dark burgundy medical studio backdrop, showing realistic surface arteries and veins`,
-        `Slow cinema macro push-in toward the glistening wet 3D organ as subtle physiological contractions ripple across its surface`,
-        'deep sub-bass impact',
-        defaultMotion,
-        'lab_body_dive',
+        `Most people have no idea why ${title.replace(/^why\s+/i, '').toLowerCase()} happens automatically every single day.`,
+        focusPose,
+        'shocked',
+        focusProp,
+        baseTheme,
+        `${kicker.slice(0, 22)}`,
+        'impact',
       ],
       [
-        `Slicing open the outer protective capsule reveals thick muscular walls packed with bright crimson arteries and cobalt veins.`,
-        `Detailed 3D surgical cross-section cutting cleanly through the outer tissue capsule of ${subject}, exposing layered pink smooth muscle, pale yellow adipose fat lobules, and branching red and blue vessels`,
-        `Smooth macro camera glide along the freshly sliced anatomical cutaway wall as red arteries gently expand`,
-        'fast macro whoosh',
-        defaultMotion,
-        'organ_zoom_in',
+        'You tell yourself today will be completely different, yet within ten minutes your brain slips back into autopilot.',
+        'sitting_phone',
+        'stressed',
+        'phone_scroll',
+        baseTheme,
+        'BRAIN ON AUTOPILOT',
+        'buzzer',
       ],
       [
-        `Right beneath that outer wall, specialized internal chambers and valves regulate pressure every single second.`,
-        `Macro 3D cutaway looking straight into an open wet anatomical chamber of ${subject} with gleaming coral-pink internal ridges and translucent white connective valve leaflets`,
-        `Camera pushes straight into the open glowing wet organ chamber as delicate valve leaflets flex open and shut`,
-        defaultMotion === 'breathing' ? 'lung inhale' : 'heartbeat thump',
-        defaultMotion,
-        'organ_zoom_in',
+        'Here is the hidden psychology trap running quietly behind the scenes right now.',
+        'pointing',
+        'curious',
+        'brain_gears',
+        altTheme,
+        'THE HIDDEN TRAP',
+        'scribble',
       ],
       [
-        `Zooming down to microscopic capillaries, millions of biconcave red blood cells squeeze single-file through elastic vessel walls.`,
-        `Microscopic 3D medical animation inside a translucent crimson capillary tunnel inside ${subject}, packed with glossy red biconcave red blood cells drifting past glowing pink endothelial cells`,
-        `Continuous endoscopic fly-through down the pulsing crimson capillary as red blood cells tumble smoothly forward`,
-        'liquid bubbling',
-        'cellular_flow',
-        'inside_organ_macro',
+        'Your brain is wired to avoid discomfort first and chase instant effortless rewards second.',
+        'thinking',
+        'curious',
+        'battery_drain',
+        baseTheme,
+        'EASY REWARD LOOP',
+        'pop',
       ],
       [
-        `Whenever physical load or chemical signals spike, nearby capillary walls stretch wider and increase microscopic fluid exchange.`,
-        `Close-up 3D histological cross-section of a dilated crimson blood vessel stretching inside soft coral tissue with translucent plasma droplets seeping gently between cellular junctions`,
-        `Slow lateral macro pan as the red vessel wall visibly widens and tiny shimmering plasma droplets drift outward`,
-        'heartbeat pulse',
-        'cellular_flow',
-        'inside_organ_macro',
+        'Every time you give in to that quick distraction, your motivation baseline drops even lower.',
+        'facepalm',
+        'stressed',
+        'crash_chart',
+        baseTheme,
+        'MOTIVATION CRASH',
+        'buzzer',
       ],
       [
-        `At the same instant, silvery-gold electrical impulses race along branching nerve axons at over one hundred meters per second.`,
-        `Macro 3D anatomical view of glistening ivory-white branching nerve fibers embedded in rosy pink living tissue of ${subject}, carrying warm golden electrical signal pulses along their myelin sheaths`,
-        `Tracking camera glides swiftly along the branching nerve fiber following a bright warm golden impulse wave`,
-        'synaptic spark',
-        'neural_pulse',
-        'inside_organ_macro',
+        'Now compare what ninety-nine percent of people do versus the tiny top one percent.',
+        'versus_split',
+        'smug',
+        'versus_check_x',
+        altTheme,
+        '99% VS TOP 1%',
+        'whoosh',
       ],
       [
-        `Those electrical signals trigger microscopic chemical receptors studded across surrounding living cell membranes.`,
-        `Extreme nanoscale 3D medical illustration of translucent pink phospholipid cell membranes with sculptural coral protein receptor channels opening to let glowing amber hormone molecules dock inside`,
-        `Gentle orbital macro drift around the wet cell membrane as tiny amber signaling molecules lock into protein receptors`,
-        'sonar ping',
-        'cellular_flow',
-        'inside_organ_macro',
+        'Instead of waiting to feel inspired, top performers shrink the first step until it takes under two minutes.',
+        'pointing',
+        'happy',
+        'clock',
+        baseTheme,
+        'THE 2-MINUTE START',
+        'tick',
       ],
       [
-        `Meanwhile, white blood cells patrol nearby fluid channels to clear cellular debris and keep delicate tissue protected.`,
-        `3D medical animation close-up of textured ivory-white spherical immune neutrophils rolling along the smooth pink inner lining of a vessel surrounded by amber lymphatic fluid`,
-        `Smooth macro close-up tracking textured white immune cells gliding gently along the glistening pink vessel wall`,
-        'liquid bubbling',
-        'peristalsis',
-        'inside_organ_macro',
+        'Once you cross that tiny threshold, momentum flips on like a switch and focus compounds automatically.',
+        'walking',
+        'mindblown',
+        'lightbulb',
+        altTheme,
+        'MOMENTUM SWITCH',
+        'ding',
       ],
       [
-        `One-way biological valves then snap closed behind each surge so pressure and fluid never flow backward.`,
-        `Clean 3D anatomical cutaway of a vertical translucent cobalt-blue vein showing two delicate crescent-shaped venous valve flaps snapping tightly shut above rushing fluid`,
-        `Steady macro push-in watching the translucent crescent valve leaflets swing shut and hold back fluid cleanly`,
-        'heartbeat thump',
-        defaultMotion,
-        'inside_organ_macro',
+        'Do that consistently for thirty days and small boring actions explode into unstoppable results.',
+        'celebrating',
+        'happy',
+        'money_chart',
+        baseTheme,
+        '30-DAY COMPOUND',
+        'ding',
       ],
       [
-        `Pulling back to the complete living organ shows how ${kicker.toLowerCase()} ${highlight.toLowerCase()} stays balanced beat after beat.`,
-        `Complete full-organ 3D Nucleus Medical Media render of healthy wet glossy ${subject} beating smoothly in balanced warm rose-burgundy studio lighting, surrounded by clean red and blue vascular roots`,
-        `Graceful slow camera pull-back revealing the entire living glossy 3D organ pulsing rhythmically in studio light`,
-        'lung inhale',
-        defaultMotion,
-        'pullback_reveal',
+        `Remember this simple shift tomorrow morning because ${highlight.toLowerCase()} starts with one small decision.`,
+        'pointing',
+        'smug',
+        'trophy',
+        baseTheme,
+        highlight.slice(0, 22),
+        'pop',
       ],
     ];
-    if (extraBeat) {
-      base.splice(8, 0, [
-        `Beneath the soft tissue, dense porous bone and fibrous connective sheaths anchor every contraction safely in place.`,
-        `Cross-sectional 3D medical cutaway showing swollen rosy-pink soft tissue and vessels anchored directly above realistic porous ivory trabecular bone structure`,
-        `Slow vertical macro tilt from glistening pink soft tissue down to the intricate porous ivory bone matrix underneath`,
-        'tense sub-bass rise',
-        'peristalsis',
-        'inside_organ_macro',
-      ]);
-    }
-    return base;
+
+    return rows.map(([narration, pose, emotion, prop, theme, callout_text, sfx_cue], idx) => ({
+      scene_id: idx + 1,
+      duration_seconds: 3.6,
+      narration,
+      pose,
+      emotion,
+      prop,
+      theme,
+      callout_text,
+      sfx_cue,
+    }));
   };
 
-  const s1Scenes = makeBeatScenes(buildTopicRows(ep.short1Title, ep.short1HookKicker, ep.short1HookHighlight, false));
-  const s2Scenes = makeBeatScenes(buildTopicRows(ep.short2Title, ep.short2HookKicker, ep.short2HookHighlight, true));
-  const s3Scenes = makeBeatScenes(buildTopicRows(ep.short3Title, ep.short3HookKicker, ep.short3HookHighlight, false));
+  const s1Scenes = makeScenes(ep.short1Title, ep.short1HookKicker, ep.short1HookHighlight, mainProp, mainPose);
+  const s2Scenes = makeScenes(ep.short2Title, ep.short2HookKicker, ep.short2HookHighlight, 'lightbulb', 'pointing');
+  const s3Scenes = makeScenes(ep.short3Title, ep.short3HookKicker, ep.short3HookHighlight, 'versus_check_x', 'versus_split');
 
   return {
-    pack_version: 8,
+    pack_version: 11,
     daily_date: todayDate,
     series_id: ep.id,
     series_season: ep.season,
     series_episode: ep.episode,
     series_badge: ep.badge,
-    organ_motion: defaultMotion,
-    anatomy_visual_focus: ep.anatomyVisualFocus,
-    stock_queries: qList,
-    domain: ep.domain || 'human-biology',
-    short3_domain: ep.short3Domain || ep.domain || 'human-biology',
+    default_pose: mainPose,
+    default_prop: mainProp,
+    default_theme: baseTheme,
     main_hub_topic: ep.hub,
     independent_viral_topic: ep.viralShort,
     monetization_checklist: {
       scientific_accuracy_verified: true,
       requires_ai_disclosure_checkbox: true,
-      unique_educational_angle: `${ep.badge} — Original 3D medical anatomy visualization exploring ${ep.hub}.`,
+      unique_educational_angle: `${ep.badge} — Original 30fps animated Stickman explainer breaking down ${ep.hub}.`,
     },
     long_video_outline_16x9: {
       title: ep.hub.slice(0, 68),
-      thumbnail_prompt: ensureStyleTag(
-        `${STAGE_ART_DIRECTIVES.lab_body_dive}. Wide 16:9 medical animation showcase of ${ep.anatomyVisualFocus} illustrating ${ep.hub}`,
-        STYLE_TAG_16X9
-      ),
-      estimated_duration_minutes: 9.2,
+      estimated_duration_minutes: 9.0,
       chapters: [
-        { chapter_number: 1, chapter_title: `Anatomy Overview: Inside ${subject}`, key_scientific_points: ['Anatomical position and surrounding protective layers', 'Primary arterial and venous vascular supply', 'Verified physiological baseline measurements'], open_loop_transition: 'Yet the real mechanical secret only becomes visible when we slice straight into the living organ wall.' },
-        { chapter_number: 2, chapter_title: 'Layer by Layer: The Living Internal Motion', key_scientific_points: ['Internal chamber and one-way valve geometry', 'Real-time fluid, air, or muscular pressure waves', 'Why living fibers outlast mechanical pumps'], open_loop_transition: 'Every contraction stays synchronized—until one microscopic signal changes everything.' },
-        { chapter_number: 3, chapter_title: 'Microscopic View: Cells, Vessels & Signals', key_scientific_points: ['Capillary exchange and red blood cell transport', 'Nerve axon conduction and chemical receptor docking', 'Energy consumption inside active living tissue'], open_loop_transition: 'And what happens inside this tissue under sudden extreme stress surprises almost everyone.' },
-        { chapter_number: 4, chapter_title: 'Under Extreme Stress: The Chain Reaction', key_scientific_points: ['Step-by-step anatomical cascade under stress', 'Why symptoms radiate to unexpected body regions', 'Automatic pressure and hormonal feedback loops'], open_loop_transition: 'Fortunately, biology evolved a remarkable built-in defense mechanism right beneath the surface.' },
-        { chapter_number: 5, chapter_title: 'Hidden Biological Defenses & Limits', key_scientific_points: ['Immune defense and rapid cellular repair', 'Laboratory-measured structural limits', 'Comparative biological adaptations across species'], open_loop_transition: 'Wait until you see the final clinical insight doctors wish everyone understood.' },
-        { chapter_number: 6, chapter_title: `Clinical Takeaways: Protecting ${subject}`, key_scientific_points: ['Evidence-based habits that preserve tissue function', 'Key anatomical lessons from this episode', 'Preview of our next living anatomy episode'], open_loop_transition: 'Every second inside a living body is a continuous symphony of biological engineering.' },
+        { chapter_number: 1, chapter_title: `The Invisible Loop Behind ${ep.subject}`, key_points: ['Why smart people fall into the exact same daily trap', 'How subconscious brain triggers run on autopilot', 'The real cost measured across one year'], open_loop_transition: 'Yet willpower is not the real reason people fail—something far sneakier happens inside your head.' },
+        { chapter_number: 2, chapter_title: 'Inside the Brain: Why Your Habits Fight You', key_points: ['Instant gratification vs long-term reward math', 'How stress drains your decision battery', 'Why motivation always disappears by day three'], open_loop_transition: 'Now watch what happens when we compare the average approach against top performers side by side.' },
+        { chapter_number: 3, chapter_title: '99% vs Top 1%: The Visual Breakdown', key_points: ['Goals vs repeatable daily systems', 'Environment design that removes friction', 'Why tiny boring wins outlast huge bursts'], open_loop_transition: 'Once you spot this pattern, one two-minute shift flips the entire game in your favor.' },
+        { chapter_number: 4, chapter_title: 'The 2-Minute Rewire Method', key_points: ['Shrink the starting friction down to zero', 'Use visual cues and timed focus blocks', 'Track momentum without burning out'], open_loop_transition: 'Wait until you see the hidden trap that still catches almost everyone in week two.' },
+        { chapter_number: 5, chapter_title: '3 Common Mistakes That Reset Progress', key_points: ['All-or-nothing perfectionism', 'Passive scrolling disguised as rest', 'Trying to change five habits at once'], open_loop_transition: 'Avoid those three mistakes and your next thirty days look completely unrecognizable.' },
+        { chapter_number: 6, chapter_title: 'Your 30-Day Stickman Action Blueprint', key_points: ['One promise per day to rebuild self-trust', 'Weekly five-minute course corrections', 'How tiny 1% gains compound into massive results'], open_loop_transition: 'Start with just two minutes today and watch how fast your identity catches up.' },
       ],
     },
     shorts_9x16: [
@@ -438,8 +391,6 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short1Title,
         hook_kicker: ep.short1HookKicker,
         hook_highlight: ep.short1HookHighlight,
-        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
-        full_voiceover: s1Scenes.map((s) => s.narration).join(' '),
         scenes: s1Scenes,
       },
       {
@@ -448,8 +399,6 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short2Title,
         hook_kicker: ep.short2HookKicker,
         hook_highlight: ep.short2HookHighlight,
-        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
-        full_voiceover: s2Scenes.map((s) => s.narration).join(' '),
         scenes: s2Scenes,
       },
       {
@@ -458,41 +407,28 @@ function buildFallbackDailyPack(todayDate, ep) {
         title: ep.short3Title,
         hook_kicker: ep.short3HookKicker,
         hook_highlight: ep.short3HookHighlight,
-        loop_bridge: 'Ends cleanly so it loops naturally into Word 1',
-        full_voiceover: s3Scenes.map((s) => s.narration).join(' '),
         scenes: s3Scenes,
       },
     ],
   };
 }
 
-/**
- * STEP 1 (Daily Master Pack Call — Schema A):
- * Generates today's Series Episode Hub 16:9 Outline + 3 Complete Unique 9:16 Shorts
- * with dynamic script-driven beat counts (8-13 beats) and literal 1:1 visual prompts + motion_prompt!
- */
 async function generateDailyMasterPackWithGemini(ai, todayDate, ep) {
   const fallback = buildFallbackDailyPack(todayDate, ep);
   if (!ai) {
-    console.warn('[Step 1] GEMINI_API_KEY missing -> using episode-accurate v8 fallback pack.');
+    console.warn('[Step 1] GEMINI_API_KEY missing -> using episode-accurate Stickman v11 fallback pack.');
     return fallback;
   }
 
-  const userPrompt = `Generate today's Series Episode Master Pack (${todayDate}) with @thebrainmazeTBM-level 1:1 visual storytelling (100% original script & concepts):
+  const userPrompt = `Direct today's Viral Stickman Explainer Episode Pack (${todayDate}):
 - Series Episode: ${ep.badge} (Season ${ep.season}: ${ep.seasonName} — Subject: ${ep.subject})
-- Primary Living Organ Motion: "${ep.organMotion}"
-- Visual Cutaway Focus: ${ep.anatomyVisualFocus}
-- Main Hub Long Video Topic (16:9, 8-10 min): "${ep.hub}"
-- Short #1 Topic (Spinoff to Hub): "${ep.short1Title}" (Opening Hook Kicker: "${ep.short1HookKicker}", Gold Highlight: "${ep.short1HookHighlight}")
-- Short #2 Topic (Spinoff to Hub): "${ep.short2Title}" (Opening Hook Kicker: "${ep.short2HookKicker}", Gold Highlight: "${ep.short2HookHighlight}")
-- Short #3 Topic (Independent Viral): "${ep.viralShort}" (Opening Hook Kicker: "${ep.short3HookKicker}", Gold Highlight: "${ep.short3HookHighlight}")
+- Visual Style Anchor: ${ep.anatomyVisualFocus}
+- Main Hub 16:9 Explainer Topic (8-10 min): "${ep.hub}"
+- Short #1 (Spinoff Hook): "${ep.short1Title}" (Kicker: "${ep.short1HookKicker}", Highlight: "${ep.short1HookHighlight}")
+- Short #2 (Deep Fact): "${ep.short2Title}" (Kicker: "${ep.short2HookKicker}", Highlight: "${ep.short2HookHighlight}")
+- Short #3 (Independent Viral): "${ep.viralShort}" (Kicker: "${ep.short3HookKicker}", Highlight: "${ep.short3HookHighlight}")
 
-CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
-- Choose the NATURAL number of distinct story beats required by each Short's script (between 8 and 13 beats, ~3.2-4.5s per beat = 38-48s total). Do NOT pad with filler or repeat sentences!
-- Every single beat MUST have a COMPLETELY UNIQUE 'visual_prompt_9x16' literally showing the EXACT organ part, vessel, fat layer, bone, valve, or cell mentioned in THAT beat's 'narration'!
-- Use warm, wet Nucleus Medical Media / ZBrush Octane 3D medical CGI aesthetics (realistic coral-pink tissue, crimson arteries, cobalt veins, yellow fat lobules, ivory bone, warm rose-burgundy studio light). NEVER describe naked mannequins, human faces, or glowing sparkle dots!
-- Every single beat MUST include a concrete 'motion_prompt' (10-20 words) describing the exact camera & organic movement for Image-to-Video animation.
-- Output strict Schema A JSON with ZERO text/labels inside any visual_prompt and ZERO repeated sentences.`;
+Produce 9 to 11 punchy spoken beats per Short where EVERY beat chooses the exact matching stickman pose, emotion, animated prop, studio theme, 2-4 word callout_text, and sfx_cue! Make every Short completely unique and gripping from Word 1.`;
 
   for (const model of GEMINI_TEXT_MODELS) {
     try {
@@ -500,7 +436,7 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
         model,
         contents: userPrompt,
         config: {
-          systemInstruction: MASTER_SYSTEM_INSTRUCTION,
+          systemInstruction: STICKMAN_DIRECTOR_INSTRUCTION,
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
@@ -518,7 +454,6 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
                 type: Type.OBJECT,
                 properties: {
                   title: { type: Type.STRING },
-                  thumbnail_prompt: { type: Type.STRING },
                   estimated_duration_minutes: { type: Type.NUMBER },
                   chapters: {
                     type: Type.ARRAY,
@@ -527,7 +462,7 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
                       properties: {
                         chapter_number: { type: Type.INTEGER },
                         chapter_title: { type: Type.STRING },
-                        key_scientific_points: { type: Type.ARRAY, items: { type: Type.STRING } },
+                        key_points: { type: Type.ARRAY, items: { type: Type.STRING } },
                         open_loop_transition: { type: Type.STRING },
                       },
                     },
@@ -544,8 +479,6 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
                     title: { type: Type.STRING },
                     hook_kicker: { type: Type.STRING },
                     hook_highlight: { type: Type.STRING },
-                    loop_bridge: { type: Type.STRING },
-                    full_voiceover: { type: Type.STRING },
                     scenes: {
                       type: Type.ARRAY,
                       items: {
@@ -553,14 +486,12 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
                         properties: {
                           scene_id: { type: Type.INTEGER },
                           duration_seconds: { type: Type.NUMBER },
-                          camera_stage: { type: Type.STRING },
                           narration: { type: Type.STRING },
-                          organ_motion: { type: Type.STRING },
-                          stock_video_query: { type: Type.STRING },
-                          visual_prompt_9x16: { type: Type.STRING },
-                          motion_prompt: { type: Type.STRING },
-                          camera_movement: { type: Type.STRING },
-                          on_screen_label: { type: Type.STRING },
+                          pose: { type: Type.STRING },
+                          emotion: { type: Type.STRING },
+                          prop: { type: Type.STRING },
+                          theme: { type: Type.STRING },
+                          callout_text: { type: Type.STRING },
                           sfx_cue: { type: Type.STRING },
                         },
                       },
@@ -575,114 +506,71 @@ CRITICAL 1:1 VISUAL STORYTELLING RULES FOR ALL 3 SHORTS:
       if (response.text) {
         const parsed = JSON.parse(response.text.trim());
         if (Array.isArray(parsed.shorts_9x16) && parsed.shorts_9x16.length >= 3 && parsed.long_video_outline_16x9?.chapters?.length >= 5) {
-          parsed.pack_version = 8;
+          parsed.pack_version = 11;
           parsed.daily_date = todayDate;
           parsed.series_id = ep.id;
           parsed.series_season = ep.season;
           parsed.series_episode = ep.episode;
           parsed.series_badge = ep.badge;
-          parsed.organ_motion = ep.organMotion || 'heartbeat';
-          parsed.anatomy_visual_focus = ep.anatomyVisualFocus;
-          parsed.stock_queries = ep.stockQueries || [];
-          parsed.domain = ep.domain || 'human-biology';
-          parsed.short3_domain = ep.short3Domain || ep.domain || 'human-biology';
-          parsed.main_hub_topic = ep.hub;
-          parsed.independent_viral_topic = ep.viralShort;
-          parsed.monetization_checklist = {
-            scientific_accuracy_verified: true,
-            requires_ai_disclosure_checkbox: true,
-            unique_educational_angle: parsed.monetization_checklist?.unique_educational_angle || fallback.monetization_checklist.unique_educational_angle,
-          };
-          parsed.long_video_outline_16x9.thumbnail_prompt = ensureStyleTag(parsed.long_video_outline_16x9.thumbnail_prompt, STYLE_TAG_16X9);
-          const epQueries = ep.stockQueries || ['human anatomy 3d', 'medical organ motion'];
-          parsed.shorts_9x16 = parsed.shorts_9x16.slice(0, 3).map((sh, idx) => {
-            const fbShort = fallback.shorts_9x16[idx];
-            const rawScenes = (sh.scenes || []).slice(0, 14);
-            const cleanedScenes = dedupeAndCleanScenes(
-              rawScenes.map((sc, sIdx) => ({
-                ...sc,
-                scene_id: sIdx + 1,
-                duration_seconds: Math.max(2.8, Math.min(4.8, Number(sc.duration_seconds) || 3.6)),
-                camera_stage: resolveCameraStage(sc.camera_stage, sIdx, rawScenes.length),
-                organ_motion: normalizeOrganMotion(sc.organ_motion, ep.organMotion),
-                stock_video_query: sanitizeStockQuery(sc.stock_video_query, epQueries[sIdx % epQueries.length]),
-                visual_prompt_9x16: ensureStyleTag(sc.visual_prompt_9x16, STYLE_TAG_9X16),
-                motion_prompt: String(sc.motion_prompt || sc.camera_movement || 'Slow macro camera push-in with subtle natural organic tissue pulse').slice(0, 220),
-                on_screen_label: '',
-                sfx_cue: String(sc.sfx_cue || 'subtle transition whoosh'),
-              }))
-            );
-            const finalScenes = cleanedScenes.length >= 7 ? cleanedScenes : fbShort.scenes;
-            const safeTitle = String(sh.title || fbShort.title).replace(/^Inside\s+What\b/i, 'What').trim().slice(0, 58);
-            return {
-              ...sh,
-              short_number: idx + 1,
-              type: idx === 2 ? 'independent_viral' : 'spinoff_linked_to_long',
-              title: safeTitle,
-              hook_kicker: String(sh.hook_kicker || fbShort.hook_kicker).trim().toUpperCase().slice(0, 36),
-              hook_highlight: String(sh.hook_highlight || fbShort.hook_highlight).trim().toUpperCase().slice(0, 24),
-              full_voiceover: finalScenes.map((s) => s.narration).join(' '),
-              scenes: finalScenes,
-            };
-          });
-          console.log(`[Step 1] ${ep.badge} v8 Master Pack generated via ${model} (Hub + 3 Dynamic-Beat Shorts: ${parsed.shorts_9x16.map((s) => s.scenes.length + ' beats').join(', ')}).`);
+          parsed.default_pose = ep.defaultPose || 'explaining';
+          parsed.default_prop = ep.defaultProp || 'lightbulb';
+          parsed.default_theme = ep.defaultTheme || 'dark_chalkboard';
+          console.log(`[Step 1] Gemini (${model}) directed Stickman Pack (${ep.badge}): "${parsed.long_video_outline_16x9.title}"`);
           return parsed;
         }
       }
     } catch (err) {
-      console.warn(`[Step 1] ${model} failed:`, String(err?.message || err).slice(0, 180));
+      console.warn(`[Step 1] Gemini ${model} skipped:`, String(err?.message || err).slice(0, 120));
     }
   }
-  console.warn('[Step 1] All Gemini text models unavailable -> using episode-accurate v8 fallback pack.');
   return fallback;
 }
 
-/**
- * STEP 2 (Chapter Expansion Loop — Schema B):
- * Expands ONE Long Video Chapter into 10-13 detailed 16:9 script-matched 3D anatomical scenes.
- */
 async function expandChapterWithGemini(ai, dailyPack, chapter) {
-  const defaultMotion = dailyPack.organ_motion || 'heartbeat';
-  const visualFocus = dailyPack.anatomy_visual_focus || 'clinical 3D anatomical cutaway of living human organs';
-  const epQueries =
-    Array.isArray(dailyPack.stock_queries) && dailyPack.stock_queries.length > 0
-      ? dailyPack.stock_queries
-      : ['human anatomy 3d', 'medical organ motion'];
+  const defaultPose = dailyPack.default_pose || 'explaining';
+  const defaultProp = dailyPack.default_prop || 'brain_gears';
+  const defaultTheme = dailyPack.default_theme || 'dark_chalkboard';
 
-  const buildFallbackScenes = () =>
-    Array.from({ length: 11 }, (_, idx) => {
-      const point = (chapter.key_scientific_points || [])[idx % Math.max(1, (chapter.key_scientific_points || []).length)] || chapter.chapter_title;
-      const isLast = idx === 10;
-      const stage = resolveCameraStage('', idx, 11);
-      const directive = STAGE_ART_DIRECTIVES[stage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
-      return {
-        scene_id: idx + 1,
-        duration_seconds: 6.8,
-        camera_stage: stage,
-        asset_type: idx % 5 < 2 ? 'veo_video' : 'imagen_kenburns',
-        organ_motion: defaultMotion,
-        narration: isLast
-          ? chapter.open_loop_transition
-          : `Inside ${chapter.chapter_title}, ${point} unfolds continuously inside living anatomical tissue with clear internal motion.`,
-        stock_video_query: epQueries[idx % epQueries.length],
-        visual_prompt_16x9: ensureStyleTag(
-          `${directive}. Wide 16:9 cutaway of ${visualFocus} illustrating ${chapter.chapter_title}: ${point}`,
-          STYLE_TAG_16X9
-        ),
-        motion_prompt: 'Smooth documentary macro camera push-in showing organic living tissue motion and fluid flow',
-        on_screen_label: `${dailyPack.series_badge || 'ANATOMY'} · Ch.${chapter.chapter_number}`,
-        sfx_cue: defaultMotion === 'heartbeat' ? 'heartbeat pulse' : defaultMotion === 'breathing' ? 'lung inhale' : 'liquid bubbling',
-      };
-    });
+  const makeFallbackChapter = () => {
+    const pts = chapter.key_points || ['Understanding the mental model', 'Practical daily shift', 'Real-world compounding impact'];
+    const poses = ['pointing', 'thinking', 'explaining', 'versus_split', 'walking', 'celebrating', 'shocked', 'pointing', 'explaining', 'thinking', 'walking', 'celebrating'];
+    const props = ['brain_gears', 'clock', 'phone_scroll', 'versus_check_x', 'battery_drain', 'lightbulb', 'crash_chart', 'money_chart', 'books_stack', 'heart_pulse', 'warning_sign', 'trophy'];
+    const emotions = ['curious', 'neutral', 'stressed', 'smug', 'curious', 'mindblown', 'shocked', 'happy', 'neutral', 'curious', 'happy', 'smug'];
 
-  if (!ai) return buildFallbackScenes();
+    const lines = [
+      `Welcome to chapter ${chapter.chapter_number}: ${chapter.chapter_title}.`,
+      `At first glance, ${(pts[0] || chapter.chapter_title).toLowerCase()} looks completely harmless in daily life.`,
+      'Most people repeat this exact mental habit every morning without noticing how much focus it steals.',
+      'Picture your brain like a smartphone battery that starts each morning at one hundred percent.',
+      `Whenever ${(pts[1] || 'distraction hits').toLowerCase()}, your brain burns willpower twice as fast as normal.`,
+      'Compare two stickmen on screen right now: ninety-nine percent fight themselves using raw willpower.',
+      'The top one percent redesign their environment so the right habit becomes the easiest default choice.',
+      `That is why ${(pts[2] || 'small consistent systems').toLowerCase()} outperform giant bursts of weekend motivation.`,
+      'Shrink the first action down until it feels almost too easy to skip even on your worst day.',
+      'Every time you follow through on a tiny promise, your brain builds undeniable self-trust.',
+      'Stack that simple win for thirty straight days and your daily baseline shifts permanently upward.',
+      chapter.open_loop_transition || 'Now let us uncover the next hidden layer of this psychological system.',
+    ];
 
-  const prompt = `Expand Chapter ${chapter.chapter_number} ("${chapter.chapter_title}") of our 16:9 3D Medical Anatomy documentary "${dailyPack.main_hub_topic}" (${dailyPack.series_badge || 'Series'}) into 10 to 13 cinematic script-matched scenes (5-8 seconds each, ~230 words total, zero repeated sentences).
-3D Anatomical Visual Focus: ${visualFocus}
-Primary Organ Motion: "${defaultMotion}"
-Key anatomical/scientific points: ${(chapter.key_scientific_points || []).join(' | ')}
-Ending Open Loop cliffhanger: "${chapter.open_loop_transition}"
-Write a UNIQUE literal Nucleus Medical Media / ZBrush Octane 3D visual_prompt_16x9 + motion_prompt matching each scene's spoken line (ZERO naked mannequins, ZERO human faces, ZERO text).`;
+    return lines.map((narration, idx) => ({
+      scene_id: idx + 1,
+      duration_seconds: 6.2,
+      narration,
+      pose: poses[idx % poses.length],
+      emotion: emotions[idx % emotions.length],
+      prop: props[idx % props.length],
+      theme: idx % 3 === 1 ? 'warm_whiteboard' : defaultTheme,
+      callout_text: idx === 0 ? chapter.chapter_title.slice(0, 24).toUpperCase() : `KEY INSIGHT #${idx}`,
+      sfx_cue: idx % 3 === 0 ? 'scribble' : idx % 2 === 0 ? 'pop' : 'ding',
+    }));
+  };
+
+  if (!ai) return makeFallbackChapter();
+
+  const prompt = `Expand Chapter ${chapter.chapter_number} ("${chapter.chapter_title}") of the 16:9 Stickman Explainer "${dailyPack.long_video_outline_16x9.title}" into 12 to 14 engaging animated Stickman beats (~220-260 words total).
+Key points to cover: ${(chapter.key_points || []).join(' | ')}
+End smoothly with this Open Loop transition: "${chapter.open_loop_transition}"
+For EVERY beat choose exact: narration, pose, emotion, prop, theme, callout_text (2-4 uppercase words), sfx_cue. Zero repeated sentences.`;
 
   for (const model of GEMINI_TEXT_MODELS) {
     try {
@@ -690,13 +578,11 @@ Write a UNIQUE literal Nucleus Medical Media / ZBrush Octane 3D visual_prompt_16
         model,
         contents: prompt,
         config: {
-          systemInstruction: MASTER_SYSTEM_INSTRUCTION,
+          systemInstruction: STICKMAN_DIRECTOR_INSTRUCTION,
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
             properties: {
-              chapter_number: { type: Type.INTEGER },
-              chapter_title: { type: Type.STRING },
               scenes: {
                 type: Type.ARRAY,
                 items: {
@@ -704,14 +590,12 @@ Write a UNIQUE literal Nucleus Medical Media / ZBrush Octane 3D visual_prompt_16
                   properties: {
                     scene_id: { type: Type.INTEGER },
                     duration_seconds: { type: Type.NUMBER },
-                    camera_stage: { type: Type.STRING },
-                    asset_type: { type: Type.STRING },
-                    organ_motion: { type: Type.STRING },
                     narration: { type: Type.STRING },
-                    stock_video_query: { type: Type.STRING },
-                    visual_prompt_16x9: { type: Type.STRING },
-                    motion_prompt: { type: Type.STRING },
-                    on_screen_label: { type: Type.STRING },
+                    pose: { type: Type.STRING },
+                    emotion: { type: Type.STRING },
+                    prop: { type: Type.STRING },
+                    theme: { type: Type.STRING },
+                    callout_text: { type: Type.STRING },
                     sfx_cue: { type: Type.STRING },
                   },
                 },
@@ -723,551 +607,90 @@ Write a UNIQUE literal Nucleus Medical Media / ZBrush Octane 3D visual_prompt_16
       if (response.text) {
         const parsed = JSON.parse(response.text.trim());
         if (Array.isArray(parsed.scenes) && parsed.scenes.length >= 8) {
-          console.log(`[Step 2] Chapter ${chapter.chapter_number} expanded (${parsed.scenes.length} scenes) via ${model}.`);
-          return dedupeAndCleanScenes(
-            parsed.scenes.map((sc, idx) => ({
-              scene_id: idx + 1,
-              duration_seconds: Math.max(5, Math.min(8, Number(sc.duration_seconds) || 6.5)),
-              camera_stage: resolveCameraStage(sc.camera_stage, idx, parsed.scenes.length),
-              asset_type: sc.asset_type === 'veo_video' ? 'veo_video' : 'imagen_kenburns',
-              organ_motion: normalizeOrganMotion(sc.organ_motion, defaultMotion),
-              narration: cleanNarrationLine(sc.narration),
-              stock_video_query: sanitizeStockQuery(sc.stock_video_query, epQueries[idx % epQueries.length]),
-              visual_prompt_16x9: ensureStyleTag(sc.visual_prompt_16x9, STYLE_TAG_16X9),
-              motion_prompt: String(sc.motion_prompt || 'Smooth documentary macro camera glide over wet 3D anatomical tissue').slice(0, 220),
-              on_screen_label: String(sc.on_screen_label || chapter.chapter_title).slice(0, 44),
-              sfx_cue: String(sc.sfx_cue || 'deep ambient hum'),
-            }))
-          );
+          console.log(`[Step 2] Chapter ${chapter.chapter_number} expanded via ${model} (${parsed.scenes.length} Stickman beats)`);
+          return parsed.scenes;
         }
       }
     } catch (err) {
-      console.warn(`[Step 2] Chapter ${chapter.chapter_number} (${model}) fallback:`, String(err?.message || err).slice(0, 140));
+      console.warn(`[Step 2] Chapter ${chapter.chapter_number} ${model} skipped:`, String(err?.message || err).slice(0, 100));
     }
   }
-  return buildFallbackScenes();
-}
-
-async function tryGeminiNeuralTts(ttsClient, text, outPath) {
-  if (!USE_GEMINI_TTS || !ttsClient || !ttsClient.interactions?.create || !text) return null;
-  const pureText = cleanNarrationLine(text);
-  if (!pureText) return null;
-  const interaction = await ttsClient.interactions.create(
-    {
-      model: 'gemini-3.8-flash-lite-tts',
-      input: pureText,
-      background: false,
-      store: false,
-      stream: false,
-      response_format: { type: 'audio' },
-    },
-    { timeout: 60000 }
-  );
-  const audioOut = interaction.output_audio;
-  if (audioOut?.data) {
-    fs.writeFileSync(outPath, Buffer.from(audioOut.data, 'base64'));
-    if (fs.statSync(outPath).size > 2000) return outPath;
-  }
-  return null;
-}
-
-async function fetchJsonWithTimeout(url, headers = {}, timeoutMs = 15000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': STOCK_USER_AGENT, ...headers },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const text = await res.text();
-    if (!text || (!text.trim().startsWith('{') && !text.trim().startsWith('['))) {
-      return null;
-    }
-    return JSON.parse(text);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function downloadBinaryFile(url, outPath, maxBytes = 28 * 1024 * 1024, timeoutMs = 45000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': STOCK_USER_AGENT },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const lenHeader = Number(res.headers.get('content-length') || 0);
-    if (lenHeader > maxBytes) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 18000 || buf.length > maxBytes) return null;
-    fs.writeFileSync(outPath, buf);
-    return outPath;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function detectImageMimeType(buf) {
-  if (buf && buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) return 'image/jpeg';
-  if (buf && buf.length >= 4 && buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46) return 'image/webp';
-  return 'image/png';
+  return makeFallbackChapter();
 }
 
 /**
- * Rate-Limit Guard for Pollinations Free Tier:
- * Enforces >= 7,500ms spacing between requests so GitHub Actions' IP never triggers 429 burst blocks!
+ * OPTIONAL PRIORITY #0 — GOOGLE FLOW BRIDGE (v11.0):
+ * If you drop custom Google Flow Veo 3 Stickman MP4 clips in 'flow_clips/<slot>/',
+ * agent.mjs auto-splits & trims them cleanly. When empty (default), the 30fps Python Stickman Engine runs!
  */
-let lastPollinationsCallMs = 0;
-async function throttlePollinations(minSpacingMs = 7500) {
-  const elapsed = Date.now() - lastPollinationsCallMs;
-  if (lastPollinationsCallMs > 0 && elapsed < minSpacingMs) {
-    await sleep(minSpacingMs - elapsed);
-  }
-  lastPollinationsCallMs = Date.now();
+function naturalSortFilenames(names) {
+  return [...names].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 }
 
-/**
- * Tier 1-3: 1:1 Unique @thebrainmazeTBM-Style 3D Anatomical Keyframe Generator
- * Waterfall:
- *   1A) Gemini Native Image (gemini-2.5-flash-image / gemini-3.1-flash-lite-image / gemini-nano-banana-2.1)
- *   1B) Imagen 3 (imagen-3.0-generate-002)
- *   2)  Optional Free HuggingFace Router FLUX.1-schnell (if HUGGINGFACE_TOKEN secret is provided)
- *   3)  Rate-Limit-Safe Pollinations Flux (7.5s spacing + exponential backoff + SHA-256 duplicate rejection!)
- */
-async function generateTbm3dKeyframe(ai, promptText, cameraStage, outPath, aspectRatio, seed, imgState, seenHashes) {
-  const stageDirective = STAGE_ART_DIRECTIVES[cameraStage] || STAGE_ART_DIRECTIVES.inside_organ_macro;
-  const beatSpecific = String(promptText || '').replace(/\s+/g, ' ').trim();
-  const fullPrompt = `${stageDirective}. EXACT SHOT: ${beatSpecific.slice(0, 420)}`;
+function loadGoogleFlowDrop(slot) {
+  const candidateDirs = [path.join('flow_clips', slot)];
+  if (slot === 'short_1') candidateDirs.push('flow_clips');
 
-  const acceptUniqueBuffer = (buf, provider) => {
-    if (!buf || buf.length < 18000) return null;
-    const hash = sha256Buffer(buf);
-    if (seenHashes.has(hash)) {
-      console.warn(`[3D Keyframe] Rejected duplicate image hash from ${provider} — retrying for 100% unique visual!`);
-      return null;
+  for (const dir of candidateDirs) {
+    if (!fs.existsSync(dir)) continue;
+    let entries = [];
+    try {
+      entries = fs.readdirSync(dir);
+    } catch {
+      continue;
     }
-    seenHashes.add(hash);
-    fs.writeFileSync(outPath, buf);
-    return { path: outPath, provider, hash };
-  };
+    const videoNames = naturalSortFilenames(
+      entries.filter((name) => {
+        if (!/\.(mp4|mov|webm)$/i.test(name)) return false;
+        const full = path.join(dir, name);
+        try {
+          return fs.statSync(full).isFile() && fs.statSync(full).size > 25000;
+        } catch {
+          return false;
+        }
+      })
+    );
+    if (videoNames.length === 0) continue;
 
-  // 1A) Gemini native image generation (unlocks automatically with Google AI Pro $10/mo Cloud Credit!)
-  if (ai && !imgState.geminiImageDisabled) {
-    let anyWorked = false;
-    for (const model of GEMINI_IMAGE_MODELS) {
+    const videoFiles = videoNames.map((n) => path.join(dir, n));
+    const consumedRepoPaths = videoNames.map((n) => path.posix.join(dir.replace(/\\/g, '/'), n));
+
+    let scriptData = null;
+    const scriptFile = path.join(dir, 'flow_script.json');
+    if (fs.existsSync(scriptFile)) {
       try {
-        const res = await ai.models.generateContent({
-          model,
-          contents: fullPrompt,
-          config: {
-            responseModalities: ['IMAGE'],
-            imageConfig: { aspectRatio },
-          },
-        });
-        const parts = res?.candidates?.[0]?.content?.parts || [];
-        const imgPart = parts.find((p) => p?.inlineData?.data);
-        if (imgPart?.inlineData?.data) {
-          const accepted = acceptUniqueBuffer(Buffer.from(imgPart.inlineData.data, 'base64'), model);
-          if (accepted) {
-            anyWorked = true;
-            return accepted;
-          }
+        const parsed = JSON.parse(fs.readFileSync(scriptFile, 'utf8'));
+        if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length > 0) {
+          scriptData = parsed;
+          consumedRepoPaths.push(path.posix.join(dir.replace(/\\/g, '/'), 'flow_script.json'));
         }
       } catch (err) {
-        if (!imgState.loggedGeminiErr) {
-          console.log(`[3D Keyframe] ${model} unavailable on current key tier: ${String(err?.message || err).slice(0, 115)}`);
-        }
+        console.warn('[Google Flow Bridge] Could not parse flow_script.json:', String(err?.message || err).slice(0, 100));
       }
     }
-    if (!anyWorked) {
-      imgState.loggedGeminiErr = true;
-      imgState.geminiImageDisabled = true;
-    }
-  }
 
-  // 1B) Imagen 3 via generateImages
-  if (ai?.models?.generateImages && !imgState.imagenDisabled) {
-    try {
-      const res = await ai.models.generateImages({
-        model: 'imagen-3.0-generate-002',
-        prompt: fullPrompt.slice(0, 520),
-        config: { numberOfImages: 1, aspectRatio },
-      });
-      const b64 = res?.generatedImages?.[0]?.image?.imageBytes;
-      if (b64) {
-        const accepted = acceptUniqueBuffer(Buffer.from(b64, 'base64'), 'imagen-3.0-generate-002');
-        if (accepted) return accepted;
-      }
-    } catch (err) {
-      imgState.imagenDisabled = true;
-      console.log(`[3D Keyframe] imagen-3.0-generate-002 unavailable on current key tier: ${String(err?.message || err).slice(0, 115)}`);
-    }
-  }
-
-  // 2) Optional Free HuggingFace Inference Router (FLUX.1-schnell — blazing fast, zero watermarks!)
-  const hfToken = (process.env.HUGGINGFACE_TOKEN || '').trim();
-  if (hfToken && !imgState.hfDisabled) {
-    const isShort = aspectRatio === '9:16';
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
-    try {
-      const res = await fetch('https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${hfToken}`,
-          'Content-Type': 'application/json',
-          Accept: 'image/png',
-        },
-        body: JSON.stringify({
-          inputs: fullPrompt.slice(0, 480),
-          parameters: { width: isShort ? 768 : 1280, height: isShort ? 1344 : 720 },
-        }),
-        signal: controller.signal,
-      });
-      if (res.ok) {
-        const ct = String(res.headers.get('content-type') || '').toLowerCase();
-        if (ct.startsWith('image/')) {
-          const accepted = acceptUniqueBuffer(Buffer.from(await res.arrayBuffer()), 'huggingface-flux');
-          if (accepted) return accepted;
-        }
-      } else if (res.status === 401 || res.status === 403) {
-        imgState.hfDisabled = true;
-      }
-    } catch {
-      // Fall through cleanly to Pollinations
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  // 3) Fixed Rate-Limit-Safe Pollinations Flux (0 mandatory keys — strict 7.5s spacing + backoff + SHA-256 uniqueness!)
-  const isShort = aspectRatio === '9:16';
-  const w = isShort ? 768 : 1280;
-  const h = isShort ? 1344 : 720;
-  const headers = { 'User-Agent': STOCK_USER_AGENT };
-  const hasPollKey = Boolean((process.env.POLLINATIONS_API_KEY || '').trim());
-  if (hasPollKey) {
-    headers.Authorization = `Bearer ${process.env.POLLINATIONS_API_KEY.trim()}`;
-  }
-  const backoffs = [9000, 17000, 26000];
-
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    await throttlePollinations(hasPollKey ? 1500 : 7500);
-    const shotPrompt = `${beatSpecific.slice(0, 260)}. ${TBM_MEDICAL_CGI_STYLE.slice(0, 210)}`;
-    const enc = encodeURIComponent(shotPrompt);
-    const reqSeed = seed + attempt * 197;
-    const url = `https://image.pollinations.ai/prompt/${enc}?model=flux&width=${w}&height=${h}&nologo=true&seed=${reqSeed}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 50000);
-    try {
-      const res = await fetch(url, { headers, signal: controller.signal });
-      if (res.ok) {
-        const ct = String(res.headers.get('content-type') || '').toLowerCase();
-        if (ct.startsWith('image/')) {
-          const buf = Buffer.from(await res.arrayBuffer());
-          const accepted = acceptUniqueBuffer(buf, 'pollinations-flux');
-          if (accepted) return accepted;
-        }
-      } else {
-        console.warn(`[Pollinations] HTTP ${res.status} on attempt ${attempt + 1}/3 — backing off ${backoffs[attempt] / 1000}s...`);
-      }
-    } catch (err) {
-      console.warn(`[Pollinations] Network timeout on attempt ${attempt + 1}/3 (${String(err?.message || err).slice(0, 70)})`);
-    } finally {
-      clearTimeout(timer);
-    }
-    if (attempt < 2) await sleep(backoffs[attempt]);
+    return {
+      folder: dir.replace(/\\/g, '/'),
+      videoFiles,
+      scriptData,
+      consumedRepoPaths,
+    };
   }
   return null;
 }
 
-/**
- * Tier 0.5: True @thebrainmazeTBM Image-to-Video (I2V) Pipeline!
- * Feeds the ACTUAL generated 1:1 3D anatomical keyframe image + beat-specific motion_prompt into:
- *   1) gemini-omni-1.2-flash (Interactions API Image-to-Video)
- *   2) veo-3.0-fast-generate-001 (generateVideos Image-to-Video)
- * Unlocks AUTOMATICALLY on your SAME GEMINI_API_KEY once your Google AI Pro $10/mo Cloud credit is linked!
- */
-async function tryAnimateKeyframeWithVeo(ai, keyframePath, motionPrompt, outPath, aspectRatio, videoState) {
-  if (!ENABLE_VEO_I2V || !ai || videoState.disabled || !keyframePath || !fs.existsSync(keyframePath)) {
-    return null;
-  }
-
-  const imgBuf = fs.readFileSync(keyframePath);
-  if (imgBuf.length < 15000) return null;
-  const b64Image = imgBuf.toString('base64');
-  const mimeType = detectImageMimeType(imgBuf);
-  const cleanMotion = `Smooth photorealistic 3D medical animation: ${String(motionPrompt || 'gentle macro camera push-in with natural living organ motion').slice(0, 260)}. Keep exact anatomical shapes and lighting consistent, zero text, zero artifacts.`;
-
-  // 1) Try Omni 1.2 Flash Image-to-Video via Interactions API
-  if (ai.interactions?.create && !videoState.omniFailed) {
-    try {
-      const interaction = await ai.interactions.create(
-        {
-          model: 'gemini-omni-1.2-flash',
-          input: [
-            { type: 'image', mime_type: mimeType, data: b64Image },
-            { type: 'text', text: cleanMotion },
-          ],
-          background: false,
-          store: false,
-          stream: false,
-          response_format: {
-            type: 'video',
-            aspect_ratio: aspectRatio,
-            duration: '4s',
-            resolution: '720p',
-          },
-        },
-        { timeout: 180000 }
-      );
-      const vidPart = interaction?.output_video;
-      if (vidPart?.data) {
-        const buf = Buffer.from(vidPart.data, 'base64');
-        if (buf.length > 40000) {
-          fs.writeFileSync(outPath, buf);
-          return { path: outPath, model: 'gemini-omni-1.2-flash-i2v' };
-        }
-      }
-    } catch (err) {
-      videoState.omniFailed = true;
-      console.log(`[Veo I2V] gemini-omni-1.2-flash unavailable: ${String(err?.message || err).slice(0, 125)}`);
-    }
-  }
-
-  // 2) Try Veo 3 Fast Image-to-Video via generateVideos
-  if (ai.models?.generateVideos && !videoState.veoFailed) {
-    try {
-      let op = await ai.models.generateVideos({
-        model: 'veo-3.0-fast-generate-001',
-        prompt: cleanMotion,
-        image: { imageBytes: b64Image, mimeType },
-        config: { aspectRatio, numberOfVideos: 1 },
-      });
-      const startMs = Date.now();
-      while (op && !op.done && Date.now() - startMs < 130000) {
-        await sleep(8000);
-        op = await ai.operations.getVideosOperation({ operation: op });
-      }
-      const vid = op?.response?.generatedVideos?.[0]?.video;
-      if (vid?.videoBytes) {
-        const buf = Buffer.from(vid.videoBytes, 'base64');
-        if (buf.length > 40000) {
-          fs.writeFileSync(outPath, buf);
-          return { path: outPath, model: 'veo-3.0-fast-i2v' };
-        }
-      } else if (vid?.uri && process.env.GEMINI_API_KEY) {
-        const sep = vid.uri.includes('?') ? '&' : '?';
-        const dl = await downloadBinaryFile(
-          `${vid.uri}${sep}key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
-          outPath,
-          45 * 1024 * 1024,
-          60000
-        );
-        if (dl) return { path: dl, model: 'veo-3.0-fast-i2v' };
-      }
-    } catch (err) {
-      videoState.veoFailed = true;
-      console.log(`[Veo I2V] veo-3.0-fast-generate-001 unavailable: ${String(err?.message || err).slice(0, 125)}`);
-    }
-  }
-
-  if (videoState.omniFailed && videoState.veoFailed) {
-    videoState.disabled = true;
-    console.log(
-      '[Veo I2V] Tip: Link your Google AI Pro $10/mo Cloud Credit in Google AI Studio Billing on this GEMINI_API_KEY to unlock automatic Veo 3 Image-to-Video! Continuing with 100% unique 3D keyframes + cinema motion.'
-    );
-  }
-  return null;
-}
-
-/**
- * Optional 4K Real Medical Stock Videos (ONLY used if user explicitly added PEXELS_API_KEY or PIXABAY_API_KEY)
- */
-async function fetchPexelsVideos(query, isShort) {
-  const key = (process.env.PEXELS_API_KEY || '').trim();
-  if (!key) return [];
-  const orient = isShort ? 'portrait' : 'landscape';
-  const url = `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&orientation=${orient}&per_page=6`;
-  const data = await fetchJsonWithTimeout(url, { Authorization: key }, 12000);
-  const out = [];
-  for (const v of data?.videos || []) {
-    const files = (v.video_files || [])
-      .filter((f) => f.file_type === 'video/mp4' && (f.width || 0) >= 640 && (f.width || 0) <= 1920)
-      .sort((a, b) => (b.width || 0) - (a.width || 0));
-    const best = files[0];
-    if (best?.link) {
-      out.push({ url: best.link, ext: '.mp4', duration: Number(v.duration || 8), source: 'pexels', title: query });
-    }
-  }
-  return out;
-}
-
-async function fetchPixabayVideos(query) {
-  const key = (process.env.PIXABAY_API_KEY || '').trim();
-  if (!key) return [];
-  const url = `https://pixabay.com/api/videos/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&per_page=6`;
-  const data = await fetchJsonWithTimeout(url, {}, 12000);
-  const out = [];
-  for (const hit of data?.hits || []) {
-    const pick = hit.videos?.medium?.url ? hit.videos.medium : hit.videos?.small;
-    if (pick?.url) {
-      out.push({ url: pick.url, ext: '.mp4', duration: Number(hit.duration || 8), source: 'pixabay', title: query });
-    }
-  }
-  return out;
-}
-
-/**
- * v8.0 @thebrainmazeTBM-Grade 1:1 Unique Keyframe + Veo 3 Image-to-Video Engine:
- *  - Step A: Generates a 100% UNIQUE, SHA-256-verified 3D anatomical keyframe for EVERY beat of every Short
- *            (and up to 18 evenly spread unique keyframes for Long Documentaries).
- *  - Step B: Automatically feeds top hero keyframes into Veo 3 Fast / Omni Image-to-Video when GEMINI_API_KEY
- *            has Google AI Pro / Cloud Billing linked — turning exact 3D keyframes into smooth 3D video!
- *  - Step C: Every remaining unique keyframe is rendered at 30fps in Python v8.0 with clean cinema push-in /
- *            dolly-pan + subtle organic tissue pulse (ZERO fake glowing dots, ZERO top pills!).
- */
-async function attachRealStockAndHybridMedia(ai, scenes, isShort, dailyPack, seed) {
-  const aspectRatio = isShort ? '9:16' : '16:9';
+function attachGoogleFlowClipsToScenes(scenes, flowDrop) {
+  const clips = flowDrop.videoFiles;
   const total = scenes.length;
-  const videoState = { disabled: !ENABLE_VEO_I2V, omniFailed: false, veoFailed: false };
-  const imgState = { geminiImageDisabled: false, imagenDisabled: false, hfDisabled: false, loggedGeminiErr: false };
-  const seenHashes = new Set();
-
+  const linesPerClip = clips.length >= total ? 1 : Math.max(1, Math.ceil(total / clips.length));
   for (let i = 0; i < total; i += 1) {
-    scenes[i].camera_stage = resolveCameraStage(scenes[i].camera_stage, i, total);
-    scenes[i].organ_motion = normalizeOrganMotion(scenes[i].organ_motion, dailyPack.organ_motion);
+    const clipIdx = Math.min(clips.length - 1, Math.floor(i / linesPerClip));
+    const subIdx = i % linesPerClip;
+    scenes[i].media_video = clips[clipIdx];
+    scenes[i].video_provider = 'google-flow';
+    scenes[i].media_start_sec = linesPerClip > 1 ? Number((subIdx * 3.85).toFixed(2)) : 0;
   }
-
-  // A) Generate 1:1 Unique 3D Medical Keyframes (100% of scenes for Shorts; up to 18 scenes for Long Docs)
-  const target3dCount = isShort ? total : Math.min(18, total);
-  const chosenIndices = [];
-  if (isShort) {
-    for (let i = 0; i < total; i += 1) chosenIndices.push(i);
-  } else {
-    for (let k = 0; k < target3dCount; k += 1) {
-      const mappedIdx = Math.min(total - 1, Math.round((k * (total - 1)) / Math.max(1, target3dCount - 1)));
-      if (!chosenIndices.includes(mappedIdx)) chosenIndices.push(mappedIdx);
-    }
-  }
-
-  const generatedByIndex = new Map();
-  const providerCounts = {};
-
-  for (let k = 0; k < chosenIndices.length; k += 1) {
-    const scIdx = chosenIndices[k];
-    const sc = scenes[scIdx];
-    const rawPrompt = isShort ? sc.visual_prompt_9x16 : sc.visual_prompt_16x9;
-    const outPath = `organ_3d_${scIdx}.png`;
-    const saved = await generateTbm3dKeyframe(
-      ai,
-      rawPrompt,
-      sc.camera_stage,
-      outPath,
-      aspectRatio,
-      seed + scIdx * 131 + 17,
-      imgState,
-      seenHashes
-    );
-    if (saved?.path) {
-      generatedByIndex.set(scIdx, saved);
-      providerCounts[saved.provider] = (providerCounts[saved.provider] || 0) + 1;
-      console.log(`[3D Keyframe ${k + 1}/${chosenIndices.length}] Beat ${scIdx + 1} (${saved.provider}) -> ${saved.path}`);
-    } else {
-      console.warn(`[3D Keyframe ${k + 1}/${chosenIndices.length}] Beat ${scIdx + 1} failed across providers -> will use nearest or procedural fallback.`);
-    }
-  }
-
-  const sortedGenEntries = Array.from(generatedByIndex.entries()).sort((a, b) => a[0] - b[0]);
-  for (let i = 0; i < total; i += 1) {
-    const sc = scenes[i];
-    const exact = generatedByIndex.get(i);
-    if (exact) {
-      sc.media_image = exact.path;
-      sc.image_provider = exact.provider;
-    } else if (sortedGenEntries.length > 0) {
-      let nearest = sortedGenEntries[0][1];
-      let bestDist = Infinity;
-      for (const [gIdx, gObj] of sortedGenEntries) {
-        const dist = Math.abs(gIdx - i);
-        if (dist < bestDist) {
-          bestDist = dist;
-          nearest = gObj;
-        }
-      }
-      sc.media_image = nearest.path;
-      sc.image_provider = nearest.provider;
-    }
-  }
-
-  console.log(
-    `[Visual Audit] ${seenHashes.size}/${chosenIndices.length} UNIQUE script-matched 3D keyframes verified (SHA-256 distinct) | Providers: ${JSON.stringify(providerCounts)}`
-  );
-
-  // B) Animate Hero Keyframes with True Veo 3 Fast / Omni Image-to-Video (I2V)!
-  let veoI2vCount = 0;
-  const maxI2v = isShort ? VEO_MAX_CLIPS_PER_SHORT : Math.min(6, VEO_MAX_CLIPS_PER_SHORT + 2);
-  if (ENABLE_VEO_I2V && maxI2v > 0 && ai && sortedGenEntries.length > 0) {
-    const step = Math.max(1, Math.floor(total / maxI2v));
-    const heroTargets = [];
-    for (let idx = 0; idx < total && heroTargets.length < maxI2v; idx += step) {
-      if (scenes[idx]?.media_image) heroTargets.push(idx);
-    }
-    for (const idx of heroTargets) {
-      if (videoState.disabled) break;
-      const sc = scenes[idx];
-      const clip = await tryAnimateKeyframeWithVeo(
-        ai,
-        sc.media_image,
-        sc.motion_prompt || sc.camera_movement || sc.narration,
-        `veo_i2v_${idx}.mp4`,
-        aspectRatio,
-        videoState
-      );
-      if (clip?.path) {
-        sc.media_video = clip.path;
-        veoI2vCount += 1;
-        console.log(`[Veo I2V] Animated Beat ${idx + 1} keyframe via ${clip.model} -> ${clip.path}`);
-      }
-    }
-  }
-
-  // C) Optional 4K Pexels/Pixabay B-roll ONLY if user explicitly configured those keys
-  const optionalVideoPool = [];
-  if ((process.env.PEXELS_API_KEY || '').trim() || (process.env.PIXABAY_API_KEY || '').trim()) {
-    const epQueries = Array.isArray(dailyPack.stock_queries) ? dailyPack.stock_queries : [];
-    for (const q of epQueries.slice(0, 3)) {
-      const hits = [...(await fetchPexelsVideos(q, isShort)), ...(await fetchPixabayVideos(q))];
-      for (const h of hits.slice(0, 2)) {
-        if (optionalVideoPool.length >= 3) break;
-        const localPath = `stock_vid_${optionalVideoPool.length}.mp4`;
-        const dl = await downloadBinaryFile(h.url, localPath);
-        if (dl) optionalVideoPool.push({ path: dl, useCount: 0 });
-      }
-    }
-    if (optionalVideoPool.length > 0) {
-      for (let i = 4; i < total - 2; i += 4) {
-        if (scenes[i].media_video) continue;
-        const pick = optionalVideoPool[(i / 4) % optionalVideoPool.length | 0];
-        scenes[i].media_video = pick.path;
-        scenes[i].media_start_sec = pick.useCount * 3.0;
-        pick.useCount += 1;
-      }
-    }
-  }
-
-  console.log(
-    `[Media Pool v8.0] Ready: ${seenHashes.size} unique 1:1 3D keyframes + ${veoI2vCount} Veo/Omni I2V clips + ${optionalVideoPool.length} optional 4K B-roll clips.`
-  );
-
-  return sortedGenEntries[0]?.[1]?.path || null;
+  console.log(`[Google Flow Bridge v11.0] Loaded ${clips.length} Google Flow Stickman MP4 clips from ${flowDrop.folder}/ across ${total} beats!`);
 }
 
 async function uploadToYouTube(videoPath, thumbPath, meta) {
@@ -1278,13 +701,13 @@ async function uploadToYouTube(videoPath, thumbPath, meta) {
   oauth2.setCredentials({ refresh_token: process.env.YOUTUBE_REFRESH_TOKEN });
   const youtube = google.youtube({ version: 'v3', auth: oauth2 });
 
-  const cleanTitle = String(meta.title || 'Living Anatomy Visualized').slice(0, 96);
+  const cleanTitle = String(meta.title || 'StickMind Lab Explained').slice(0, 96);
   const baseBody = {
     snippet: {
       title: cleanTitle,
       description: meta.description,
-      tags: SCIENCE_SEO_TAGS,
-      categoryId: '28', // Science & Technology (High USA/UK RPM)
+      tags: STICKMAN_SEO_TAGS,
+      categoryId: '27', // Education (High Tier-1 USA/UK RPM for Psychology & Self-Improvement!)
       defaultLanguage: 'en',
       defaultAudioLanguage: 'en',
     },
@@ -1295,7 +718,7 @@ async function uploadToYouTube(videoPath, thumbPath, meta) {
     },
   };
 
-  console.log(`[YouTube] Uploading ${meta.isShort ? '9:16 Viral Short' : '16:9 Hub Documentary'}: "${cleanTitle}"...`);
+  console.log(`[YouTube] Uploading ${meta.isShort ? '9:16 Stickman Short' : '16:9 Stickman Explainer'}: "${cleanTitle}"...`);
 
   let res;
   try {
@@ -1306,7 +729,6 @@ async function uploadToYouTube(videoPath, thumbPath, meta) {
     });
   } catch (err) {
     if (AI_DISCLOSURE && String(err?.message || '').toLowerCase().includes('synthetic')) {
-      console.warn('[YouTube] Retrying upload without containsSyntheticMedia status field (disclosure kept in metadata)...');
       delete baseBody.status.containsSyntheticMedia;
       res = await youtube.videos.insert({
         part: ['snippet', 'status'],
@@ -1330,7 +752,7 @@ async function uploadToYouTube(videoPath, thumbPath, meta) {
           body: fs.createReadStream(thumbPath),
         },
       });
-      console.log('[YouTube] Uploaded custom 1280x720 HD 3D anatomical thumbnail!');
+      console.log('[YouTube] Uploaded custom 1280x720 Stickman HD thumbnail!');
     } catch (thumbErr) {
       console.warn('[YouTube] Custom thumbnail skipped:', thumbErr?.message || thumbErr);
     }
@@ -1346,165 +768,168 @@ async function run() {
   }
 
   cleanupTempFiles();
+  try {
+    if (fs.existsSync('.flow_consumed.json')) fs.unlinkSync('.flow_consumed.json');
+  } catch {}
+
   const history = loadHistory();
   const slot = resolveSlot(history);
   const todayDate = getEstDateString();
 
-  // Auto-advance through Season 1 (Human Body E01-E12) -> Season 2 (Extreme Creatures E01-E08)
   const episodeIdx = Math.floor((history.runCount || 0) / 4) % SERIES_EPISODES.length;
   const activeEpisode = SERIES_EPISODES[episodeIdx];
 
-  console.log(`=== @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine v8.0 | ${activeEpisode.badge} | Date: ${todayDate} | Slot: ${slot.toUpperCase()} ===`);
+  console.log(`=== StickMind Lab 30FPS Stickman Engine v11.0 | ${activeEpisode.badge} | Date: ${todayDate} | Slot: ${slot.toUpperCase()} ===`);
 
   const ai = process.env.GEMINI_API_KEY
     ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
     : null;
-  const ttsClient =
-    USE_GEMINI_TTS && process.env.GEMINI_API_KEY
-      ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: 'v1beta' })
-      : null;
+
+  const flowDrop = loadGoogleFlowDrop(slot);
 
   try {
-    // STEP 1: Load or generate today's shared Series Episode Hub & Spoke Master Pack
     let dailyPack = loadDailyPack(todayDate);
     if (!dailyPack) {
       dailyPack = await generateDailyMasterPackWithGemini(ai, todayDate, activeEpisode);
       saveDailyPack(dailyPack);
     } else {
-      console.log(`[Step 1] Loaded existing v8 Master Pack (${dailyPack.series_badge || activeEpisode.badge}): "${dailyPack.long_video_outline_16x9.title}"`);
+      console.log(`[Step 1] Loaded existing Stickman Pack (${dailyPack.series_badge || activeEpisode.badge}): "${dailyPack.long_video_outline_16x9.title}"`);
     }
 
     const isLong = slot === 'long';
-    const seed = 80000 + history.runCount * 137;
+    const seed = 110000 + history.runCount * 137;
+    const defaults = {
+      pose: activeEpisode.defaultPose || 'explaining',
+      prop: activeEpisode.defaultProp || 'lightbulb',
+      theme: activeEpisode.defaultTheme || 'dark_chalkboard',
+    };
+
     let renderPlan;
     let uploadMeta;
 
     if (isLong) {
-      const chapters = dailyPack.long_video_outline_16x9.chapters || [];
-      const allScenes = [];
-      const chapterTimestamps = [];
-      let estCursorSec = 0;
+      let cleanAllScenes;
+      let longTitle = dailyPack.long_video_outline_16x9.title;
+      let seriesBadge = dailyPack.series_badge || activeEpisode.badge;
+      let chBlock = '';
 
-      for (const ch of chapters) {
-        const chScenes = await expandChapterWithGemini(ai, dailyPack, ch);
-        const mins = Math.floor(estCursorSec / 60);
-        const secs = String(Math.floor(estCursorSec % 60)).padStart(2, '0');
-        chapterTimestamps.push(`${mins}:${secs} ${ch.chapter_title}`);
-        chScenes.forEach((sc, idx) => {
-          allScenes.push({
-            ...sc,
-            chapter_number: ch.chapter_number,
-            chapter_title: idx === 0 ? ch.chapter_title : '',
+      if (flowDrop?.scriptData?.scenes?.length) {
+        cleanAllScenes = dedupeAndCleanScenes(flowDrop.scriptData.scenes.map((sc) => ({ ...sc })), defaults);
+        longTitle = flowDrop.scriptData.title || longTitle;
+        seriesBadge = flowDrop.scriptData.series_badge || seriesBadge;
+        chBlock = `0:00 ${longTitle}`;
+      } else {
+        const chapters = dailyPack.long_video_outline_16x9.chapters || [];
+        const allScenes = [];
+        const chapterTimestamps = [];
+        let estCursorSec = 0;
+
+        for (const ch of chapters) {
+          const chScenes = await expandChapterWithGemini(ai, dailyPack, ch);
+          const mins = Math.floor(estCursorSec / 60);
+          const secs = String(Math.floor(estCursorSec % 60)).padStart(2, '0');
+          chapterTimestamps.push(`${mins}:${secs} ${ch.chapter_title}`);
+          chScenes.forEach((sc, idx) => {
+            allScenes.push({
+              ...sc,
+              chapter_number: ch.chapter_number,
+              chapter_title: idx === 0 ? ch.chapter_title : '',
+            });
+            estCursorSec += Number(sc.duration_seconds || 6.2);
           });
-          estCursorSec += Number(sc.duration_seconds || 6.5);
-        });
+        }
+        cleanAllScenes = dedupeAndCleanScenes(allScenes, defaults);
+        chBlock = chapterTimestamps.join('\n');
       }
 
-      const cleanAllScenes = dedupeAndCleanScenes(allScenes);
-      const heroThumb = await attachRealStockAndHybridMedia(ai, cleanAllScenes, false, dailyPack, seed);
-
-      if (USE_GEMINI_TTS && ttsClient) {
-        let ttsAvailable = true;
-        for (let i = 0; i < cleanAllScenes.length; i += 1) {
-          if (!ttsAvailable) break;
-          try {
-            const wav = await tryGeminiNeuralTts(ttsClient, cleanAllScenes[i].narration, `sci_tts_${i}.wav`);
-            if (wav) cleanAllScenes[i].audio_wav = wav;
-          } catch {
-            ttsAvailable = false;
-          }
-        }
+      if (flowDrop) {
+        attachGoogleFlowClipsToScenes(cleanAllScenes, flowDrop);
       }
 
       renderPlan = {
         format: 'long',
-        title: dailyPack.long_video_outline_16x9.title,
-        series_badge: dailyPack.series_badge || activeEpisode.badge,
-        thumbnail_image: heroThumb || '',
+        title: longTitle,
+        series_badge: seriesBadge,
         voice: VOICE_LONG,
         ambientDb: AMBIENT_BED_DB,
         seed,
         scenes: cleanAllScenes,
       };
 
-      const chBlock = chapterTimestamps.join('\n');
       uploadMeta = {
         isShort: false,
-        title: dailyPack.long_video_outline_16x9.title,
-        description: `🧬 SERIES EPISODE: ${dailyPack.series_badge || activeEpisode.badge} (Season ${dailyPack.series_season || activeEpisode.season}: ${activeEpisode.seasonName})\n\n${dailyPack.monetization_checklist.unique_educational_angle}\n\n⏱️ Chapters:\n${chBlock}\n\n🩺 Original 3D Medical Anatomy & Internal Organ Visualization. For educational purposes only.\n\n#anatomy #humanbody #3danimation #medicalscience #doctorexplains #science`,
+        title: longTitle,
+        description: `🧠 STICKMIND LAB SERIES: ${seriesBadge} (Season ${dailyPack.series_season || activeEpisode.season}: ${activeEpisode.seasonName})\n\n${dailyPack.monetization_checklist.unique_educational_angle}\n\n⏱️ Chapters:\n${chBlock}\n\n✏️ Subscribe to StickMind Lab for daily animated stickman psychology, habits, focus & money mindset breakdowns!\n\n#stickman #psychology #selfimprovement #habits #mindset #explained`,
       };
     } else {
       const shortIdx = slot === 'short_1' ? 0 : slot === 'short_2' ? 1 : 2;
       const shortData = dailyPack.shorts_9x16[shortIdx] || dailyPack.shorts_9x16[0];
-      const scenes = dedupeAndCleanScenes((shortData.scenes || []).map((sc) => ({ ...sc })));
+      const useFlowScript = Boolean(flowDrop?.scriptData?.scenes?.length);
+      const rawScenes = useFlowScript ? flowDrop.scriptData.scenes : shortData.scenes || [];
+      const scenes = dedupeAndCleanScenes(rawScenes.map((sc) => ({ ...sc })), defaults);
+      const shortTitle = (useFlowScript ? flowDrop.scriptData.title : shortData.title) || activeEpisode.short1Title;
+      const seriesBadge = (useFlowScript ? flowDrop.scriptData.series_badge : dailyPack.series_badge) || activeEpisode.badge;
 
       if (scenes.length > 0) {
-        scenes[0].hook_kicker = shortData.hook_kicker || activeEpisode.short1HookKicker;
-        scenes[0].hook_highlight = shortData.hook_highlight || activeEpisode.short1HookHighlight;
+        scenes[0].hook_kicker = (useFlowScript ? flowDrop.scriptData.hook_kicker : shortData.hook_kicker) || activeEpisode.short1HookKicker;
+        scenes[0].hook_highlight = (useFlowScript ? flowDrop.scriptData.hook_highlight : shortData.hook_highlight) || activeEpisode.short1HookHighlight;
       }
 
-      await attachRealStockAndHybridMedia(ai, scenes, true, dailyPack, seed);
-
-      if (USE_GEMINI_TTS && ttsClient) {
-        let ttsAvailable = true;
-        for (let i = 0; i < scenes.length; i += 1) {
-          if (!ttsAvailable) break;
-          try {
-            const wav = await tryGeminiNeuralTts(ttsClient, scenes[i].narration, `sci_tts_${i}.wav`);
-            if (wav) scenes[i].audio_wav = wav;
-          } catch {
-            ttsAvailable = false;
-          }
-        }
+      if (flowDrop) {
+        attachGoogleFlowClipsToScenes(scenes, flowDrop);
       }
 
       renderPlan = {
         format: 'short',
-        title: shortData.title,
-        series_badge: dailyPack.series_badge || activeEpisode.badge,
+        title: shortTitle,
+        series_badge: seriesBadge,
         voice: VOICE_SHORT,
-        ambientDb: -30,
+        ambientDb: -29,
         seed,
         scenes,
       };
 
       const hubLink =
         shortData.type === 'spinoff_linked_to_long' && dailyPack.longVideoId
-          ? `\n\n🎬 Watch the Full 16:9 Episode: https://www.youtube.com/watch?v=${dailyPack.longVideoId}`
+          ? `\n\n🎬 Watch the Full 16:9 Stickman Breakdown: https://www.youtube.com/watch?v=${dailyPack.longVideoId}`
           : shortData.type === 'spinoff_linked_to_long'
-            ? `\n\n🎬 Full 16:9 Documentary "${dailyPack.long_video_outline_16x9.title}" premiering today at 2:00 PM EST!`
+            ? `\n\n🎬 Full 16:9 Stickman Explainer "${dailyPack.long_video_outline_16x9.title}" premiering today at 2:00 PM EST!`
             : '';
 
       uploadMeta = {
         isShort: true,
-        title: `${shortData.title} #Shorts`.slice(0, 96),
-        description: `🧬 ${dailyPack.series_badge || activeEpisode.badge} | ${scenes.map((s) => s.narration).join(' ').slice(0, 240)}...${hubLink}\n\n🩺 Original 3D Medical Anatomy & Internal Organ Visualization. For educational purposes only.\n\n#Shorts #anatomy #humanbody #medicalfacts #doctorexplains #science`,
+        title: `${shortTitle} #Shorts`.slice(0, 96),
+        description: `🧠 ${seriesBadge} | ${scenes.map((s) => s.narration).join(' ').slice(0, 240)}...${hubLink}\n\n✏️ Original 30fps Stickman Animation by StickMind Lab — Psychology, Habits & Money Explained Simply.\n\n#Shorts #stickman #psychology #mindset #habits #selfimprovement`,
       };
     }
 
-    fs.writeFileSync(RENDERER_FILE, SCIENCE_RENDER_PY, 'utf8');
+    fs.writeFileSync(RENDERER_FILE, STICKMAN_RENDER_PY, 'utf8');
     fs.writeFileSync('render-plan.json', JSON.stringify(renderPlan, null, 2), 'utf8');
 
-    const pyArgs = [RENDERER_FILE, '--plan', 'render-plan.json', '--out', 'output_science.mp4'];
+    const pyArgs = [RENDERER_FILE, '--plan', 'render-plan.json', '--out', 'output_stickman.mp4'];
     if (isLong && AUTO_THUMBNAIL) {
       pyArgs.push('--thumb', 'thumbnail.jpg');
     }
 
     execFileSync('python3', pyArgs, { stdio: 'inherit' });
 
-    if (!fs.existsSync('output_science.mp4')) {
-      throw new Error('Science renderer did not produce output_science.mp4.');
+    if (!fs.existsSync('output_stickman.mp4')) {
+      throw new Error('Stickman renderer did not produce output_stickman.mp4.');
     }
 
-    const uploadedId = await uploadToYouTube('output_science.mp4', 'thumbnail.jpg', uploadMeta);
+    const uploadedId = await uploadToYouTube('output_stickman.mp4', 'thumbnail.jpg', uploadMeta);
 
     if (isLong && uploadedId) {
       dailyPack.longVideoId = uploadedId;
       saveDailyPack(dailyPack);
     }
 
+    if (flowDrop?.consumedRepoPaths?.length) {
+      fs.writeFileSync('.flow_consumed.json', JSON.stringify(flowDrop.consumedRepoPaths, null, 2));
+    }
+
     history.runCount = (history.runCount || 0) + 1;
-    history.uploadedKeys.push(`sci-${todayDate}-${slot}-${uploadedId || Date.now()}`);
+    history.uploadedKeys.push(`stick-${todayDate}-${slot}-${uploadedId || Date.now()}`);
     history.recentTopics = [...(history.recentTopics || []), uploadMeta.title].slice(-30);
     saveHistory(history);
     console.log(`[Complete] ${dailyPack.series_badge || activeEpisode.badge} | Slot ${slot.toUpperCase()} published & logged (Total Uploads: ${history.runCount}).`);
