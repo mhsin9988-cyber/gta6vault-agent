@@ -1,15 +1,15 @@
-name: Micro & Macro Science Visualized — 24/7 Hub & Spoke YouTube Engine
+name: StickMind Lab — 24/7 Automated 30FPS Stickman YouTube Engine (v11.0)
 
 on:
   schedule:
-    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Doctor Spinoff Teaser -> Link to Hub Long Video)
-    - cron: '0 19 * * *' # 14:00 (America/New_York (EST, UTC-5)) — Long Video 16:9 (Main Hub Documentary, 8-10 min Mid-Roll Ready)
-    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Doctor Deep Fact -> Link to Hub Long Video)
-    - cron: '0 3 * * *' # 22:00 (America/New_York (EST, UTC-5)) — Short #3 (Independent Viral Micro/Macro Science Topic)
+    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Viral Stickman Hook -> Links to Long Video)
+    - cron: '0 19 * * *' # 14:00 (America/New_York (EST, UTC-5)) — Long Video 16:9 (8-10 min Stickman Explainer, Mid-Roll Ready)
+    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Deep Stickman Breakdown -> Links to Long Video)
+    - cron: '0 3 * * *' # 22:00 (America/New_York (EST, UTC-5)) — Short #3 (Independent Viral Stickman Psychology/Money Topic)
   workflow_dispatch:
     inputs:
       slot:
-        description: 'Choose Hub & Spoke slot to run & upload right now'
+        description: 'Choose Stickman slot to render & publish right now'
         required: true
         default: 'short_1'
         type: choice
@@ -24,11 +24,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: micromacro-science-engine
+  group: stickmind-lab-engine
   cancel-in-progress: false
 
 jobs:
-  produce-and-publish-science:
+  produce-and-publish-stickman:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (Dual-Profile Real-Footage Renderer)
+      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (30FPS Stickman Animator)
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fontconfig
@@ -56,20 +56,15 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run @thebrainmazeTBM-Grade 3D Anatomy & Veo I2V Engine (v8.0)
+      - name: Run Automated 30FPS Stickman Animation Engine (v11.0)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          # Automatic Veo 3 / Omni Image-to-Video (unlocks automatically when Google AI Pro $10/mo Cloud Credit is linked to GEMINI_API_KEY!)
-          ENABLE_VEO_I2V: 'auto'
-          VEO_MAX_CLIPS_PER_SHORT: '4'
-          # Strictly OPTIONAL free keys (v8.0 works 100% with ONLY your 4 existing secrets!)
-          HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          # v11.0 uses ZERO extra paid video APIs!
+          # Optional Priority #0: Drop custom Google Flow Stickman MP4s in flow_clips/<slot>/ anytime.
+          # Default (100% Automatic): Renders crisp 30fps lip-synced Stickman animation directly on GitHub Actions!
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_SLOT: ${{ github.event.inputs.slot }}
           SHORT1_CRON: '0 15 * * *'
@@ -79,7 +74,6 @@ jobs:
           SCIENCE_DOMAINS: 'human-biology,physics,chemistry,deep-ocean,microscopic-worlds'
           SCIENCE_VOICE_LONG: 'en-GB-RyanNeural'
           SCIENCE_VOICE_SHORT: 'en-US-AndrewMultilingualNeural'
-          LONG_HERO_VIDEO_RATIO: '40'
           AMBIENT_BED_DB: '-24'
           AI_DISCLOSURE: 'true'
           AUTO_THUMBNAIL: 'true'
@@ -87,9 +81,9 @@ jobs:
           UPLOAD_VISIBILITY: 'public'
         run: node agent.mjs
 
-      - name: Persist daily_pack.json & history.json (Hub & Spoke + Series Progress)
+      - name: Persist daily_pack.json, history.json & Clean Consumed Google Flow Clips
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node -e "const fs=require('fs');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'micromacro-science-engine','Content-Type':'application/json'};async function syncFile(file,msg){if(!fs.existsSync(file))return;const content=fs.readFileSync(file).toString('base64');const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log(file+' saved to GitHub!');}(async()=>{await syncFile('history.json','Record published Series episode');await syncFile('daily_pack.json','Sync Hub & Spoke daily master pack');})();"
+        run: node -e "const fs=require('fs');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'stickmind-lab-engine','Content-Type':'application/json'};async function syncFile(file,msg){if(!fs.existsSync(file))return;const content=fs.readFileSync(file).toString('base64');const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log(file+' saved to GitHub!');}async function deleteRepoFile(filePath){const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{headers:h});if(!r.ok)return;const d=await r.json();if(!d.sha)return;const del=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{method:'DELETE',headers:h,body:JSON.stringify({message:'Clean uploaded Flow clip '+filePath,sha:d.sha})});if(del.ok)console.log('Cleaned uploaded Flow file:',filePath);}(async()=>{await syncFile('history.json','Record published Stickman episode');await syncFile('daily_pack.json','Sync Stickman daily master pack');if(fs.existsSync('.flow_consumed.json')){try{const list=JSON.parse(fs.readFileSync('.flow_consumed.json','utf8'));for(const p of (Array.isArray(list)?list:[]))await deleteRepoFile(p);}catch(e){console.warn('Flow cleanup skipped:',e.message);}}})();"
