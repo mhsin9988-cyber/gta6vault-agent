@@ -1,27 +1,27 @@
 {
   "pack_version": 11,
-  "daily_date": "2026-12-07",
-  "series_id": "s2-e04",
+  "daily_date": "2026-12-08",
+  "series_id": "s2-e05",
   "series_season": 2,
-  "series_episode": 4,
-  "series_badge": "S2·E04 · DEEP WORK",
-  "default_pose": "explaining",
-  "default_prop": "clock",
-  "default_theme": "warm_whiteboard",
-  "main_hub_topic": "Deep Work Explained: Why One Notification Costs You 23 Minutes of Focus",
-  "independent_viral_topic": "Attention Residue Explained: Why Checking One Quick Message Ruins Your Entire Hour",
+  "series_episode": 5,
+  "series_badge": "S2·E05 · LEVERAGE",
+  "default_pose": "pointing",
+  "default_prop": "lightbulb",
+  "default_theme": "dark_chalkboard",
+  "main_hub_topic": "The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall",
+  "independent_viral_topic": "Pareto Principle Explained: How Finding Your Vital 20% Cuts Busywork in Half",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E04 · DEEP WORK — Original 30fps animated Stickman explainer breaking down Deep Work Explained: Why One Notification Costs You 23 Minutes of Focus."
+    "unique_educational_angle": "S2·E05 · LEVERAGE — Original 30fps animated Stickman explainer breaking down The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall."
   },
   "long_video_outline_16x9": {
-    "title": "Deep Work Explained: Why One Notification Costs You 23 Minutes of Fo",
+    "title": "The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall",
     "estimated_duration_minutes": 9,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The Invisible Loop Behind How 2 Hours of Deep Work Beats 8 Hours of Busyness",
+        "chapter_title": "The Invisible Loop Behind Why Hard Work Alone Never Makes You Wealthy",
         "key_points": [
           "Why smart people fall into the exact same daily trap",
           "How subconscious brain triggers run on autopilot",
@@ -85,19 +85,19 @@
     {
       "short_number": 1,
       "type": "spinoff_linked_to_long",
-      "title": "One Phone Buzz Costs Your Brain 23 Full Minutes",
-      "hook_kicker": "ONE NOTIFICATION",
-      "hook_highlight": "COSTS 23 MINUTES",
+      "title": "Why Trading Hours for Dollars Has a Hard Ceiling",
+      "hook_kicker": "TIME FOR MONEY",
+      "hook_highlight": "HAS A CEILING",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why one phone buzz costs your brain 23 full minutes happens automatically every single day.",
-          "pose": "explaining",
+          "narration": "Most people have no idea why trading hours for dollars has a hard ceiling happens automatically every single day.",
+          "pose": "pointing",
           "emotion": "shocked",
-          "prop": "clock",
-          "theme": "warm_whiteboard",
-          "callout_text": "ONE NOTIFICATION",
+          "prop": "lightbulb",
+          "theme": "dark_chalkboard",
+          "callout_text": "TIME FOR MONEY",
           "sfx_cue": "impact"
         },
         {
@@ -107,7 +107,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -118,7 +118,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -129,7 +129,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -140,7 +140,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -151,7 +151,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -162,7 +162,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -173,7 +173,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -184,19 +184,19 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because costs 23 minutes starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because has a ceiling starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "warm_whiteboard",
-          "callout_text": "COSTS 23 MINUTES",
+          "theme": "dark_chalkboard",
+          "callout_text": "HAS A CEILING",
           "sfx_cue": "pop"
         }
       ]
@@ -204,19 +204,19 @@
     {
       "short_number": 2,
       "type": "spinoff_linked_to_long",
-      "title": "Why Multitasking Secretly Drops Your IQ by 10 Points",
-      "hook_kicker": "MULTITASKING IS",
-      "hook_highlight": "A TOTAL MYTH",
+      "title": "Code & Media: The Permissionless Leverage of 2026",
+      "hook_kicker": "BUILD ONCE",
+      "hook_highlight": "EARN WHILE SLEEPING",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why multitasking secretly drops your iq by 10 points happens automatically every single day.",
+          "narration": "Most people have no idea why code & media: the permissionless leverage of 2026 happens automatically every single day.",
           "pose": "pointing",
           "emotion": "shocked",
           "prop": "lightbulb",
-          "theme": "warm_whiteboard",
-          "callout_text": "MULTITASKING IS",
+          "theme": "dark_chalkboard",
+          "callout_text": "BUILD ONCE",
           "sfx_cue": "impact"
         },
         {
@@ -226,7 +226,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -237,7 +237,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -248,7 +248,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -259,7 +259,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -270,7 +270,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -281,7 +281,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -292,7 +292,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -303,19 +303,19 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because a total myth starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because earn while sleeping starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "warm_whiteboard",
-          "callout_text": "A TOTAL MYTH",
+          "theme": "dark_chalkboard",
+          "callout_text": "EARN WHILE SLEEPING",
           "sfx_cue": "pop"
         }
       ]
@@ -323,19 +323,19 @@
     {
       "short_number": 3,
       "type": "independent_viral",
-      "title": "The 90-Minute Focus Block Used by Top Creators",
-      "hook_kicker": "90-MINUTE BLOCK",
-      "hook_highlight": "3X OUTPUT",
+      "title": "The 80/20 Rule: 20% of Work Drives 80% of Results",
+      "hook_kicker": "THE 80/20 RULE",
+      "hook_highlight": "VISUALIZED",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why the 90-minute focus block used by top creators happens automatically every single day.",
+          "narration": "Most people have no idea why the 80/20 rule: 20% of work drives 80% of results happens automatically every single day.",
           "pose": "versus_split",
           "emotion": "shocked",
           "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
-          "callout_text": "90-MINUTE BLOCK",
+          "theme": "dark_chalkboard",
+          "callout_text": "THE 80/20 RULE",
           "sfx_cue": "impact"
         },
         {
@@ -345,7 +345,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -356,7 +356,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -367,7 +367,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -378,7 +378,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -389,7 +389,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -400,7 +400,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -411,7 +411,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "dark_chalkboard",
+          "theme": "warm_whiteboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -422,23 +422,22 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because 3x output starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because visualized starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "warm_whiteboard",
-          "callout_text": "3X OUTPUT",
+          "theme": "dark_chalkboard",
+          "callout_text": "VISUALIZED",
           "sfx_cue": "pop"
         }
       ]
     }
-  ],
-  "longVideoId": "KFbFwgw5lsc"
+  ]
 }
