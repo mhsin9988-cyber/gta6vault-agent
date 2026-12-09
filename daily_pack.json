@@ -1,27 +1,27 @@
 {
   "pack_version": 11,
-  "daily_date": "2026-12-08",
-  "series_id": "s2-e05",
+  "daily_date": "2026-12-09",
+  "series_id": "s2-e06",
   "series_season": 2,
-  "series_episode": 5,
-  "series_badge": "S2·E05 · LEVERAGE",
-  "default_pose": "pointing",
-  "default_prop": "lightbulb",
+  "series_episode": 6,
+  "series_badge": "S2·E06 · ATTENTION ECONOMY",
+  "default_pose": "sitting_phone",
+  "default_prop": "phone_scroll",
   "default_theme": "dark_chalkboard",
-  "main_hub_topic": "The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall",
-  "independent_viral_topic": "Pareto Principle Explained: How Finding Your Vital 20% Cuts Busywork in Half",
+  "main_hub_topic": "The Attention Economy: How Free Apps Quietly Charge You 4 Hours Every Day",
+  "independent_viral_topic": "Why Turning Your Smartphone Screen Black and White Instantly Cuts Screen Time in Half",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E05 · LEVERAGE — Original 30fps animated Stickman explainer breaking down The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall."
+    "unique_educational_angle": "S2·E06 · ATTENTION ECONOMY — Original 30fps animated Stickman explainer breaking down The Attention Economy: How Free Apps Quietly Charge You 4 Hours Every Day."
   },
   "long_video_outline_16x9": {
-    "title": "The 4 Types of Leverage: Why Effort Without Leverage Hits a Wall",
+    "title": "The Attention Economy: How Free Apps Quietly Charge You 4 Hours Ever",
     "estimated_duration_minutes": 9,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The Invisible Loop Behind Why Hard Work Alone Never Makes You Wealthy",
+        "chapter_title": "The Invisible Loop Behind How Apps Are Engineered Like Slot Machines",
         "key_points": [
           "Why smart people fall into the exact same daily trap",
           "How subconscious brain triggers run on autopilot",
@@ -85,19 +85,19 @@
     {
       "short_number": 1,
       "type": "spinoff_linked_to_long",
-      "title": "Why Trading Hours for Dollars Has a Hard Ceiling",
-      "hook_kicker": "TIME FOR MONEY",
-      "hook_highlight": "HAS A CEILING",
+      "title": "Why Pull-to-Refresh Was Copied From Casino Slots",
+      "hook_kicker": "YOUR FEED IS A",
+      "hook_highlight": "SLOT MACHINE",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why trading hours for dollars has a hard ceiling happens automatically every single day.",
-          "pose": "pointing",
+          "narration": "Most people have no idea why pull-to-refresh was copied from casino slots happens automatically every single day.",
+          "pose": "sitting_phone",
           "emotion": "shocked",
-          "prop": "lightbulb",
+          "prop": "phone_scroll",
           "theme": "dark_chalkboard",
-          "callout_text": "TIME FOR MONEY",
+          "callout_text": "YOUR FEED IS A",
           "sfx_cue": "impact"
         },
         {
@@ -191,12 +191,12 @@
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because has a ceiling starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because slot machine starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
           "theme": "dark_chalkboard",
-          "callout_text": "HAS A CEILING",
+          "callout_text": "SLOT MACHINE",
           "sfx_cue": "pop"
         }
       ]
@@ -204,19 +204,19 @@
     {
       "short_number": 2,
       "type": "spinoff_linked_to_long",
-      "title": "Code & Media: The Permissionless Leverage of 2026",
-      "hook_kicker": "BUILD ONCE",
-      "hook_highlight": "EARN WHILE SLEEPING",
+      "title": "Turn Your Phone Grayscale for 48 Hours — Watch This",
+      "hook_kicker": "TRY GRAYSCALE",
+      "hook_highlight": "FOR 48 HOURS",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why code & media: the permissionless leverage of 2026 happens automatically every single day.",
+          "narration": "Most people have no idea why turn your phone grayscale for 48 hours — watch this happens automatically every single day.",
           "pose": "pointing",
           "emotion": "shocked",
           "prop": "lightbulb",
           "theme": "dark_chalkboard",
-          "callout_text": "BUILD ONCE",
+          "callout_text": "TRY GRAYSCALE",
           "sfx_cue": "impact"
         },
         {
@@ -310,12 +310,12 @@
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because earn while sleeping starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because for 48 hours starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
           "theme": "dark_chalkboard",
-          "callout_text": "EARN WHILE SLEEPING",
+          "callout_text": "FOR 48 HOURS",
           "sfx_cue": "pop"
         }
       ]
@@ -323,19 +323,19 @@
     {
       "short_number": 3,
       "type": "independent_viral",
-      "title": "The 80/20 Rule: 20% of Work Drives 80% of Results",
-      "hook_kicker": "THE 80/20 RULE",
-      "hook_highlight": "VISUALIZED",
+      "title": "If the Product Is Free, Your Attention Is the Product",
+      "hook_kicker": "IF IT IS FREE",
+      "hook_highlight": "YOU ARE THE PRODUCT",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why the 80/20 rule: 20% of work drives 80% of results happens automatically every single day.",
+          "narration": "Most people have no idea why if the product is free, your attention is the product happens automatically every single day.",
           "pose": "versus_split",
           "emotion": "shocked",
           "prop": "versus_check_x",
           "theme": "dark_chalkboard",
-          "callout_text": "THE 80/20 RULE",
+          "callout_text": "IF IT IS FREE",
           "sfx_cue": "impact"
         },
         {
@@ -429,16 +429,15 @@
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because visualized starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because you are the product starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
           "theme": "dark_chalkboard",
-          "callout_text": "VISUALIZED",
+          "callout_text": "YOU ARE THE PRODUCT",
           "sfx_cue": "pop"
         }
       ]
     }
-  ],
-  "longVideoId": "S-wRfD9_Jqw"
+  ]
 }
