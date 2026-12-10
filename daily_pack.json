@@ -1,27 +1,27 @@
 {
   "pack_version": 11,
-  "daily_date": "2026-12-09",
-  "series_id": "s2-e06",
+  "daily_date": "2026-12-10",
+  "series_id": "s2-e07",
   "series_season": 2,
-  "series_episode": 6,
-  "series_badge": "S2·E06 · ATTENTION ECONOMY",
-  "default_pose": "sitting_phone",
-  "default_prop": "phone_scroll",
-  "default_theme": "dark_chalkboard",
-  "main_hub_topic": "The Attention Economy: How Free Apps Quietly Charge You 4 Hours Every Day",
-  "independent_viral_topic": "Why Turning Your Smartphone Screen Black and White Instantly Cuts Screen Time in Half",
+  "series_episode": 7,
+  "series_badge": "S2·E07 · SKILL STACKING",
+  "default_pose": "celebrating",
+  "default_prop": "books_stack",
+  "default_theme": "cream_sketch",
+  "main_hub_topic": "Skill Stacking Explained: How Being Top 25% at 3 Skills Makes You Top 1%",
+  "independent_viral_topic": "Why 20 Focused Hours of Deliberate Practice Beats 10,000 Hours of Random Guessing",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E06 · ATTENTION ECONOMY — Original 30fps animated Stickman explainer breaking down The Attention Economy: How Free Apps Quietly Charge You 4 Hours Every Day."
+    "unique_educational_angle": "S2·E07 · SKILL STACKING — Original 30fps animated Stickman explainer breaking down Skill Stacking Explained: How Being Top 25% at 3 Skills Makes You Top 1%."
   },
   "long_video_outline_16x9": {
-    "title": "The Attention Economy: How Free Apps Quietly Charge You 4 Hours Ever",
+    "title": "Skill Stacking Explained: How Being Top 25% at 3 Skills Makes You To",
     "estimated_duration_minutes": 9,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The Invisible Loop Behind How Apps Are Engineered Like Slot Machines",
+        "chapter_title": "The Invisible Loop Behind How Average People Beat Geniuses With Skill Stacking",
         "key_points": [
           "Why smart people fall into the exact same daily trap",
           "How subconscious brain triggers run on autopilot",
@@ -85,19 +85,19 @@
     {
       "short_number": 1,
       "type": "spinoff_linked_to_long",
-      "title": "Why Pull-to-Refresh Was Copied From Casino Slots",
-      "hook_kicker": "YOUR FEED IS A",
-      "hook_highlight": "SLOT MACHINE",
+      "title": "You Do Not Need to Be #1 in the World to Get Rich",
+      "hook_kicker": "FORGET BEING #1",
+      "hook_highlight": "STACK 3 SKILLS",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why pull-to-refresh was copied from casino slots happens automatically every single day.",
-          "pose": "sitting_phone",
+          "narration": "Most people have no idea why you do not need to be #1 in the world to get rich happens automatically every single day.",
+          "pose": "celebrating",
           "emotion": "shocked",
-          "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
-          "callout_text": "YOUR FEED IS A",
+          "prop": "books_stack",
+          "theme": "cream_sketch",
+          "callout_text": "FORGET BEING #1",
           "sfx_cue": "impact"
         },
         {
@@ -107,7 +107,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -118,7 +118,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -129,7 +129,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -140,7 +140,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -151,7 +151,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -162,7 +162,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -173,7 +173,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -184,19 +184,19 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because slot machine starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because stack 3 skills starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "dark_chalkboard",
-          "callout_text": "SLOT MACHINE",
+          "theme": "cream_sketch",
+          "callout_text": "STACK 3 SKILLS",
           "sfx_cue": "pop"
         }
       ]
@@ -204,19 +204,19 @@
     {
       "short_number": 2,
       "type": "spinoff_linked_to_long",
-      "title": "Turn Your Phone Grayscale for 48 Hours — Watch This",
-      "hook_kicker": "TRY GRAYSCALE",
-      "hook_highlight": "FOR 48 HOURS",
+      "title": "The 3 High-Income Skills Every Creator Needs Now",
+      "hook_kicker": "3 SKILLS THAT",
+      "hook_highlight": "MULTIPLY INCOME",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why turn your phone grayscale for 48 hours — watch this happens automatically every single day.",
+          "narration": "Most people have no idea why the 3 high-income skills every creator needs now happens automatically every single day.",
           "pose": "pointing",
           "emotion": "shocked",
           "prop": "lightbulb",
-          "theme": "dark_chalkboard",
-          "callout_text": "TRY GRAYSCALE",
+          "theme": "cream_sketch",
+          "callout_text": "3 SKILLS THAT",
           "sfx_cue": "impact"
         },
         {
@@ -226,7 +226,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -237,7 +237,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -248,7 +248,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -259,7 +259,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -270,7 +270,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -281,7 +281,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -292,7 +292,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -303,19 +303,19 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because for 48 hours starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because multiply income starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "dark_chalkboard",
-          "callout_text": "FOR 48 HOURS",
+          "theme": "cream_sketch",
+          "callout_text": "MULTIPLY INCOME",
           "sfx_cue": "pop"
         }
       ]
@@ -323,19 +323,19 @@
     {
       "short_number": 3,
       "type": "independent_viral",
-      "title": "If the Product Is Free, Your Attention Is the Product",
-      "hook_kicker": "IF IT IS FREE",
-      "hook_highlight": "YOU ARE THE PRODUCT",
+      "title": "The 20-Hour Rule: Learn Any New Skill Surprisingly Fast",
+      "hook_kicker": "JUST 20 HOURS",
+      "hook_highlight": "TO LEARN ANYTHING",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.6,
-          "narration": "Most people have no idea why if the product is free, your attention is the product happens automatically every single day.",
+          "narration": "Most people have no idea why the 20-hour rule: learn any new skill surprisingly fast happens automatically every single day.",
           "pose": "versus_split",
           "emotion": "shocked",
           "prop": "versus_check_x",
-          "theme": "dark_chalkboard",
-          "callout_text": "IF IT IS FREE",
+          "theme": "cream_sketch",
+          "callout_text": "JUST 20 HOURS",
           "sfx_cue": "impact"
         },
         {
@@ -345,7 +345,7 @@
           "pose": "sitting_phone",
           "emotion": "stressed",
           "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "BRAIN ON AUTOPILOT",
           "sfx_cue": "buzzer"
         },
@@ -356,7 +356,7 @@
           "pose": "pointing",
           "emotion": "curious",
           "prop": "brain_gears",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "THE HIDDEN TRAP",
           "sfx_cue": "scribble"
         },
@@ -367,7 +367,7 @@
           "pose": "thinking",
           "emotion": "curious",
           "prop": "battery_drain",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "EASY REWARD LOOP",
           "sfx_cue": "pop"
         },
@@ -378,7 +378,7 @@
           "pose": "facepalm",
           "emotion": "stressed",
           "prop": "crash_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "MOTIVATION CRASH",
           "sfx_cue": "buzzer"
         },
@@ -389,7 +389,7 @@
           "pose": "versus_split",
           "emotion": "smug",
           "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "99% VS TOP 1%",
           "sfx_cue": "whoosh"
         },
@@ -400,7 +400,7 @@
           "pose": "pointing",
           "emotion": "happy",
           "prop": "clock",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "THE 2-MINUTE START",
           "sfx_cue": "tick"
         },
@@ -411,7 +411,7 @@
           "pose": "walking",
           "emotion": "mindblown",
           "prop": "lightbulb",
-          "theme": "warm_whiteboard",
+          "theme": "dark_chalkboard",
           "callout_text": "MOMENTUM SWITCH",
           "sfx_cue": "ding"
         },
@@ -422,23 +422,22 @@
           "pose": "celebrating",
           "emotion": "happy",
           "prop": "money_chart",
-          "theme": "dark_chalkboard",
+          "theme": "cream_sketch",
           "callout_text": "30-DAY COMPOUND",
           "sfx_cue": "ding"
         },
         {
           "scene_id": 10,
           "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because you are the product starts with one small decision.",
+          "narration": "Remember this simple shift tomorrow morning because to learn anything starts with one small decision.",
           "pose": "pointing",
           "emotion": "smug",
           "prop": "trophy",
-          "theme": "dark_chalkboard",
-          "callout_text": "YOU ARE THE PRODUCT",
+          "theme": "cream_sketch",
+          "callout_text": "TO LEARN ANYTHING",
           "sfx_cue": "pop"
         }
       ]
     }
-  ],
-  "longVideoId": "GCp2a4LZ4QA"
+  ]
 }
