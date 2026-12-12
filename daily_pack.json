@@ -1,444 +1,454 @@
 {
-  "pack_version": 11,
-  "daily_date": "2026-12-11",
-  "series_id": "s2-e08",
-  "series_season": 2,
-  "series_episode": 8,
-  "series_badge": "S2·E08 · 30-DAY DISCIPLINE",
-  "default_pose": "celebrating",
-  "default_prop": "trophy",
+  "pack_version": 12,
+  "daily_date": "2026-12-12",
+  "series_id": "s1-e01",
+  "series_season": 1,
+  "series_episode": 1,
+  "series_badge": "S1·E01 · SPOT THE LIAR",
+  "default_pose": "pointing",
+  "default_prop": "spot_liar",
   "default_theme": "dark_chalkboard",
-  "main_hub_topic": "The 30-Day Discipline Reset: How to Stop Starting Over Every Monday",
-  "independent_viral_topic": "The Self-Trust Formula: Why Keeping One Small Daily Promise Rebuilds Total Confidence",
+  "correct_option": "B",
+  "thumbnail_hook": "SPOT THE LIAR",
+  "thumbnail_badge": "ONLY 4% PASS",
+  "main_hub_topic": "Spot the Liar in 5 Seconds: 7 Body Language Psychology Tests",
+  "independent_viral_topic": "Pick 1 Door in 3 Seconds: What Your Subconscious Mind Is Hiding Right Now",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E08 · 30-DAY DISCIPLINE — Original 30fps animated Stickman explainer breaking down The 30-Day Discipline Reset: How to Stop Starting Over Every Monday."
+    "unique_educational_angle": "S1·E01 · SPOT THE LIAR — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "The 30-Day Discipline Reset: How to Stop Starting Over Every Monday",
-    "estimated_duration_minutes": 9,
+    "title": "Spot the Liar in 5 Seconds: 7 Body Language Psychology Tests",
+    "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "The Invisible Loop Behind How to Rebuild Unstoppable Discipline in 30 Days",
+        "chapter_title": "Round 1: Warm-Up (SPOT THE LIAR)",
         "key_points": [
-          "Why smart people fall into the exact same daily trap",
-          "How subconscious brain triggers run on autopilot",
-          "The real cost measured across one year"
+          "First visual psychology clue",
+          "5-second live countdown",
+          "Why 80% fall for the decoy"
         ],
-        "open_loop_transition": "Yet willpower is not the real reason people fail—something far sneakier happens inside your head."
+        "open_loop_transition": "That was just the warm-up—Round 2 drops the pass rate below twenty percent."
       },
       {
         "chapter_number": 2,
-        "chapter_title": "Inside the Brain: Why Your Habits Fight You",
+        "chapter_title": "Round 2: The Subconscious Door Test",
         "key_points": [
-          "Instant gratification vs long-term reward math",
-          "How stress drains your decision battery",
-          "Why motivation always disappears by day three"
+          "Choose Door A, B, or C instantly",
+          "What each instinct reveals",
+          "Hidden personality archetype"
         ],
-        "open_loop_transition": "Now watch what happens when we compare the average approach against top performers side by side."
+        "open_loop_transition": "Keep track of your score because Round 3 exposes an optical glitch in your vision."
       },
       {
         "chapter_number": 3,
-        "chapter_title": "99% vs Top 1%: The Visual Breakdown",
+        "chapter_title": "Round 3: Optical Brain-Blindness Trap",
         "key_points": [
-          "Goals vs repeatable daily systems",
-          "Environment design that removes friction",
-          "Why tiny boring wins outlast huge bursts"
+          "Line length illusion challenge",
+          "5-second visual check",
+          "Live ruler proof reveal"
         ],
-        "open_loop_transition": "Once you spot this pattern, one two-minute shift flips the entire game in your favor."
+        "open_loop_transition": "If you passed Round 3, try surviving the 3-second flash memory challenge next."
       },
       {
         "chapter_number": 4,
-        "chapter_title": "The 2-Minute Rewire Method",
+        "chapter_title": "Round 4: 3-Second Flash Memory Check",
         "key_points": [
-          "Shrink the starting friction down to zero",
-          "Use visual cues and timed focus blocks",
-          "Track momentum without burning out"
+          "Memorize 4 color-coded cards",
+          "Recall target card under pressure",
+          "Why working memory drops details"
         ],
-        "open_loop_transition": "Wait until you see the hidden trap that still catches almost everyone in week two."
+        "open_loop_transition": "Only the top five percent survive our final visual boss puzzle."
       },
       {
         "chapter_number": 5,
-        "chapter_title": "3 Common Mistakes That Reset Progress",
+        "chapter_title": "Round 5: Final Boss Visual IQ & Score",
         "key_points": [
-          "All-or-nothing perfectionism",
-          "Passive scrolling disguised as rest",
-          "Trying to change five habits at once"
+          "Hardest logic riddle of the episode",
+          "Full psychology breakdown",
+          "Comment your total score out of 5"
         ],
-        "open_loop_transition": "Avoid those three mistakes and your next thirty days look completely unrecognizable."
-      },
-      {
-        "chapter_number": 6,
-        "chapter_title": "Your 30-Day Stickman Action Blueprint",
-        "key_points": [
-          "One promise per day to rebuild self-trust",
-          "Weekly five-minute course corrections",
-          "How tiny 1% gains compound into massive results"
-        ],
-        "open_loop_transition": "Start with just two minutes today and watch how fast your identity catches up."
+        "open_loop_transition": "Comment your exact score out of 5 below and subscribe for the next mind test!"
       }
     ]
   },
   "shorts_9x16": [
     {
       "short_number": 1,
-      "type": "spinoff_linked_to_long",
-      "title": "Why Motivation Dies Every Wednesday Morning",
-      "hook_kicker": "MOTIVATION DIES",
-      "hook_highlight": "DISCIPLINE STAYS",
+      "type": "interactive_quiz_short",
+      "title": "Spot the Liar in 5 Seconds (96% Fail This)",
+      "hook_kicker": "ONLY 4% SPOT",
+      "hook_highlight": "THE REAL LIAR",
       "scenes": [
         {
           "scene_id": 1,
-          "duration_seconds": 3.6,
-          "narration": "Most people have no idea why motivation dies every wednesday morning happens automatically every single day.",
-          "pose": "celebrating",
+          "duration_seconds": 3.8,
+          "narration": "Stop scrolling! Only four percent of people pass this five second body language lie detection quiz (5-second visual test) challenge.",
+          "quiz_type": "spot_liar",
+          "quiz_phase": "hook",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ONLY 4% PASS!",
+          "pose": "shocked",
           "emotion": "shocked",
-          "prop": "trophy",
           "theme": "dark_chalkboard",
-          "callout_text": "MOTIVATION DIES",
+          "callout_text": "ONLY 4% SPOT",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
-          "duration_seconds": 3.6,
-          "narration": "You tell yourself today will be completely different, yet within ten minutes your brain slips back into autopilot.",
-          "pose": "sitting_phone",
-          "emotion": "stressed",
-          "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
-          "callout_text": "BRAIN ON AUTOPILOT",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 3,
-          "duration_seconds": 3.6,
-          "narration": "Here is the hidden psychology trap running quietly behind the scenes right now.",
+          "duration_seconds": 5.3,
+          "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
+          "quiz_type": "spot_liar",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "B",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "5 SECONDS!",
           "pose": "pointing",
           "emotion": "curious",
-          "prop": "brain_gears",
-          "theme": "warm_whiteboard",
-          "callout_text": "THE HIDDEN TRAP",
-          "sfx_cue": "scribble"
-        },
-        {
-          "scene_id": 4,
-          "duration_seconds": 3.6,
-          "narration": "Your brain is wired to avoid discomfort first and chase instant effortless rewards second.",
-          "pose": "thinking",
-          "emotion": "curious",
-          "prop": "battery_drain",
           "theme": "dark_chalkboard",
-          "callout_text": "EASY REWARD LOOP",
-          "sfx_cue": "pop"
-        },
-        {
-          "scene_id": 5,
-          "duration_seconds": 3.6,
-          "narration": "Every time you give in to that quick distraction, your motivation baseline drops even lower.",
-          "pose": "facepalm",
-          "emotion": "stressed",
-          "prop": "crash_chart",
-          "theme": "dark_chalkboard",
-          "callout_text": "MOTIVATION CRASH",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 6,
-          "duration_seconds": 3.6,
-          "narration": "Now compare what ninety-nine percent of people do versus the tiny top one percent.",
-          "pose": "versus_split",
-          "emotion": "smug",
-          "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
-          "callout_text": "99% VS TOP 1%",
-          "sfx_cue": "whoosh"
-        },
-        {
-          "scene_id": 7,
-          "duration_seconds": 3.6,
-          "narration": "Instead of waiting to feel inspired, top performers shrink the first step until it takes under two minutes.",
-          "pose": "pointing",
-          "emotion": "happy",
-          "prop": "clock",
-          "theme": "dark_chalkboard",
-          "callout_text": "THE 2-MINUTE START",
+          "callout_text": "ROUND 1: 5 SECONDS!",
           "sfx_cue": "tick"
         },
         {
-          "scene_id": 8,
-          "duration_seconds": 3.6,
-          "narration": "Once you cross that tiny threshold, momentum flips on like a switch and focus compounds automatically.",
-          "pose": "walking",
-          "emotion": "mindblown",
-          "prop": "lightbulb",
-          "theme": "warm_whiteboard",
-          "callout_text": "MOMENTUM SWITCH",
-          "sfx_cue": "ding"
-        },
-        {
-          "scene_id": 9,
-          "duration_seconds": 3.6,
-          "narration": "Do that consistently for thirty days and small boring actions explode into unstoppable results.",
+          "scene_id": 3,
+          "duration_seconds": 3.8,
+          "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "spot_liar",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ANSWER: B (ONLY 4%!)",
           "pose": "celebrating",
-          "emotion": "happy",
-          "prop": "money_chart",
+          "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "30-DAY COMPOUND",
-          "sfx_cue": "ding"
+          "callout_text": "ANSWER IS B!",
+          "sfx_cue": "reveal"
         },
         {
-          "scene_id": 10,
-          "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because discipline stays starts with one small decision.",
-          "pose": "pointing",
-          "emotion": "smug",
-          "prop": "trophy",
+          "scene_id": 4,
+          "duration_seconds": 5.3,
+          "narration": "Ready for Round Two? Ninety percent of smart adults get tricked on this second visual test—watch closely!",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "90% FAIL ROUND 2",
+          "pose": "thinking",
+          "emotion": "curious",
           "theme": "dark_chalkboard",
-          "callout_text": "DISCIPLINE STAYS",
+          "callout_text": "ROUND 2: HARD MODE",
+          "sfx_cue": "tick"
+        },
+        {
+          "scene_id": 5,
+          "duration_seconds": 3.8,
+          "narration": "The answer is B! Most people react on impulse instead of checking the hidden detail right in front of them.",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "TOP 10% OBSERVER!",
+          "pose": "explaining",
+          "emotion": "smug",
+          "theme": "dark_chalkboard",
+          "callout_text": "ROUND 2 ANSWER: B",
+          "sfx_cue": "reveal"
+        },
+        {
+          "scene_id": 6,
+          "duration_seconds": 3.8,
+          "narration": "Be honest—did you score zero, one, or two out of two? Drop your score in the comments right now!",
+          "quiz_type": "personality_meter",
+          "quiz_phase": "outro",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [],
+          "stat_badge": "COMMENT YOUR SCORE!",
+          "pose": "pointing",
+          "emotion": "happy",
+          "theme": "dark_chalkboard",
+          "callout_text": "COMMENT YOUR SCORE!",
           "sfx_cue": "pop"
         }
       ]
     },
     {
       "short_number": 2,
-      "type": "spinoff_linked_to_long",
-      "title": "Keep One Tiny Promise to Yourself Every Day",
-      "hook_kicker": "ONE DAILY PROMISE",
-      "hook_highlight": "BUILDS SELF-TRUST",
+      "type": "interactive_quiz_short",
+      "title": "Which Smile Is Fake? 5-Second Psychology Quiz",
+      "hook_kicker": "5-SECOND TEST",
+      "hook_highlight": "FAKE SMILE?",
       "scenes": [
         {
           "scene_id": 1,
-          "duration_seconds": 3.6,
-          "narration": "Most people have no idea why keep one tiny promise to yourself every day happens automatically every single day.",
-          "pose": "pointing",
+          "duration_seconds": 3.8,
+          "narration": "Stop scrolling! Only four percent of people pass this five second body language lie detection quiz (5-second visual test) challenge.",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "hook",
+          "countdown_seconds": 0,
+          "correct_option": "A",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ONLY 4% PASS!",
+          "pose": "shocked",
           "emotion": "shocked",
-          "prop": "lightbulb",
           "theme": "dark_chalkboard",
-          "callout_text": "ONE DAILY PROMISE",
+          "callout_text": "5-SECOND TEST",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
-          "duration_seconds": 3.6,
-          "narration": "You tell yourself today will be completely different, yet within ten minutes your brain slips back into autopilot.",
-          "pose": "sitting_phone",
-          "emotion": "stressed",
-          "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
-          "callout_text": "BRAIN ON AUTOPILOT",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 3,
-          "duration_seconds": 3.6,
-          "narration": "Here is the hidden psychology trap running quietly behind the scenes right now.",
+          "duration_seconds": 5.3,
+          "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "A",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "5 SECONDS!",
           "pose": "pointing",
           "emotion": "curious",
-          "prop": "brain_gears",
-          "theme": "warm_whiteboard",
-          "callout_text": "THE HIDDEN TRAP",
-          "sfx_cue": "scribble"
-        },
-        {
-          "scene_id": 4,
-          "duration_seconds": 3.6,
-          "narration": "Your brain is wired to avoid discomfort first and chase instant effortless rewards second.",
-          "pose": "thinking",
-          "emotion": "curious",
-          "prop": "battery_drain",
           "theme": "dark_chalkboard",
-          "callout_text": "EASY REWARD LOOP",
-          "sfx_cue": "pop"
-        },
-        {
-          "scene_id": 5,
-          "duration_seconds": 3.6,
-          "narration": "Every time you give in to that quick distraction, your motivation baseline drops even lower.",
-          "pose": "facepalm",
-          "emotion": "stressed",
-          "prop": "crash_chart",
-          "theme": "dark_chalkboard",
-          "callout_text": "MOTIVATION CRASH",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 6,
-          "duration_seconds": 3.6,
-          "narration": "Now compare what ninety-nine percent of people do versus the tiny top one percent.",
-          "pose": "versus_split",
-          "emotion": "smug",
-          "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
-          "callout_text": "99% VS TOP 1%",
-          "sfx_cue": "whoosh"
-        },
-        {
-          "scene_id": 7,
-          "duration_seconds": 3.6,
-          "narration": "Instead of waiting to feel inspired, top performers shrink the first step until it takes under two minutes.",
-          "pose": "pointing",
-          "emotion": "happy",
-          "prop": "clock",
-          "theme": "dark_chalkboard",
-          "callout_text": "THE 2-MINUTE START",
+          "callout_text": "ROUND 1: 5 SECONDS!",
           "sfx_cue": "tick"
         },
         {
-          "scene_id": 8,
-          "duration_seconds": 3.6,
-          "narration": "Once you cross that tiny threshold, momentum flips on like a switch and focus compounds automatically.",
-          "pose": "walking",
-          "emotion": "mindblown",
-          "prop": "lightbulb",
-          "theme": "warm_whiteboard",
-          "callout_text": "MOMENTUM SWITCH",
-          "sfx_cue": "ding"
-        },
-        {
-          "scene_id": 9,
-          "duration_seconds": 3.6,
-          "narration": "Do that consistently for thirty days and small boring actions explode into unstoppable results.",
+          "scene_id": 3,
+          "duration_seconds": 3.8,
+          "narration": "Time is up! The correct answer is A — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "A",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ANSWER: A (ONLY 4%!)",
           "pose": "celebrating",
-          "emotion": "happy",
-          "prop": "money_chart",
+          "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "30-DAY COMPOUND",
-          "sfx_cue": "ding"
+          "callout_text": "ANSWER IS A!",
+          "sfx_cue": "reveal"
         },
         {
-          "scene_id": 10,
-          "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because builds self-trust starts with one small decision.",
-          "pose": "pointing",
-          "emotion": "smug",
-          "prop": "trophy",
+          "scene_id": 4,
+          "duration_seconds": 5.3,
+          "narration": "Ready for Round Two? Ninety percent of smart adults get tricked on this second visual test—watch closely!",
+          "quiz_type": "body_language",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "90% FAIL ROUND 2",
+          "pose": "thinking",
+          "emotion": "curious",
           "theme": "dark_chalkboard",
-          "callout_text": "BUILDS SELF-TRUST",
+          "callout_text": "ROUND 2: HARD MODE",
+          "sfx_cue": "tick"
+        },
+        {
+          "scene_id": 5,
+          "duration_seconds": 3.8,
+          "narration": "The answer is B! Most people react on impulse instead of checking the hidden detail right in front of them.",
+          "quiz_type": "body_language",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "TOP 10% OBSERVER!",
+          "pose": "explaining",
+          "emotion": "smug",
+          "theme": "dark_chalkboard",
+          "callout_text": "ROUND 2 ANSWER: B",
+          "sfx_cue": "reveal"
+        },
+        {
+          "scene_id": 6,
+          "duration_seconds": 3.8,
+          "narration": "Be honest—did you score zero, one, or two out of two? Drop your score in the comments right now!",
+          "quiz_type": "personality_meter",
+          "quiz_phase": "outro",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [],
+          "stat_badge": "COMMENT YOUR SCORE!",
+          "pose": "pointing",
+          "emotion": "happy",
+          "theme": "dark_chalkboard",
+          "callout_text": "COMMENT YOUR SCORE!",
           "sfx_cue": "pop"
         }
       ]
     },
     {
       "short_number": 3,
-      "type": "independent_viral",
-      "title": "How to Disappear for 30 Days and Shock Everyone",
-      "hook_kicker": "30 DAYS OF",
-      "hook_highlight": "SILENT FOCUS",
+      "type": "interactive_quiz_short",
+      "title": "Pick 1 Door: What Your Brain Secretly Fears",
+      "hook_kicker": "CHOOSE 1 DOOR",
+      "hook_highlight": "SUBCONSCIOUS TEST",
       "scenes": [
         {
           "scene_id": 1,
-          "duration_seconds": 3.6,
-          "narration": "Most people have no idea why how to disappear for 30 days and shock everyone happens automatically every single day.",
-          "pose": "versus_split",
+          "duration_seconds": 3.8,
+          "narration": "Stop scrolling! Only four percent of people pass this five second body language lie detection quiz (5-second visual test) challenge.",
+          "quiz_type": "pipe_logic",
+          "quiz_phase": "hook",
+          "countdown_seconds": 0,
+          "correct_option": "C",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ONLY 4% PASS!",
+          "pose": "shocked",
           "emotion": "shocked",
-          "prop": "versus_check_x",
           "theme": "dark_chalkboard",
-          "callout_text": "30 DAYS OF",
+          "callout_text": "CHOOSE 1 DOOR",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
-          "duration_seconds": 3.6,
-          "narration": "You tell yourself today will be completely different, yet within ten minutes your brain slips back into autopilot.",
-          "pose": "sitting_phone",
-          "emotion": "stressed",
-          "prop": "phone_scroll",
-          "theme": "dark_chalkboard",
-          "callout_text": "BRAIN ON AUTOPILOT",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 3,
-          "duration_seconds": 3.6,
-          "narration": "Here is the hidden psychology trap running quietly behind the scenes right now.",
+          "duration_seconds": 5.3,
+          "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
+          "quiz_type": "pipe_logic",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "C",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "5 SECONDS!",
           "pose": "pointing",
           "emotion": "curious",
-          "prop": "brain_gears",
-          "theme": "warm_whiteboard",
-          "callout_text": "THE HIDDEN TRAP",
-          "sfx_cue": "scribble"
-        },
-        {
-          "scene_id": 4,
-          "duration_seconds": 3.6,
-          "narration": "Your brain is wired to avoid discomfort first and chase instant effortless rewards second.",
-          "pose": "thinking",
-          "emotion": "curious",
-          "prop": "battery_drain",
           "theme": "dark_chalkboard",
-          "callout_text": "EASY REWARD LOOP",
-          "sfx_cue": "pop"
-        },
-        {
-          "scene_id": 5,
-          "duration_seconds": 3.6,
-          "narration": "Every time you give in to that quick distraction, your motivation baseline drops even lower.",
-          "pose": "facepalm",
-          "emotion": "stressed",
-          "prop": "crash_chart",
-          "theme": "dark_chalkboard",
-          "callout_text": "MOTIVATION CRASH",
-          "sfx_cue": "buzzer"
-        },
-        {
-          "scene_id": 6,
-          "duration_seconds": 3.6,
-          "narration": "Now compare what ninety-nine percent of people do versus the tiny top one percent.",
-          "pose": "versus_split",
-          "emotion": "smug",
-          "prop": "versus_check_x",
-          "theme": "warm_whiteboard",
-          "callout_text": "99% VS TOP 1%",
-          "sfx_cue": "whoosh"
-        },
-        {
-          "scene_id": 7,
-          "duration_seconds": 3.6,
-          "narration": "Instead of waiting to feel inspired, top performers shrink the first step until it takes under two minutes.",
-          "pose": "pointing",
-          "emotion": "happy",
-          "prop": "clock",
-          "theme": "dark_chalkboard",
-          "callout_text": "THE 2-MINUTE START",
+          "callout_text": "ROUND 1: 5 SECONDS!",
           "sfx_cue": "tick"
         },
         {
-          "scene_id": 8,
-          "duration_seconds": 3.6,
-          "narration": "Once you cross that tiny threshold, momentum flips on like a switch and focus compounds automatically.",
-          "pose": "walking",
-          "emotion": "mindblown",
-          "prop": "lightbulb",
-          "theme": "warm_whiteboard",
-          "callout_text": "MOMENTUM SWITCH",
-          "sfx_cue": "ding"
-        },
-        {
-          "scene_id": 9,
-          "duration_seconds": 3.6,
-          "narration": "Do that consistently for thirty days and small boring actions explode into unstoppable results.",
+          "scene_id": 3,
+          "duration_seconds": 3.8,
+          "narration": "Time is up! The correct answer is C — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "pipe_logic",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "C",
+          "options": [
+            "OPTION A",
+            "OPTION B",
+            "OPTION C"
+          ],
+          "stat_badge": "ANSWER: C (ONLY 4%!)",
           "pose": "celebrating",
-          "emotion": "happy",
-          "prop": "money_chart",
+          "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "30-DAY COMPOUND",
-          "sfx_cue": "ding"
+          "callout_text": "ANSWER IS C!",
+          "sfx_cue": "reveal"
         },
         {
-          "scene_id": 10,
-          "duration_seconds": 3.6,
-          "narration": "Remember this simple shift tomorrow morning because silent focus starts with one small decision.",
-          "pose": "pointing",
-          "emotion": "smug",
-          "prop": "trophy",
+          "scene_id": 4,
+          "duration_seconds": 5.3,
+          "narration": "Ready for Round Two? Ninety percent of smart adults get tricked on this second visual test—watch closely!",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "countdown",
+          "countdown_seconds": 5,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "90% FAIL ROUND 2",
+          "pose": "thinking",
+          "emotion": "curious",
           "theme": "dark_chalkboard",
-          "callout_text": "SILENT FOCUS",
+          "callout_text": "ROUND 2: HARD MODE",
+          "sfx_cue": "tick"
+        },
+        {
+          "scene_id": 5,
+          "duration_seconds": 3.8,
+          "narration": "The answer is B! Most people react on impulse instead of checking the hidden detail right in front of them.",
+          "quiz_type": "spot_odd",
+          "quiz_phase": "reveal",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [
+            "CHOICE A",
+            "CHOICE B",
+            "CHOICE C"
+          ],
+          "stat_badge": "TOP 10% OBSERVER!",
+          "pose": "explaining",
+          "emotion": "smug",
+          "theme": "dark_chalkboard",
+          "callout_text": "ROUND 2 ANSWER: B",
+          "sfx_cue": "reveal"
+        },
+        {
+          "scene_id": 6,
+          "duration_seconds": 3.8,
+          "narration": "Be honest—did you score zero, one, or two out of two? Drop your score in the comments right now!",
+          "quiz_type": "personality_meter",
+          "quiz_phase": "outro",
+          "countdown_seconds": 0,
+          "correct_option": "B",
+          "options": [],
+          "stat_badge": "COMMENT YOUR SCORE!",
+          "pose": "pointing",
+          "emotion": "happy",
+          "theme": "dark_chalkboard",
+          "callout_text": "COMMENT YOUR SCORE!",
           "sfx_cue": "pop"
         }
       ]
     }
-  ],
-  "longVideoId": "Y1d5qUubh8c"
+  ]
 }
