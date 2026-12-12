@@ -1,34 +1,40 @@
-name: StickMind Lab — 24/7 Automated 30FPS Stickman YouTube Engine (v11.0)
+name: StickMind Quiz Lab — Interactive Psychology & Visual Quiz Engine (v12.0)
 
 on:
   schedule:
-    - cron: '0 15 * * *' # 10:00 (America/New_York (EST, UTC-5)) — Short #1 (Viral Stickman Hook -> Links to Long Video)
-    - cron: '0 19 * * *' # 14:00 (America/New_York (EST, UTC-5)) — Long Video 16:9 (8-10 min Stickman Explainer, Mid-Roll Ready)
-    - cron: '0 23 * * *' # 18:00 (America/New_York (EST, UTC-5)) — Short #2 (Deep Stickman Breakdown -> Links to Long Video)
-    - cron: '0 3 * * *' # 22:00 (America/New_York (EST, UTC-5)) — Short #3 (Independent Viral Stickman Psychology/Money Topic)
+    # ANTI-SPAM SAFE CADENCE FOR @StickMindLab0 (Replaces 4x/day robotic API dumps!):
+    - cron: '0 15 * * *' # 1 Interactive Visual Quiz Short / Day (10:00 America/New_York (EST, UTC-5))
+    - cron: '0 19 * * 0,3' # 2 Long 16:9 Visual Mind-Test Challenges / Week (Sun & Wed 14:00 America/New_York (EST, UTC-5))
   workflow_dispatch:
     inputs:
       slot:
-        description: 'Choose Stickman slot to render & publish right now'
+        description: 'Quiz format to render right now'
         required: true
         default: 'short_1'
         type: choice
         options:
           - short_1
-          - long
           - short_2
           - short_3
-          - auto
+          - long
+      publish_mode:
+        description: '14-Day Recovery: use artifact_only (download MP4 & upload manually in YouTube Studio!) or auto_youtube after trust recovers'
+        required: true
+        default: 'artifact_only'
+        type: choice
+        options:
+          - artifact_only
+          - auto_youtube
 
 permissions:
   contents: write
 
 concurrency:
-  group: stickmind-lab-engine
+  group: stickmind-quiz-lab-engine
   cancel-in-progress: false
 
 jobs:
-  produce-and-publish-stickman:
+  produce-visual-quiz:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -45,7 +51,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (30FPS Stickman Animator)
+      - name: Install FFmpeg, edge-tts, Pillow, NumPy & SciPy (30FPS Visual Quiz Engine)
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core fontconfig
@@ -56,19 +62,20 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Run Automated 30FPS Stickman Animation Engine (v11.0)
+      - name: Run 30FPS Interactive Psychology & Visual Quiz Engine (v12.0)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          # v11.0 uses ZERO extra paid video APIs!
-          # Optional Priority #0: Drop custom Google Flow Stickman MP4s in flow_clips/<slot>/ anytime.
-          # Default (100% Automatic): Renders crisp 30fps lip-synced Stickman animation directly on GitHub Actions!
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_SLOT: ${{ github.event.inputs.slot }}
+          # 14-DAY RECOVERY DEFAULT: 'artifact_only' renders your MP4 + Thumbnail + Copy-Paste Title/Comment
+          # for manual YouTube Studio upload (breaks 0-view API spam filter!). Switch to 'auto_youtube' after 14 days!
+          PUBLISH_MODE: ${{ github.event.inputs.publish_mode || 'artifact_only' }}
           SHORT1_CRON: '0 15 * * *'
-          LONG_CRON: '0 19 * * *'
+          LONG_CRON: '0 19 * * 0,3'
           SHORT2_CRON: '0 23 * * *'
           SHORT3_CRON: '0 3 * * *'
           SCIENCE_DOMAINS: 'human-biology,physics,chemistry,deep-ocean,microscopic-worlds'
@@ -81,9 +88,18 @@ jobs:
           UPLOAD_VISIBILITY: 'public'
         run: node agent.mjs
 
+      - name: Save Ready-to-Upload Quiz Video + Thumbnail + Copy-Paste Pack (Downloadable Artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickmind-quiz-ready-pack-${{ github.run_number }}
+          path: ready_to_upload/
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Persist daily_pack.json, history.json & Clean Consumed Google Flow Clips
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node -e "const fs=require('fs');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'stickmind-lab-engine','Content-Type':'application/json'};async function syncFile(file,msg){if(!fs.existsSync(file))return;const content=fs.readFileSync(file).toString('base64');const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log(file+' saved to GitHub!');}async function deleteRepoFile(filePath){const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{headers:h});if(!r.ok)return;const d=await r.json();if(!d.sha)return;const del=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{method:'DELETE',headers:h,body:JSON.stringify({message:'Clean uploaded Flow clip '+filePath,sha:d.sha})});if(del.ok)console.log('Cleaned uploaded Flow file:',filePath);}(async()=>{await syncFile('history.json','Record published Stickman episode');await syncFile('daily_pack.json','Sync Stickman daily master pack');if(fs.existsSync('.flow_consumed.json')){try{const list=JSON.parse(fs.readFileSync('.flow_consumed.json','utf8'));for(const p of (Array.isArray(list)?list:[]))await deleteRepoFile(p);}catch(e){console.warn('Flow cleanup skipped:',e.message);}}})();"
+        run: node -e "const fs=require('fs');const repo=process.env.GITHUB_REPOSITORY;const h={Authorization:'Bearer '+process.env.GITHUB_TOKEN,'User-Agent':'stickmind-quiz-lab','Content-Type':'application/json'};async function syncFile(file,msg){if(!fs.existsSync(file))return;const content=fs.readFileSync(file).toString('base64');const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{headers:h});const d=r.ok?await r.json():{};const put=await fetch('https://api.github.com/repos/'+repo+'/contents/'+file,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content,sha:d.sha})});if(!put.ok)throw new Error(await put.text());console.log(file+' saved to GitHub!');}async function deleteRepoFile(filePath){const r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{headers:h});if(!r.ok)return;const d=r.json?await r.json():{};if(!d.sha)return;const del=await fetch('https://api.github.com/repos/'+repo+'/contents/'+filePath,{method:'DELETE',headers:h,body:JSON.stringify({message:'Clean uploaded Flow clip '+filePath,sha:d.sha})});if(del.ok)console.log('Cleaned uploaded Flow file:',filePath);}(async()=>{await syncFile('history.json','Record Interactive Quiz episode');await syncFile('daily_pack.json','Sync Interactive Quiz master pack');if(fs.existsSync('.flow_consumed.json')){try{const list=JSON.parse(fs.readFileSync('.flow_consumed.json','utf8'));for(const p of (Array.isArray(list)?list:[]))await deleteRepoFile(p);}catch(e){console.warn('Flow cleanup skipped:',e.message);}}})();"
