@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-13",
-  "series_id": "s1-e03",
+  "daily_date": "2026-12-14",
+  "series_id": "s1-e05",
   "series_season": 1,
-  "series_episode": 3,
-  "series_badge": "S1·E03 · MANIPULATION TEST",
-  "default_pose": "explaining",
-  "default_prop": "choice_ab",
+  "series_episode": 5,
+  "series_badge": "S1·E05 · STROOP TRAP",
+  "default_pose": "pointing",
+  "default_prop": "brain_age",
   "default_theme": "dark_chalkboard",
-  "correct_option": "A",
-  "thumbnail_hook": "WOULD YOU FALL?",
-  "thumbnail_badge": "92% GET TRICKED",
-  "main_hub_topic": "Can You Beat These 6 Dark Psychology Manipulation Traps?",
-  "independent_viral_topic": "Spot the Fake Friend in 5 Seconds Using This Real Psychology Signal",
+  "correct_option": "B",
+  "thumbnail_hook": "94% FAIL THIS",
+  "thumbnail_badge": "BRAIN AGE TEST",
+  "main_hub_topic": "How Old Is Your Brain? 6 Fast Stroop & Reaction Tests",
+  "independent_viral_topic": "Find the One Different Face in 5 Seconds: Only Sharp Eyes Spot It",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S1·E03 · MANIPULATION TEST — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S1·E05 · STROOP TRAP — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "Can You Beat These 6 Dark Psychology Manipulation Traps?",
+    "title": "How Old Is Your Brain? 6 Fast Stroop & Reaction Tests",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (WOULD YOU FALL?)",
+        "chapter_title": "Round 1: Warm-Up (94% FAIL THIS)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,18 +78,18 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Would You Fall for This Manipulation Trick?",
-      "hook_kicker": "92% FALL FOR",
-      "hook_highlight": "THIS MIND TRAP",
+      "title": "94% Fail This 5-Second Stroop Brain Test",
+      "hook_kicker": "SAY THE COLOR",
+      "hook_highlight": "NOT THE WORD!",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second would you fall for this dark psychology trick? challenge.",
-          "quiz_type": "choice_ab",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the stroop effect: brain age & focus speed quiz challenge.",
+          "quiz_type": "brain_age",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -99,17 +99,17 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "92% FALL FOR",
+          "callout_text": "SAY THE COLOR",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "choice_ab",
+          "quiz_type": "brain_age",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -125,21 +125,21 @@
         {
           "scene_id": 3,
           "duration_seconds": 3.8,
-          "narration": "Time is up! The correct answer is A — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "choice_ab",
+          "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "brain_age",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
             "OPTION C"
           ],
-          "stat_badge": "ANSWER: A (ONLY 4%!)",
+          "stat_badge": "ANSWER: B (ONLY 4%!)",
           "pose": "celebrating",
           "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "ANSWER IS A!",
+          "callout_text": "ANSWER IS B!",
           "sfx_cue": "reveal"
         },
         {
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "The Silent Pause Trick: How Would You React?",
-      "hook_kicker": "TEST YOURSELF",
-      "hook_highlight": "SILENT PAUSE",
+      "title": "What Is Your Real Brain Age? 10-Second Quiz",
+      "hook_kicker": "BRAIN AGE",
+      "hook_highlight": "SPEED TEST",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second would you fall for this dark psychology trick? challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the stroop effect: brain age & focus speed quiz challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "TEST YOURSELF",
+          "callout_text": "BRAIN AGE",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Spot the Fake Friend in 5 Seconds (Quiz)",
-      "hook_kicker": "5-SECOND QUIZ",
-      "hook_highlight": "FAKE FRIEND?",
+      "title": "Spot the Odd Face Before Time Runs Out",
+      "hook_kicker": "5 SECONDS LEFT",
+      "hook_highlight": "SPOT THE ODD",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second would you fall for this dark psychology trick? challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the stroop effect: brain age & focus speed quiz challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "5-SECOND QUIZ",
+          "callout_text": "5 SECONDS LEFT",
           "sfx_cue": "impact"
         },
         {
