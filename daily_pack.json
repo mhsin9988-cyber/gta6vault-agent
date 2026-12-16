@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-15",
-  "series_id": "s1-e06",
+  "daily_date": "2026-12-16",
+  "series_id": "s1-e07",
   "series_season": 1,
-  "series_episode": 6,
-  "series_badge": "S1·E06 · BODY LANGUAGE",
-  "default_pose": "explaining",
-  "default_prop": "body_language",
+  "series_episode": 7,
+  "series_badge": "S1·E07 · MILLION DILEMMA",
+  "default_pose": "thinking",
+  "default_prop": "choice_ab",
   "default_theme": "dark_chalkboard",
-  "correct_option": "A",
-  "thumbnail_hook": "WHO IS FAKING?",
-  "thumbnail_badge": "BODY LANGUAGE",
-  "main_hub_topic": "Read Anyone in 5 Seconds: 7 Body Language Visual Quizzes",
-  "independent_viral_topic": "Which Tank Fills First? Look Closely at Pipe A Before You Guess",
+  "correct_option": "B",
+  "thumbnail_hook": "$1M OR $50K?",
+  "thumbnail_badge": "87% PICK WRONG",
+  "main_hub_topic": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
+  "independent_viral_topic": "Which Line Is Longer: A or B? Why 97% of Human Brains Get Fooled",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S1·E06 · BODY LANGUAGE — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S1·E07 · MILLION DILEMMA — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "Read Anyone in 5 Seconds: 7 Body Language Visual Quizzes",
+    "title": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (WHO IS FAKING?)",
+        "chapter_title": "Round 1: Warm-Up ($1M OR $50K?)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,18 +78,18 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Who Is Secretly Faking Confidence? A or B?",
-      "hook_kicker": "SPOT THE TELL",
-      "hook_highlight": "PERSON A OR B?",
+      "title": "$1 Million (1% Risk) vs $50K Safe: Which Wins?",
+      "hook_kicker": "HARD CHOICE",
+      "hook_highlight": "$1M OR $50K?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second who is secretly faking confidence? (visual quiz) challenge.",
-          "quiz_type": "body_language",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
+          "quiz_type": "choice_ab",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -99,17 +99,17 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "SPOT THE TELL",
+          "callout_text": "HARD CHOICE",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "body_language",
+          "quiz_type": "choice_ab",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -125,21 +125,21 @@
         {
           "scene_id": 3,
           "duration_seconds": 3.8,
-          "narration": "Time is up! The correct answer is A — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "body_language",
+          "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "choice_ab",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
             "OPTION C"
           ],
-          "stat_badge": "ANSWER: A (ONLY 4%!)",
+          "stat_badge": "ANSWER: B (ONLY 4%!)",
           "pose": "celebrating",
           "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "ANSWER IS A!",
+          "callout_text": "ANSWER IS B!",
           "sfx_cue": "reveal"
         },
         {
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Does This Person Secretly Dislike You? (Quiz)",
-      "hook_kicker": "PSYCHOLOGY CUE",
-      "hook_highlight": "CHECK THE FEET",
+      "title": "Doubling Penny vs $1 Million: Quick Math Trap",
+      "hook_kicker": "5-SECOND TRAP",
+      "hook_highlight": "PENNY OR $1M?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second who is secretly faking confidence? (visual quiz) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "PSYCHOLOGY CUE",
+          "callout_text": "5-SECOND TRAP",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Which Tank Fills First? 91% Get Tricked",
-      "hook_kicker": "IQ PIPE PUZZLE",
-      "hook_highlight": "TANK A, B OR C?",
+      "title": "Can You Spot the Equal Lines Optical Illusion?",
+      "hook_kicker": "YOUR EYES LIE",
+      "hook_highlight": "A OR B LONGER?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second who is secretly faking confidence? (visual quiz) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "IQ PIPE PUZZLE",
+          "callout_text": "YOUR EYES LIE",
           "sfx_cue": "impact"
         },
         {
