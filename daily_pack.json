@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-16",
-  "series_id": "s1-e07",
+  "daily_date": "2026-12-17",
+  "series_id": "s1-e09",
   "series_season": 1,
-  "series_episode": 7,
-  "series_badge": "S1·E07 · MILLION DILEMMA",
-  "default_pose": "thinking",
-  "default_prop": "choice_ab",
+  "series_episode": 9,
+  "series_badge": "S1·E09 · SPOT THE ODD",
+  "default_pose": "pointing",
+  "default_prop": "spot_odd",
   "default_theme": "dark_chalkboard",
   "correct_option": "B",
-  "thumbnail_hook": "$1M OR $50K?",
-  "thumbnail_badge": "87% PICK WRONG",
-  "main_hub_topic": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
-  "independent_viral_topic": "Which Line Is Longer: A or B? Why 97% of Human Brains Get Fooled",
+  "thumbnail_hook": "FIND THE ODD",
+  "thumbnail_badge": "5 SEC EYE TEST",
+  "main_hub_topic": "Spot the Odd One Out: 8 Visual Eye & Focus Challenges",
+  "independent_viral_topic": "Which Side Tips Down First? 89% of Smart Adults Answer Too Fast",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S1·E07 · MILLION DILEMMA — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S1·E09 · SPOT THE ODD — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
+    "title": "Spot the Odd One Out: 8 Visual Eye & Focus Challenges",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up ($1M OR $50K?)",
+        "chapter_title": "Round 1: Warm-Up (FIND THE ODD)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,15 +78,15 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "$1 Million (1% Risk) vs $50K Safe: Which Wins?",
-      "hook_kicker": "HARD CHOICE",
-      "hook_highlight": "$1M OR $50K?",
+      "title": "Find the Hidden Odd Face in 5 Seconds (IQ)",
+      "hook_kicker": "SHARP EYES ONLY",
+      "hook_highlight": "SPOT THE ODD!",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
-          "quiz_type": "choice_ab",
+          "narration": "Stop scrolling! Only four percent of people pass this five second find the hidden odd face in 5 seconds (observer iq) challenge.",
+          "quiz_type": "spot_odd",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -99,14 +99,14 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "HARD CHOICE",
+          "callout_text": "SHARP EYES ONLY",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "choice_ab",
+          "quiz_type": "spot_odd",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
           "correct_option": "B",
@@ -126,7 +126,7 @@
           "scene_id": 3,
           "duration_seconds": 3.8,
           "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "choice_ab",
+          "quiz_type": "spot_odd",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Doubling Penny vs $1 Million: Quick Math Trap",
-      "hook_kicker": "5-SECOND TRAP",
-      "hook_highlight": "PENNY OR $1M?",
+      "title": "Only Top 3% Observers Catch This Tiny Detail",
+      "hook_kicker": "DON’T BLINK",
+      "hook_highlight": "TINY DETAIL",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second find the hidden odd face in 5 seconds (observer iq) challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "5-SECOND TRAP",
+          "callout_text": "DON’T BLINK",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Can You Spot the Equal Lines Optical Illusion?",
-      "hook_kicker": "YOUR EYES LIE",
-      "hook_highlight": "A OR B LONGER?",
+      "title": "Which Side Is Heavier? 5-Second Logic Scale",
+      "hook_kicker": "LOGIC SCALE",
+      "hook_highlight": "SIDE A OR B?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second find the hidden odd face in 5 seconds (observer iq) challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "YOUR EYES LIE",
+          "callout_text": "LOGIC SCALE",
           "sfx_cue": "impact"
         },
         {
