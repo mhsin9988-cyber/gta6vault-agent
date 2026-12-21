@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-20",
-  "series_id": "s1-e12",
-  "series_season": 1,
-  "series_episode": 12,
-  "series_badge": "S1·E12 · EQ SCORE TEST",
-  "default_pose": "celebrating",
-  "default_prop": "personality_meter",
+  "daily_date": "2026-12-21",
+  "series_id": "s2-e02",
+  "series_season": 2,
+  "series_episode": 14,
+  "series_badge": "S2·E14 · LOGIC SCALE",
+  "default_pose": "thinking",
+  "default_prop": "scale_balance",
   "default_theme": "dark_chalkboard",
   "correct_option": "B",
-  "thumbnail_hook": "CHECK YOUR EQ",
-  "thumbnail_badge": "5-ROUND TEST",
-  "main_hub_topic": "What Is Your Real Emotional Intelligence? 5-Question Test",
-  "independent_viral_topic": "Memorize These 4 Cards in 3 Seconds — Most People Forget Card #2",
+  "thumbnail_hook": "89% GET FOOLED",
+  "thumbnail_badge": "IQ LOGIC TRAP",
+  "main_hub_topic": "The 3-Question IQ Test That Tricks 89% of College Grads",
+  "independent_viral_topic": "Hard Mode Pipe Riddle: Spot the Blocked Valve Before the 5-Sec Timer Hits Zero",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S1·E12 · EQ SCORE TEST — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S2·E14 · LOGIC SCALE — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "What Is Your Real Emotional Intelligence? 5-Question Test",
+    "title": "The 3-Question IQ Test That Tricks 89% of College Grads",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (CHECK YOUR EQ)",
+        "chapter_title": "Round 1: Warm-Up (89% GET FOOLED)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,15 +78,15 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Check Your Real Emotional IQ in 30 Seconds",
-      "hook_kicker": "RATE YOUR MIND",
-      "hook_highlight": "EQ SCORE QUIZ",
+      "title": "89% Fail This 1-Line Logic Riddle — Try It",
+      "hook_kicker": "LOGIC TRAP",
+      "hook_highlight": "DON’T RUSH!",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second your real emotional intelligence score (5-round quiz) challenge.",
-          "quiz_type": "personality_meter",
+          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
+          "quiz_type": "scale_balance",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -99,14 +99,14 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "RATE YOUR MIND",
+          "callout_text": "LOGIC TRAP",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "personality_meter",
+          "quiz_type": "scale_balance",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
           "correct_option": "B",
@@ -126,7 +126,7 @@
           "scene_id": 3,
           "duration_seconds": 3.8,
           "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "personality_meter",
+          "quiz_type": "scale_balance",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Are You a Rare Strategist? 5-Second Choice",
-      "hook_kicker": "MIND TYPE",
-      "hook_highlight": "TOP 3% RARITY?",
+      "title": "Intuition vs Logic: Why Fast Brains Miss This",
+      "hook_kicker": "BRAIN BIAS",
+      "hook_highlight": "SIDE A OR B?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second your real emotional intelligence score (5-round quiz) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "MIND TYPE",
+          "callout_text": "BRAIN BIAS",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "3-Second Color Memory Flash: Did You Pass?",
-      "hook_kicker": "MEMORY CHECK",
-      "hook_highlight": "DID YOU PASS?",
+      "title": "Which Tank Fills First? Hard Mode Pipe Test",
+      "hook_kicker": "HARD MODE",
+      "hook_highlight": "PIPE PUZZLE",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second your real emotional intelligence score (5-round quiz) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "MEMORY CHECK",
+          "callout_text": "HARD MODE",
           "sfx_cue": "impact"
         },
         {
