@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-21",
-  "series_id": "s2-e02",
+  "daily_date": "2026-12-22",
+  "series_id": "s2-e03",
   "series_season": 2,
-  "series_episode": 14,
-  "series_badge": "S2·E14 · LOGIC SCALE",
-  "default_pose": "thinking",
-  "default_prop": "scale_balance",
+  "series_episode": 15,
+  "series_badge": "S2·E15 · EAGLE EYE",
+  "default_pose": "shocked",
+  "default_prop": "spot_odd",
   "default_theme": "dark_chalkboard",
-  "correct_option": "B",
-  "thumbnail_hook": "89% GET FOOLED",
-  "thumbnail_badge": "IQ LOGIC TRAP",
-  "main_hub_topic": "The 3-Question IQ Test That Tricks 89% of College Grads",
-  "independent_viral_topic": "Hard Mode Pipe Riddle: Spot the Blocked Valve Before the 5-Sec Timer Hits Zero",
+  "correct_option": "C",
+  "thumbnail_hook": "EAGLE EYE TEST",
+  "thumbnail_badge": "TOP 1% VISION",
+  "main_hub_topic": "Eagle-Eye Visual Challenge: 8 Hard Spot-the-Odd Tests",
+  "independent_viral_topic": "Pick 1 of These 3 Doors Instantly — It Reveals How You Handle Pressure",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E14 · LOGIC SCALE — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S2·E15 · EAGLE EYE — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "The 3-Question IQ Test That Tricks 89% of College Grads",
+    "title": "Eagle-Eye Visual Challenge: 8 Hard Spot-the-Odd Tests",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (89% GET FOOLED)",
+        "chapter_title": "Round 1: Warm-Up (EAGLE EYE TEST)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,18 +78,18 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "89% Fail This 1-Line Logic Riddle — Try It",
-      "hook_kicker": "LOGIC TRAP",
-      "hook_highlight": "DON’T RUSH!",
+      "title": "Eagle-Eye Test: Find the Hidden Glitch in 5s",
+      "hook_kicker": "TOP 1% EYES",
+      "hook_highlight": "FIND THE GLITCH",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
-          "quiz_type": "scale_balance",
+          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
+          "quiz_type": "spot_odd",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
-          "correct_option": "B",
+          "correct_option": "C",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -99,17 +99,17 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "LOGIC TRAP",
+          "callout_text": "TOP 1% EYES",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "scale_balance",
+          "quiz_type": "spot_odd",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
-          "correct_option": "B",
+          "correct_option": "C",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -125,21 +125,21 @@
         {
           "scene_id": 3,
           "duration_seconds": 3.8,
-          "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "scale_balance",
+          "narration": "Time is up! The correct answer is C — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "spot_odd",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
-          "correct_option": "B",
+          "correct_option": "C",
           "options": [
             "OPTION A",
             "OPTION B",
             "OPTION C"
           ],
-          "stat_badge": "ANSWER: B (ONLY 4%!)",
+          "stat_badge": "ANSWER: C (ONLY 4%!)",
           "pose": "celebrating",
           "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "ANSWER IS B!",
+          "callout_text": "ANSWER IS C!",
           "sfx_cue": "reveal"
         },
         {
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Intuition vs Logic: Why Fast Brains Miss This",
-      "hook_kicker": "BRAIN BIAS",
-      "hook_highlight": "SIDE A OR B?",
+      "title": "Why Most People Scan Grids the Wrong Way",
+      "hook_kicker": "EYE HACK",
+      "hook_highlight": "SCAN FASTER",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "BRAIN BIAS",
+          "callout_text": "EYE HACK",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Which Tank Fills First? Hard Mode Pipe Test",
-      "hook_kicker": "HARD MODE",
-      "hook_highlight": "PIPE PUZZLE",
+      "title": "Pick 1 Door: Which Instinct Rules Your Life?",
+      "hook_kicker": "CHOOSE FAST",
+      "hook_highlight": "3 DOORS TEST",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second cognitive reflection trap: intuition vs logic scale challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "HARD MODE",
+          "callout_text": "CHOOSE FAST",
           "sfx_cue": "impact"
         },
         {
