@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-22",
-  "series_id": "s2-e03",
+  "daily_date": "2026-12-23",
+  "series_id": "s2-e04",
   "series_season": 2,
-  "series_episode": 15,
-  "series_badge": "S2·E15 · EAGLE EYE",
-  "default_pose": "shocked",
-  "default_prop": "spot_odd",
+  "series_episode": 16,
+  "series_badge": "S2·E16 · WATER LOGIC",
+  "default_pose": "explaining",
+  "default_prop": "pipe_logic",
   "default_theme": "dark_chalkboard",
   "correct_option": "C",
-  "thumbnail_hook": "EAGLE EYE TEST",
-  "thumbnail_badge": "TOP 1% VISION",
-  "main_hub_topic": "Eagle-Eye Visual Challenge: 8 Hard Spot-the-Odd Tests",
-  "independent_viral_topic": "Pick 1 of These 3 Doors Instantly — It Reveals How You Handle Pressure",
+  "thumbnail_hook": "PIPE TRAP QUIZ",
+  "thumbnail_badge": "ONLY 9% RIGHT",
+  "main_hub_topic": "Only 9% Solve All 5 Water & Gravity Visual Logic Traps",
+  "independent_viral_topic": "Who Is Secretly Nervous? Spot the Psychology Tell in 5 Seconds",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E15 · EAGLE EYE — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S2·E16 · WATER LOGIC — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "Eagle-Eye Visual Challenge: 8 Hard Spot-the-Odd Tests",
+    "title": "Only 9% Solve All 5 Water & Gravity Visual Logic Traps",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (EAGLE EYE TEST)",
+        "chapter_title": "Round 1: Warm-Up (PIPE TRAP QUIZ)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,15 +78,15 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Eagle-Eye Test: Find the Hidden Glitch in 5s",
-      "hook_kicker": "TOP 1% EYES",
-      "hook_highlight": "FIND THE GLITCH",
+      "title": "Only 9% Pick the Right Tank in 5 Seconds",
+      "hook_kicker": "91% MISS THIS",
+      "hook_highlight": "TANK A, B OR C?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
-          "quiz_type": "spot_odd",
+          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
+          "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
           "correct_option": "C",
@@ -99,14 +99,14 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "TOP 1% EYES",
+          "callout_text": "91% MISS THIS",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "spot_odd",
+          "quiz_type": "pipe_logic",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
           "correct_option": "C",
@@ -126,7 +126,7 @@
           "scene_id": 3,
           "duration_seconds": 3.8,
           "narration": "Time is up! The correct answer is C — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "spot_odd",
+          "quiz_type": "pipe_logic",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
           "correct_option": "C",
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Why Most People Scan Grids the Wrong Way",
-      "hook_kicker": "EYE HACK",
-      "hook_highlight": "SCAN FASTER",
+      "title": "Spot the Blocked Pipe Before Time Runs Out",
+      "hook_kicker": "5-SECOND CHECK",
+      "hook_highlight": "CHECK PIPE A!",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "EYE HACK",
+          "callout_text": "5-SECOND CHECK",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Pick 1 Door: Which Instinct Rules Your Life?",
-      "hook_kicker": "CHOOSE FAST",
-      "hook_highlight": "3 DOORS TEST",
+      "title": "Body Language Test: Who Is Actually Nervous?",
+      "hook_kicker": "SPOT THE NERVE",
+      "hook_highlight": "PERSON A OR B?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second eagle-eye detail challenge (spot the glitch in 5s) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "CHOOSE FAST",
+          "callout_text": "SPOT THE NERVE",
           "sfx_cue": "impact"
         },
         {
