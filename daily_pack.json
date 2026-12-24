@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-23",
-  "series_id": "s2-e04",
+  "daily_date": "2026-12-24",
+  "series_id": "s2-e06",
   "series_season": 2,
-  "series_episode": 16,
-  "series_badge": "S2·E16 · WATER LOGIC",
-  "default_pose": "explaining",
-  "default_prop": "pipe_logic",
+  "series_episode": 18,
+  "series_badge": "S2·E18 · FLASH RECALL",
+  "default_pose": "thinking",
+  "default_prop": "memory_flash",
   "default_theme": "dark_chalkboard",
-  "correct_option": "C",
-  "thumbnail_hook": "PIPE TRAP QUIZ",
-  "thumbnail_badge": "ONLY 9% RIGHT",
-  "main_hub_topic": "Only 9% Solve All 5 Water & Gravity Visual Logic Traps",
-  "independent_viral_topic": "Who Is Secretly Nervous? Spot the Psychology Tell in 5 Seconds",
+  "correct_option": "A",
+  "thumbnail_hook": "FLASH MEMORY",
+  "thumbnail_badge": "3-SEC CHALLENGE",
+  "main_hub_topic": "How Sharp Is Your Short-Term Memory? 6 Visual Flash Tests",
+  "independent_viral_topic": "Guaranteed $100K vs 50% Chance at $1 Million: What Psychology Predicts",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E16 · WATER LOGIC — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S2·E18 · FLASH RECALL — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "Only 9% Solve All 5 Water & Gravity Visual Logic Traps",
+    "title": "How Sharp Is Your Short-Term Memory? 6 Visual Flash Tests",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (PIPE TRAP QUIZ)",
+        "chapter_title": "Round 1: Warm-Up (FLASH MEMORY)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,18 +78,18 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Only 9% Pick the Right Tank in 5 Seconds",
-      "hook_kicker": "91% MISS THIS",
-      "hook_highlight": "TANK A, B OR C?",
+      "title": "Memorize All 4 Cards in 3 Seconds — Ready?",
+      "hook_kicker": "FLASH TEST",
+      "hook_highlight": "CARD #1 COLOR?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
-          "quiz_type": "pipe_logic",
+          "narration": "Stop scrolling! Only four percent of people pass this five second short-term recall limit: the 4-card memory test challenge.",
+          "quiz_type": "memory_flash",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
-          "correct_option": "C",
+          "correct_option": "A",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -99,17 +99,17 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "91% MISS THIS",
+          "callout_text": "FLASH TEST",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "pipe_logic",
+          "quiz_type": "memory_flash",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
-          "correct_option": "C",
+          "correct_option": "A",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -125,21 +125,21 @@
         {
           "scene_id": 3,
           "duration_seconds": 3.8,
-          "narration": "Time is up! The correct answer is C — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "pipe_logic",
+          "narration": "Time is up! The correct answer is A — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "memory_flash",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
-          "correct_option": "C",
+          "correct_option": "A",
           "options": [
             "OPTION A",
             "OPTION B",
             "OPTION C"
           ],
-          "stat_badge": "ANSWER: C (ONLY 4%!)",
+          "stat_badge": "ANSWER: A (ONLY 4%!)",
           "pose": "celebrating",
           "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "ANSWER IS C!",
+          "callout_text": "ANSWER IS A!",
           "sfx_cue": "reveal"
         },
         {
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Spot the Blocked Pipe Before Time Runs Out",
-      "hook_kicker": "5-SECOND CHECK",
-      "hook_highlight": "CHECK PIPE A!",
+      "title": "Why Your Brain Drops Details After 2 Seconds",
+      "hook_kicker": "MEMORY QUIZ",
+      "hook_highlight": "TEST RECALL",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second short-term recall limit: the 4-card memory test challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "5-SECOND CHECK",
+          "callout_text": "MEMORY QUIZ",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Body Language Test: Who Is Actually Nervous?",
-      "hook_kicker": "SPOT THE NERVE",
-      "hook_highlight": "PERSON A OR B?",
+      "title": "Would You Take Guaranteed Cash or 10x Risk?",
+      "hook_kicker": "RISK DILEMMA",
+      "hook_highlight": "OPTION A OR B?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second gravity & water flow logic quiz (tricky valve edition) challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second short-term recall limit: the 4-card memory test challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "SPOT THE NERVE",
+          "callout_text": "RISK DILEMMA",
           "sfx_cue": "impact"
         },
         {
