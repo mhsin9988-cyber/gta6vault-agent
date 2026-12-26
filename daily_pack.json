@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-25",
-  "series_id": "s2-e07",
+  "daily_date": "2026-12-26",
+  "series_id": "s2-e08",
   "series_season": 2,
-  "series_episode": 19,
-  "series_badge": "S2·E19 · RISK DILEMMA",
-  "default_pose": "explaining",
-  "default_prop": "choice_ab",
+  "series_episode": 20,
+  "series_badge": "S2·E20 · MASTER QUIZ",
+  "default_pose": "celebrating",
+  "default_prop": "personality_meter",
   "default_theme": "dark_chalkboard",
-  "correct_option": "A",
-  "thumbnail_hook": "80% PICK WRONG",
-  "thumbnail_badge": "CHOICE QUIZ",
-  "main_hub_topic": "5 Impossible Psychological Dilemmas (See Where You Rank)",
-  "independent_viral_topic": "Hard Edition Lie Test: Which of These 3 Stickmen Is Hiding the Truth?",
+  "correct_option": "B",
+  "thumbnail_hook": "TOP 1% MIND?",
+  "thumbnail_badge": "FINAL BOSS QUIZ",
+  "main_hub_topic": "The Ultimate 5-Round Psychology & Visual IQ Master Test",
+  "independent_viral_topic": "Bonus Visual IQ Round: Match the True Shadow Before the Timer Hits Zero",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S2·E19 · RISK DILEMMA — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S2·E20 · MASTER QUIZ — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "5 Impossible Psychological Dilemmas (See Where You Rank)",
+    "title": "The Ultimate 5-Round Psychology & Visual IQ Master Test",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up (80% PICK WRONG)",
+        "chapter_title": "Round 1: Warm-Up (TOP 1% MIND?)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,18 +78,18 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "Option A vs B: The Choice That Splits 80%",
-      "hook_kicker": "CHOOSE NOW",
-      "hook_highlight": "80% PICK THIS",
+      "title": "Pass All 3 Visual Traps = Top 1% Mind Score",
+      "hook_kicker": "FINAL BOSS",
+      "hook_highlight": "TOP 1% SCORE?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second risk vs reward: the choice that splits 80% of people challenge.",
-          "quiz_type": "choice_ab",
+          "narration": "Stop scrolling! Only four percent of people pass this five second final master mind challenge: lie + logic + illusion challenge.",
+          "quiz_type": "personality_meter",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -99,17 +99,17 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "CHOOSE NOW",
+          "callout_text": "FINAL BOSS",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "choice_ab",
+          "quiz_type": "personality_meter",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
@@ -125,21 +125,21 @@
         {
           "scene_id": 3,
           "duration_seconds": 3.8,
-          "narration": "Time is up! The correct answer is A — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "choice_ab",
+          "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
+          "quiz_type": "personality_meter",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
-          "correct_option": "A",
+          "correct_option": "B",
           "options": [
             "OPTION A",
             "OPTION B",
             "OPTION C"
           ],
-          "stat_badge": "ANSWER: A (ONLY 4%!)",
+          "stat_badge": "ANSWER: B (ONLY 4%!)",
           "pose": "celebrating",
           "emotion": "mindblown",
           "theme": "dark_chalkboard",
-          "callout_text": "ANSWER IS A!",
+          "callout_text": "ANSWER IS B!",
           "sfx_cue": "reveal"
         },
         {
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Why Humans Hate Losing 2x More Than Winning",
-      "hook_kicker": "LOSS AVERSION",
-      "hook_highlight": "BRAIN BIAS",
+      "title": "Comment Your Score: How Many Did You Beat?",
+      "hook_kicker": "SCORE CHECK",
+      "hook_highlight": "3 OUT OF 3?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second risk vs reward: the choice that splits 80% of people challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second final master mind challenge: lie + logic + illusion challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "LOSS AVERSION",
+          "callout_text": "SCORE CHECK",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Spot the Liar in 5 Seconds (Hard Edition)",
-      "hook_kicker": "HARD EDITION",
-      "hook_highlight": "SPOT THE LIAR",
+      "title": "Match the Shadow in 5 Seconds (Bonus Round)",
+      "hook_kicker": "BONUS ROUND",
+      "hook_highlight": "MATCH SHADOW",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second risk vs reward: the choice that splits 80% of people challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second final master mind challenge: lie + logic + illusion challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "HARD EDITION",
+          "callout_text": "BONUS ROUND",
           "sfx_cue": "impact"
         },
         {
