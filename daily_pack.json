@@ -1,30 +1,30 @@
 {
   "pack_version": 12,
-  "daily_date": "2026-12-31",
-  "series_id": "s1-e07",
+  "daily_date": "2027-01-01",
+  "series_id": "s1-e08",
   "series_season": 1,
-  "series_episode": 7,
-  "series_badge": "S1·E07 · MILLION DILEMMA",
-  "default_pose": "thinking",
-  "default_prop": "choice_ab",
+  "series_episode": 8,
+  "series_badge": "S1·E08 · OPTICAL TRAP",
+  "default_pose": "shocked",
+  "default_prop": "optical_illusion",
   "default_theme": "dark_chalkboard",
   "correct_option": "B",
-  "thumbnail_hook": "$1M OR $50K?",
-  "thumbnail_badge": "87% PICK WRONG",
-  "main_hub_topic": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
-  "independent_viral_topic": "Which Line Is Longer: A or B? Why 97% of Human Brains Get Fooled",
+  "thumbnail_hook": "YOUR EYES LIE",
+  "thumbnail_badge": "97% FOOLED",
+  "main_hub_topic": "7 Optical Illusions That Break Your Brain in 5 Seconds",
+  "independent_viral_topic": "Only 5% Spot the Real Shadow on Their First Try — Can You Beat It?",
   "monetization_checklist": {
     "scientific_accuracy_verified": true,
     "requires_ai_disclosure_checkbox": true,
-    "unique_educational_angle": "S1·E07 · MILLION DILEMMA — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
+    "unique_educational_angle": "S1·E08 · OPTICAL TRAP — Interactive 30fps Visual Psychology Quiz with live 5-second countdowns and psychological explanations."
   },
   "long_video_outline_16x9": {
-    "title": "5 Money Psychology Dilemmas That Expose Your Brain Bias",
+    "title": "7 Optical Illusions That Break Your Brain in 5 Seconds",
     "estimated_duration_minutes": 6.5,
     "chapters": [
       {
         "chapter_number": 1,
-        "chapter_title": "Round 1: Warm-Up ($1M OR $50K?)",
+        "chapter_title": "Round 1: Warm-Up (YOUR EYES LIE)",
         "key_points": [
           "First visual psychology clue",
           "5-second live countdown",
@@ -78,15 +78,15 @@
     {
       "short_number": 1,
       "type": "interactive_quiz_short",
-      "title": "$1 Million (1% Risk) vs $50K Safe: Which Wins?",
-      "hook_kicker": "HARD CHOICE",
-      "hook_highlight": "$1M OR $50K?",
+      "title": "Which Line Is Longer? 97% Fail This Illusion",
+      "hook_kicker": "97% GET TRICKED",
+      "hook_highlight": "LINE A OR B?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
-          "quiz_type": "choice_ab",
+          "narration": "Stop scrolling! Only four percent of people pass this five second 97% fall for this line length optical illusion challenge.",
+          "quiz_type": "optical_illusion",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -99,14 +99,14 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "HARD CHOICE",
+          "callout_text": "97% GET TRICKED",
           "sfx_cue": "impact"
         },
         {
           "scene_id": 2,
           "duration_seconds": 5.3,
           "narration": "Look closely at the visual clues on screen right now and lock in your answer before the timer hits zero!",
-          "quiz_type": "choice_ab",
+          "quiz_type": "optical_illusion",
           "quiz_phase": "countdown",
           "countdown_seconds": 5,
           "correct_option": "B",
@@ -126,7 +126,7 @@
           "scene_id": 3,
           "duration_seconds": 3.8,
           "narration": "Time is up! The correct answer is B — your brain normally ignores this subtle psychological cue when rushing.",
-          "quiz_type": "choice_ab",
+          "quiz_type": "optical_illusion",
           "quiz_phase": "reveal",
           "countdown_seconds": 0,
           "correct_option": "B",
@@ -203,14 +203,14 @@
     {
       "short_number": 2,
       "type": "interactive_quiz_short",
-      "title": "Doubling Penny vs $1 Million: Quick Math Trap",
-      "hook_kicker": "5-SECOND TRAP",
-      "hook_highlight": "PENNY OR $1M?",
+      "title": "Why Your Brain Literally Invents Fake Sizes",
+      "hook_kicker": "OPTICAL QUIZ",
+      "hook_highlight": "BRAIN GLITCH",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second 97% fall for this line length optical illusion challenge.",
           "quiz_type": "choose_door",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -224,7 +224,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "5-SECOND TRAP",
+          "callout_text": "OPTICAL QUIZ",
           "sfx_cue": "impact"
         },
         {
@@ -328,14 +328,14 @@
     {
       "short_number": 3,
       "type": "interactive_quiz_short",
-      "title": "Can You Spot the Equal Lines Optical Illusion?",
-      "hook_kicker": "YOUR EYES LIE",
-      "hook_highlight": "A OR B LONGER?",
+      "title": "Match the Real Shadow in 5 Seconds (Visual IQ)",
+      "hook_kicker": "5-SEC VISUAL IQ",
+      "hook_highlight": "REAL SHADOW?",
       "scenes": [
         {
           "scene_id": 1,
           "duration_seconds": 3.8,
-          "narration": "Stop scrolling! Only four percent of people pass this five second the $1m vs safe money cognitive bias dilemma challenge.",
+          "narration": "Stop scrolling! Only four percent of people pass this five second 97% fall for this line length optical illusion challenge.",
           "quiz_type": "pipe_logic",
           "quiz_phase": "hook",
           "countdown_seconds": 0,
@@ -349,7 +349,7 @@
           "pose": "shocked",
           "emotion": "shocked",
           "theme": "dark_chalkboard",
-          "callout_text": "YOUR EYES LIE",
+          "callout_text": "5-SEC VISUAL IQ",
           "sfx_cue": "impact"
         },
         {
